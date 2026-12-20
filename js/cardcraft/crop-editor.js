@@ -416,12 +416,12 @@ window.CardCraftCropper = (function () {
       }
     }
 
-    async autoFix(docType = 'auto') {
+    async autoFix(docType = 'auto', slotIndex = 0) {
       if (!this.sourceCanvas || !window.CardCraftDetector) return;
       const detectResult = await window.CardCraftDetector.detectCard(this.sourceCanvas, docType);
       if (detectResult && detectResult.boxes && detectResult.boxes.length > 0) {
-
-        const targetBox = detectResult.boxes[0];
+        const idx = (slotIndex >= 0 && slotIndex < detectResult.boxes.length) ? slotIndex : 0;
+        const targetBox = detectResult.boxes[idx];
 
         const refined = window.CardCraftDetector.refineCardBoundaries
           ? window.CardCraftDetector.refineCardBoundaries(this.sourceCanvas, targetBox, 6)

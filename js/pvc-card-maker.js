@@ -219,6 +219,11 @@
     const pdfDoc = await CardCraftPDF.loadPdf(file, password);
     state.pdfDoc = pdfDoc;
     state.selectedPdfPage = 1;
+    state.backSourceCanvas = null;
+    state.activeSlot = 'front';
+    state.slots.front.canvas = null;
+    state.slots.back.canvas = null;
+    state.slots.back.cropBox = null;
 
     if (pdfDoc.numPages > 1) {
       await renderPdfPageThumbnails(pdfDoc);
@@ -243,6 +248,11 @@
     const canvas = await CardCraftPDF.loadImageToCanvas(file);
     state.sourceCanvas = canvas;
     state.pdfDoc = null;
+    state.backSourceCanvas = null;
+    state.activeSlot = 'front';
+    state.slots.front.canvas = null;
+    state.slots.back.canvas = null;
+    state.slots.back.cropBox = null;
     if (elements.pdfPagesSection) elements.pdfPagesSection.style.display = 'none';
 
     if (elements.progressBar) elements.progressBar.style.width = '100%';
@@ -376,6 +386,11 @@
     const activeCrop = (state.activeSlot === 'back' && state.slots.back.cropBox) ? state.slots.back.cropBox : state.slots.front.cropBox;
     const activeRot = (state.activeSlot === 'back' && typeof state.slots.back.fineRotation === 'number') ? state.slots.back.fineRotation : (state.slots.front.fineRotation || 0);
     cropEditor.loadSlotData(currentSource, activeCrop, activeRot, state.detectedBoxes);
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(() => {
+        if (cropEditor) cropEditor.fitToScreen();
+      });
+    }
 
     if (cropEditor && typeof cropEditor.focus === 'function') {
       cropEditor.focus();
@@ -428,6 +443,13 @@
       }
     }
 
+    if (elements.btnUploadBackSide) {
+      const lbl = elements.btnUploadBackSide.querySelector('span');
+      if (lbl) {
+        lbl.textContent = state.backSourceCanvas ? 'Change Back Side' : 'Upload Back Side';
+      }
+    }
+
     const badge = document.getElementById('current-slot-badge');
     const desc = document.getElementById('current-slot-desc');
     if (badge && desc) {
@@ -469,9 +491,13 @@
       if (elements.btnSlotBack) elements.btnSlotBack.style.display = 'inline-flex';
       if (elements.slotToggleGroup) elements.slotToggleGroup.style.gridTemplateColumns = '1fr 1fr';
 
-      const detectResult = await CardCraftDetector.detectCard(canvas, state.docType);
+      const detectResult = await CardCraftDetector.detectCard(canvas, 'single');
       if (detectResult.success && detectResult.boxes.length > 0) {
         state.slots.back.cropBox = detectResult.boxes[0];
+        state.slots.back.fineRotation = 0;
+        if (cropEditor) {
+          state.slots.back.canvas = cropEditor.extractCropFromSource(canvas, state.slots.back.cropBox, 0);
+        }
       } else {
         const w = canvas.width;
         const h = canvas.height;
@@ -484,6 +510,7 @@
           height: cardH,
           label: 'Back Side'
         };
+        state.slots.back.fineRotation = 0;
       }
 
       switchActiveSlot('back');
@@ -878,7 +905,10 @@
     if (btnCropAuto) {
       btnCropAuto.addEventListener('click', async () => {
         if (cropEditor) {
-          await cropEditor.autoFix(state.docType);
+          const isBackSingleFile = state.activeSlot === 'back' && Boolean(state.backSourceCanvas);
+          const detectType = isBackSingleFile ? 'single' : state.docType;
+          const slotIdx = (state.activeSlot === 'back' && !state.backSourceCanvas) ? 1 : 0;
+          await cropEditor.autoFix(detectType, slotIdx);
         } else {
           initCropStep();
         }
@@ -890,7 +920,10 @@
     if (btnModeAuto) {
       btnModeAuto.addEventListener('click', () => {
         if (cropEditor) {
-          cropEditor.autoFix(state.docType);
+          const isBackSingleFile = state.activeSlot === 'back' && Boolean(state.backSourceCanvas);
+          const detectType = isBackSingleFile ? 'single' : state.docType;
+          const slotIdx = (state.activeSlot === 'back' && !state.backSourceCanvas) ? 1 : 0;
+          cropEditor.autoFix(detectType, slotIdx);
           cropEditor.setMode('auto');
         } else {
           initCropStep();
