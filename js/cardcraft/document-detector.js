@@ -437,7 +437,7 @@ window.CardCraftDetector = (function () {
 
     for (let c = 0; c < candRows.length; c++) {
       const top = candRows[c];
-      if (y0 + top > H * 0.28) break;
+      if (top > subH * 0.65) break;
       const bandBot = Math.min(subH, top + Math.round(H * 0.24));
       const bandH = bandBot - top;
       if (bandH < Math.round(H * 0.12)) continue;
@@ -488,8 +488,9 @@ window.CardCraftDetector = (function () {
       let leftHits = 0, rightHits = 0;
       const sideH = bestBot - top + 1;
       for (let dy = top; dy <= bestBot; dy++) {
-        if (dark[dy * subW + left]) leftHits++;
-        if (dark[dy * subW + right]) rightHits++;
+        const rOff = dy * subW;
+        if (dark[rOff + left] || (left > 0 && dark[rOff + left - 1]) || (left + 1 < subW && dark[rOff + left + 1])) leftHits++;
+        if (dark[rOff + right] || (right > 0 && dark[rOff + right - 1]) || (right + 1 < subW && dark[rOff + right + 1])) rightHits++;
       }
       const leftSpan = leftHits / sideH;
       const rightSpan = rightHits / sideH;
@@ -792,6 +793,24 @@ window.CardCraftDetector = (function () {
           method: 'pan-front-detected',
           message: 'Detected e-PAN card boundary.'
         };
+      }
+
+      // Secondary check for rectangular blue/dark-framed PAN sheets (e.g. Sample PAN / bordered sheets)
+      if (fullData && isWhiteSheet) {
+        const recFront = findVoterRectCard(fullData, W, H, y0, y1, Math.round(W * 0.01), Math.round(W * 0.495));
+        const recBack = findVoterRectCard(fullData, W, H, y0, y1, Math.round(W * 0.505), Math.round(W * 0.99));
+        if (recFront && recBack) {
+          return {
+            success: true,
+            boxes: [
+              clampBox(recFront.x, recFront.y, recFront.width, recFront.height, W, H, 'Front Side (Bottom Left)'),
+              clampBox(recBack.x, recBack.y, recBack.width, recBack.height, W, H, 'Back Side (Bottom Right)')
+            ],
+            confidence: 0.93,
+            method: 'pan-bottom-dual-rect-detected',
+            message: 'Detected both Front & Back PAN card frames.'
+          };
+        }
       }
 
       // Check for single physical PAN card photo (e.g. phone camera photo on desk/keyboard)
