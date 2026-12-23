@@ -1602,7 +1602,10 @@
           <div class="mqr-sticky-stage">
             <div class="mqr-sticky-inner">
               <div class="mqr-sticky-mount-wrap">
-                <div id="mobile-qr-preview-mount" class="mqr-sticky-mount"></div>
+                <div id="mobile-qr-preview-mount" class="mqr-sticky-mount" role="button" tabindex="0" aria-label="Tap to enlarge QR preview"></div>
+                <span class="mqr-zoom-hint-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
               </div>
               <div class="mqr-sticky-meta">
                 <div class="mqr-sticky-badges">
@@ -1619,6 +1622,7 @@
                     <span>SVG</span>
                   </button>
                 </div>
+                <div id="mqr-scan-status-pill" class="mqr-scan-status-pill hidden" aria-live="polite"></div>
                 <div id="mobile-qr-contrast-warn" class="mqr-warning-pill hidden"></div>
               </div>
             </div>
@@ -1742,12 +1746,13 @@
 
           <!-- Mobile QR Customizer Navigation Tabs -->
           <div class="mobile-card" style="padding: 6px; margin-bottom: 12px;">
-            <div class="mqr-tab-bar" id="mobile-studio-tabs" style="display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;">
-              <button type="button" class="mqr-tab-btn active" data-tab="presets" style="flex: 1; padding: 7px 8px; font-size: 0.76rem; white-space: nowrap;">🎨 Presets (45)</button>
-              <button type="button" class="mqr-tab-btn" data-tab="frames" style="flex: 1; padding: 7px 8px; font-size: 0.76rem; white-space: nowrap;">🖼️ Frames (52)</button>
-              <button type="button" class="mqr-tab-btn" data-tab="label" style="flex: 1; padding: 7px 8px; font-size: 0.76rem; white-space: nowrap;">🏷️ Label Text</button>
-              <button type="button" class="mqr-tab-btn" data-tab="custom" style="flex: 1; padding: 7px 8px; font-size: 0.76rem; white-space: nowrap;">✨ Fine-tune</button>
-              <button type="button" class="mqr-tab-btn" data-tab="settings" style="flex: 1; padding: 7px 8px; font-size: 0.76rem; white-space: nowrap;">⚙️ Settings</button>
+            <div class="mqr-tab-bar" id="mobile-studio-tabs">
+              <button type="button" class="mqr-tab-btn active" data-tab="presets">🎨 Presets (45)</button>
+              <button type="button" class="mqr-tab-btn" data-tab="frames">🖼️ Frames (52)</button>
+              <button type="button" class="mqr-tab-btn" data-tab="image">📷 Image Art<span id="mqr-img-active-badge" class="mqr-img-active-dot hidden" aria-label="Active"></span></button>
+              <button type="button" class="mqr-tab-btn" data-tab="label">🏷️ Label Text</button>
+              <button type="button" class="mqr-tab-btn" data-tab="custom">✨ Fine-tune</button>
+              <button type="button" class="mqr-tab-btn" data-tab="settings">⚙️ Settings</button>
             </div>
           </div>
 
@@ -2147,6 +2152,232 @@
                 <button type="button" id="mqr-reset-btn" class="btn btn-secondary btn-block btn-sm">↺ Reset Settings to Defaults</button>
               </div>
             </div>
+
+            <!-- Mobile Panel 6: Image Art -->
+            <div class="mqr-mobile-panel hidden" id="mqr-panel-image">
+              <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
+                <div class="mqr-card-head" style="margin-bottom: 6px;">
+                  <span class="mqr-card-title">Visual QR Art &amp; Center Logo</span>
+                </div>
+                <div class="mobile-field-hint" style="margin-bottom: 10px;">
+                  Blend your photo behind smart QR dots or mount it cleanly as a center badge. Runs 100% locally.
+                </div>
+
+                <div id="mqr-img-dropzone" class="mqr-img-dropzone" tabindex="0" role="button" aria-label="Upload custom image for QR code">
+                  <input type="file" id="mqr-img-file-input" class="hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                  <div class="mqr-img-drop-title">Tap to choose an image</div>
+                  <div class="mqr-img-drop-sub">PNG, JPG, WebP, SVG &middot; Auto High (H) Recovery</div>
+                </div>
+
+                <div id="mqr-img-loaded-bar" class="mqr-img-loaded-bar hidden">
+                  <img id="mqr-img-thumb" class="mqr-img-thumb" alt="Selected QR image preview">
+                  <div class="mqr-img-meta">
+                    <div id="mqr-img-filename" class="mqr-img-filename">custom-image.png</div>
+                    <div id="mqr-img-dims" class="mqr-img-dims">0 &times; 0 px</div>
+                  </div>
+                  <div class="mqr-img-bar-actions">
+                    <button type="button" id="mqr-img-change-btn" class="btn btn-secondary btn-xs">Replace</button>
+                    <button type="button" id="mqr-img-remove-btn" class="btn btn-ghost btn-xs">Remove</button>
+                  </div>
+                </div>
+
+                <div id="mqr-img-controls-wrap" class="mqr-img-controls-wrap hidden">
+                  <div style="margin-top: 10px;">
+                    <span class="mqr-subhead">Display Style</span>
+                    <div class="mqr-segmented-bar" id="mqr-img-mode-group">
+                      <button type="button" class="mqr-segmented-btn active" data-img-mode="visual">Visual QR Art</button>
+                      <button type="button" class="mqr-segmented-btn" data-img-mode="center">Center Logo</button>
+                    </div>
+                  </div>
+
+                  <div id="mqr-img-transform-card" class="mqr-img-card mqr-img-collapsed">
+                    <div class="mqr-img-card-head">
+                      <button type="button" class="mqr-img-card-toggle" data-target="mqr-img-transform-card" aria-expanded="false">
+                        <svg class="mqr-img-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        <span class="mqr-card-title" style="margin: 0;">Image Transform &amp; Tone</span>
+                      </button>
+                      <button type="button" id="mqr-img-reset-adj-btn" class="btn btn-ghost btn-xs">Reset</button>
+                    </div>
+                    <div class="mqr-img-card-body">
+                      <div class="mqr-img-slider-grid">
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Zoom</span>
+                            <span id="mqr-img-zoom-val" class="mqr-img-val">1.00&times;</span>
+                          </div>
+                          <input type="range" id="mqr-img-zoom" class="form-range" min="0.5" max="3" step="0.05" value="1">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Opacity</span>
+                            <span id="mqr-img-opacity-val" class="mqr-img-val">100%</span>
+                          </div>
+                          <input type="range" id="mqr-img-opacity" class="form-range" min="0" max="100" step="1" value="100">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Position X</span>
+                            <span id="mqr-img-pos-x-val" class="mqr-img-val">0%</span>
+                          </div>
+                          <input type="range" id="mqr-img-pos-x" class="form-range" min="-100" max="100" step="1" value="0">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Position Y</span>
+                            <span id="mqr-img-pos-y-val" class="mqr-img-val">0%</span>
+                          </div>
+                          <input type="range" id="mqr-img-pos-y" class="form-range" min="-100" max="100" step="1" value="0">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Brightness</span>
+                            <span id="mqr-img-brightness-val" class="mqr-img-val">1.00&times;</span>
+                          </div>
+                          <input type="range" id="mqr-img-brightness" class="form-range" min="0.2" max="2" step="0.05" value="1">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Contrast</span>
+                            <span id="mqr-img-contrast-val" class="mqr-img-val">1.00&times;</span>
+                          </div>
+                          <input type="range" id="mqr-img-contrast" class="form-range" min="0.2" max="2" step="0.05" value="1">
+                        </div>
+                        <div class="mqr-img-slider-row mqr-img-slider-span2">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Saturation</span>
+                            <span id="mqr-img-saturation-val" class="mqr-img-val">1.00&times;</span>
+                          </div>
+                          <input type="range" id="mqr-img-saturation" class="form-range" min="0" max="2" step="0.05" value="1">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="mqr-img-subject-card" class="mqr-img-card mqr-img-collapsed">
+                    <div class="mqr-img-card-head">
+                      <button type="button" class="mqr-img-card-toggle" data-target="mqr-img-subject-card" aria-expanded="false">
+                        <svg class="mqr-img-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        <span class="mqr-card-title" style="margin: 0;">Subject Focus &amp; Scan Protection</span>
+                      </button>
+                      <button type="button" id="mqr-img-reset-sub-btn" class="btn btn-ghost btn-xs">Reset</button>
+                    </div>
+                    <div class="mqr-img-card-body">
+                      <div style="margin-bottom: 10px;">
+                        <span class="mqr-subhead">Focus Shape</span>
+                        <div class="mqr-segmented-bar" id="mqr-img-subject-shape">
+                          <button type="button" class="mqr-segmented-btn active" data-sub-shape="ellipse">Ellipse</button>
+                          <button type="button" class="mqr-segmented-btn" data-sub-shape="rect">Rectangle</button>
+                          <button type="button" class="mqr-segmented-btn" data-sub-shape="off">Off</button>
+                        </div>
+                      </div>
+
+                      <label class="mqr-toggle-label" style="display: flex; align-items: center; gap: 8px; font-size: 0.78rem; margin-bottom: 10px;">
+                        <input type="checkbox" id="mqr-img-subject-outline">
+                        <span>Show focus outline (preview only)</span>
+                      </label>
+
+                      <div id="mqr-img-subject-geom" class="mqr-img-slider-grid" style="margin-bottom: 10px;">
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Horizontal</span>
+                            <span id="mqr-img-sub-x-val" class="mqr-img-val">0%</span>
+                          </div>
+                          <input type="range" id="mqr-img-sub-x" class="form-range" min="-50" max="50" step="1" value="0">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Vertical</span>
+                            <span id="mqr-img-sub-y-val" class="mqr-img-val">0%</span>
+                          </div>
+                          <input type="range" id="mqr-img-sub-y" class="form-range" min="-50" max="50" step="1" value="0">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Width</span>
+                            <span id="mqr-img-sub-w-val" class="mqr-img-val">60%</span>
+                          </div>
+                          <input type="range" id="mqr-img-sub-w" class="form-range" min="10" max="100" step="1" value="60">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Height</span>
+                            <span id="mqr-img-sub-h-val" class="mqr-img-val">75%</span>
+                          </div>
+                          <input type="range" id="mqr-img-sub-h" class="form-range" min="10" max="100" step="1" value="75">
+                        </div>
+                        <div class="mqr-img-slider-row mqr-img-slider-span2">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Soft Edge Fade</span>
+                            <span id="mqr-img-sub-soft-val" class="mqr-img-val">35%</span>
+                          </div>
+                          <input type="range" id="mqr-img-sub-soft" class="form-range" min="0" max="100" step="1" value="35">
+                        </div>
+                      </div>
+
+                      <div class="mqr-img-slider-grid">
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Dots on Subject</span>
+                            <span id="mqr-img-dots-sub-val" class="mqr-img-val">40%</span>
+                          </div>
+                          <input type="range" id="mqr-img-dots-sub" class="form-range" min="0" max="100" step="1" value="40">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Dots on Bg</span>
+                            <span id="mqr-img-dots-bg-val" class="mqr-img-val">100%</span>
+                          </div>
+                          <input type="range" id="mqr-img-dots-bg" class="form-range" min="0" max="100" step="1" value="100">
+                        </div>
+                        <div class="mqr-img-slider-row mqr-img-slider-span2">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Scan Protection</span>
+                            <span id="mqr-img-scan-prot-val" class="mqr-img-val">55%</span>
+                          </div>
+                          <input type="range" id="mqr-img-scan-prot" class="form-range" min="0" max="100" step="1" value="55">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="mqr-img-logo-card" class="mqr-img-card hidden">
+                    <div class="mqr-img-card-head">
+                      <button type="button" class="mqr-img-card-toggle" data-target="mqr-img-logo-card" aria-expanded="true">
+                        <svg class="mqr-img-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        <span class="mqr-card-title" style="margin: 0;">Center Logo Settings</span>
+                      </button>
+                    </div>
+                    <div class="mqr-img-card-body">
+                      <div class="mqr-img-slider-grid" style="margin-bottom: 10px;">
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Logo Size</span>
+                            <span id="mqr-img-logo-size-val" class="mqr-img-val">28%</span>
+                          </div>
+                          <input type="range" id="mqr-img-logo-size" class="form-range" min="15" max="45" step="1" value="28">
+                        </div>
+                        <div class="mqr-img-slider-row">
+                          <div class="mqr-img-slider-head">
+                            <span class="mqr-subhead">Cutout Margin</span>
+                            <span id="mqr-img-logo-margin-val" class="mqr-img-val">6px</span>
+                          </div>
+                          <input type="range" id="mqr-img-logo-margin" class="form-range" min="0" max="24" step="1" value="6">
+                        </div>
+                      </div>
+                      <label class="mqr-toggle-label" style="display: flex; align-items: center; gap: 8px; font-size: 0.78rem;">
+                        <input type="checkbox" id="mqr-img-logo-hide-dots" checked>
+                        <span>Clear QR dots behind center badge</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 </div>
 
@@ -2322,6 +2553,24 @@
         <div class="mobile-modal-footer">
           <button type="button" id="btn-cancel-i2p-sig" class="btn btn-secondary" style="flex: 1;">Cancel</button>
           <button type="button" id="btn-apply-i2p-sig" class="btn btn-primary" style="flex: 1;" disabled>Apply Signature</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mqr-zoom-modal" class="mobile-modal-overlay mqr-zoom-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mqr-zoom-title">
+      <div class="mqr-zoom-dialog">
+        <div class="mqr-zoom-head">
+          <div id="mqr-zoom-title" class="mqr-zoom-title">Live QR Preview</div>
+          <button type="button" id="mqr-zoom-close" class="btn-icon" aria-label="Close preview" style="width: 32px; height: 32px; border-radius: 50%;">✕</button>
+        </div>
+        <div class="mqr-zoom-stage">
+          <div id="mqr-zoom-mount" class="mqr-zoom-mount"></div>
+        </div>
+        <div id="mqr-zoom-scan-status" class="mqr-scan-status-pill info hidden" style="margin-top: 10px;"></div>
+        <div class="mqr-zoom-actions">
+          <button type="button" id="mqr-zoom-dl-png" class="btn btn-primary btn-sm" style="flex: 1;">Save PNG</button>
+          <button type="button" id="mqr-zoom-dl-svg" class="btn btn-secondary btn-sm" style="flex: 1;">Vector SVG</button>
+          <button type="button" id="mqr-zoom-dl-pdf" class="btn btn-secondary btn-sm">PDF</button>
         </div>
       </div>
     </div>

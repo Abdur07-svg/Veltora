@@ -532,7 +532,7 @@ const App = (() => {
     'file-renamer': 'bulk rename prefix suffix replace numbering',
     'batch-processor': 'multiple bulk convert compress zip',
     'download-all-zip': 'bundle package zip',
-    'qr-generator': 'qrcode barcode url svg png',
+    'qr-generator': 'qrcode barcode url svg png visual image art photo logo upi wifi',
     'image-to-pdf': 'photos signature crop editor a4 id card'
   };
 

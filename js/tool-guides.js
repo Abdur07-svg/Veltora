@@ -470,11 +470,11 @@ const ToolGuides = (() => {
     'qr-generator': {
       title: 'How to use QR Code Generator',
       steps: [
-        { label: 'Choose Content Type', desc: 'Select **URL**, **Plain Text**, **Image Link**, or **PDF Document Link**.' },
-        { label: 'Enter Information', desc: 'Type your website link or message with live character counter.' },
-        { label: 'Customize Style', desc: 'Pick foreground/background colors, dot patterns, corner eye shapes, and quiet margin.' },
-        { label: 'Add Center Logo (Optional)', desc: 'Upload your company or brand logo. High error correction is applied automatically.' },
-        { label: 'Download & Export', desc: 'Download as high-res **PNG** or true vector **SVG**, or copy directly to clipboard.' }
+        { label: 'Choose Content Type', desc: 'Select **Website URL**, **UPI Payment**, **Wi-Fi**, **Plain Text**, **Email**, or **Phone**.' },
+        { label: 'Enter Information', desc: 'Type your destination link, UPI details, or message with live preview updates.' },
+        { label: 'Customize Style or Image Art', desc: 'Pick **45 Presets**, **52 Frames**, fine-tuned dot shapes, or open **Image Art** to blend a custom photo into **Visual QR Art** or mount a **Center Logo**.' },
+        { label: 'Adjust Subject & Protection', desc: 'Tune **Zoom**, **Tone**, **Subject Focus** region, **Dots on Subject**, and **Scan Protection** while checking live scannability.' },
+        { label: 'Download & Export', desc: 'Download crisp **PNG**, **Vector SVG**, or **A4 PDF**, or copy directly to clipboard.' }
       ]
     },
     'pvc-card-maker': {
