@@ -11,6 +11,15 @@ const App = (() => {
       accepts: ['.pdf', 'application/pdf', 'image/*']
     },
     {
+      id: 'passport-photo-maker',
+      name: 'Passport Photo Maker',
+      category: ['image', 'edit'],
+      desc: 'Create 300 DPI passport & visa photo print sheets with custom size presets, background replacement, and automatic grid layout.',
+      icon: 'passport-photo',
+      badge: 'New',
+      accepts: ['image/jpeg', 'image/png', 'image/webp', '.jpg', '.jpeg', '.png', '.webp']
+    },
+    {
       id: 'pdf-compressor',
       name: 'PDF Compressor',
       category: ['pdf', 'compress'],
@@ -482,6 +491,7 @@ const App = (() => {
 
   const SEARCH_ALIASES = {
     'pvc-card-maker': 'pan epan aadhaar voter epic cr80 id card pvc print studio crop',
+    'passport-photo-maker': 'passport visa photo id 35x45 2x2 background remove white blue a4 4r 5r print sheet 300 dpi',
     'pdf-compressor': 'reduce shrink pdf size smaller document kb mb',
     'image-compressor': 'reduce shrink photo image size kb quality web',
     'pdf-to-jpg': 'export render pdf pages jpeg photos',
@@ -606,6 +616,7 @@ const App = (() => {
     if (window.FileRenamer) FileRenamer.init();
     if (window.BatchProcessor) BatchProcessor.init();
     if (window.PVCCardMaker) PVCCardMaker.init();
+    if (window.PassportPhotoMaker) PassportPhotoMaker.init();
   }
 
   function setupTheme() {
@@ -1701,6 +1712,7 @@ const App = (() => {
       ];
     } else {
       suggestions = [
+        { id: 'passport-photo-maker', name: 'Passport Photo Maker', desc: 'Size, remove bg & print multi-copy sheets' },
         { id: 'pvc-card-maker', name: 'PVC Card Maker', desc: 'Extract & print PAN, Aadhaar or Voter ID' },
         { id: 'image-compressor', name: 'Compress Image', desc: 'Reduce image file size with live preview' },
         { id: 'image-resizer', name: 'Resize Image', desc: 'Scale by dimensions or percentage' },
@@ -1972,7 +1984,8 @@ const App = (() => {
     () => window.FileRenamer,
     () => window.BatchProcessor,
     () => window.QRCodeGenerator,
-    () => window.PVCCardMaker
+    () => window.PVCCardMaker,
+    () => window.PassportPhotoMaker
   ];
 
   function resetAllToolStates() {
@@ -2269,6 +2282,9 @@ const App = (() => {
       if (handlerModule && typeof handlerModule.open === 'function') {
         handlerModule.open();
       }
+    } else if (toolId === 'passport-photo-maker') {
+      targetContainerId = 'tool-passport-photo-maker';
+      handlerModule = window.PassportPhotoMaker;
     }
 
     const targetEl = document.getElementById(targetContainerId);

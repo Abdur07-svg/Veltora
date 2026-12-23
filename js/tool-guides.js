@@ -10,6 +10,24 @@ const ToolGuides = (() => {
         { label: 'Download', desc: 'Tap **Download Compressed PDF** to save your reduced PDF.' }
       ]
     },
+    'pvc-card-maker': {
+      title: 'How to use PVC Card Maker',
+      steps: [
+        { label: 'Select Document', desc: 'Choose **PAN Card**, **Aadhaar Card**, or **Voter ID**.' },
+        { label: 'Upload Original File', desc: 'Upload the e-PAN, e-Aadhaar, or e-EPIC PDF or image.' },
+        { label: 'Crop Front & Back', desc: 'Verify or refine the auto-detected CR80 crop boundaries.' },
+        { label: 'Print & Export', desc: 'Download 300 DPI print-ready PVC cards or A4 printable PDF.' }
+      ]
+    },
+    'passport-photo-maker': {
+      title: 'How to use Passport Photo Maker',
+      steps: [
+        { label: 'Upload & Frame', desc: 'Drop a JPG, PNG, or WebP photo, then drag, zoom, or rotate inside the frame.' },
+        { label: 'Photo Size & Background', desc: 'Pick Indian Passport (35×45 mm), Visa/US (2×2 in), or custom size and replace background locally.' },
+        { label: 'Configure Print Sheet', desc: 'Select A4, A5, 4R, 5R, or custom paper, orientation, spacing, and number of copies.' },
+        { label: 'Preview & Export', desc: 'Inspect multi-page live previews and download 300 DPI PDF/JPG/PNG or print at 100% scale.' }
+      ]
+    },
     'image-compressor': {
       title: 'How to use Image Compressor',
       steps: [

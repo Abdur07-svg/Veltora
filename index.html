@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Veltora – Free Online File & PDF Tools</title>
-  <meta name="description" content="Compress, convert, merge, split and optimize PDFs and images with Veltora. Free, private, browser-based file tools with no server uploads.">
+  <title>Veltora – Free Online File, PDF &amp; Passport Photo Tools</title>
+  <meta name="description" content="Compress, convert, merge, split PDFs, optimize images, and create 300 DPI passport photo print sheets with Veltora. Free, private, browser-based file tools with no server uploads.">
   <meta name="google-site-verification" content="OVGVId5yYSPGElWHOadcBO1U7rOTmApUfcFklXKdHbQ" />
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://abdur07-svg.github.io/Veltora/">
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=4.0.2">
+  <link rel="stylesheet" href="style.css?v=4.1.0">
   <link rel="stylesheet" href="css/pvc-card-maker.css?v=4.0.2">
 
   <script src="vendor/pdf-lib.min.js"></script>
@@ -181,6 +181,10 @@
                 <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8"/><path d="M14 10h5"/><path d="M14 14h4"/></svg></div>
                 <div class="dropdown-item-text"><span class="dropdown-item-title">PVC Card Maker</span><span class="dropdown-item-desc">Extract &amp; prepare PVC cards</span></div>
               </a>
+              <a href="#passport-photo-maker" class="dropdown-item" data-tool="passport-photo-maker">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">Passport Photo Maker</span><span class="dropdown-item-desc">Resize, bg remove &amp; print sheet</span></div>
+              </a>
             </div>
           </li>
 
@@ -290,11 +294,15 @@
         </a>
         <a href="#" class="mobile-nav-item nav-home-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          <span>Home (53 Tools)</span>
+          <span>Home (54 Tools)</span>
         </a>
         <a href="mobile-app.html" id="mobile-apk-download-btn" class="mobile-nav-item" style="color: var(--color-primary-light); font-weight: 700;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span>Download Android APK</span>
+        </a>
+        <a href="#passport-photo-maker" class="mobile-nav-item" data-tool="passport-photo-maker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>
+          <span>Passport Photo Maker (New)</span>
         </a>
         <a href="#image-to-pdf" class="mobile-nav-item" data-tool="image-to-pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><circle cx="10" cy="12" r="2"></circle><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"></path></svg>
@@ -306,7 +314,7 @@
         </a>
         <a href="#" class="mobile-nav-item" data-nav-filter="image">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-          <span>Image Tools (29)</span>
+          <span>Image Tools (30)</span>
         </a>
         <a href="#" class="mobile-nav-item" data-nav-filter="file">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
@@ -348,9 +356,9 @@
                 Free browser-based tools to compress, convert, edit and organize your files.
               </p>
               <div class="hero-stat-pills" aria-label="Tool suite summary">
-                <span class="hero-stat-pill hero-stat-pill-strong">53 Tools</span>
+                <span class="hero-stat-pill hero-stat-pill-strong">54 Tools</span>
                 <span class="hero-stat-pill">20 PDF</span>
-                <span class="hero-stat-pill">29 Images</span>
+                <span class="hero-stat-pill">30 Images</span>
                 <span class="hero-stat-pill">8 File Utilities</span>
               </div>
             </div>
@@ -594,7 +602,7 @@
       <div class="container">
         <div class="directory-header-row">
           <h2 class="directory-heading">All Tools</h2>
-          <span id="directory-count-meta" class="directory-count-meta">53 tools</span>
+          <span id="directory-count-meta" class="directory-count-meta">54 tools</span>
         </div>
 
         <div id="tools-grid" class="tools-grid">
@@ -610,6 +618,21 @@
             <p class="tool-card-desc">Extract PAN, Aadhaar, and Voter ID cards from PDFs or images, adjust cropping, and prepare print-ready PVC card layouts.</p>
             <div class="tool-card-footer">
               <span>Make PVC Card</span>
+              <svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="tool-card" data-tool="passport-photo-maker" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>
+              </div>
+              <span class="tool-badge">New</span>
+            </div>
+            <h3 class="tool-card-title">Passport Photo Maker</h3>
+            <p class="tool-card-desc">Create 300 DPI passport &amp; visa photos with custom size presets, background color replacement, and automatic printable grid layouts.</p>
+            <div class="tool-card-footer">
+              <span>Make Passport Photos</span>
               <svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </div>
           </div>
@@ -1389,7 +1412,7 @@
 
         <div id="tools-pagination" class="tools-pagination">
           <div class="pagination-summary-row">
-            <div class="pagination-info" id="pagination-info">Showing 1–12 of 53 tools</div>
+            <div class="pagination-info" id="pagination-info">Showing 1–12 of 54 tools</div>
             <button type="button" id="toggle-show-all-btn" class="pagination-btn pagination-show-all-btn" aria-pressed="false">Show All</button>
           </div>
           <div id="pagination-controls" class="pagination-controls">
@@ -2274,6 +2297,430 @@
   <div id="pvc-print-stage" aria-hidden="true"></div>
 
 
+        </div>
+
+        <div id="tool-passport-photo-maker" class="tool-workspace-container hidden">
+          <div class="ppm-privacy-bar">
+            <div class="ppm-privacy-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Your photos are processed directly in your browser. They are never uploaded to our servers.</span>
+            </div>
+            <button type="button" id="ppm-workflow-reset-btn" class="btn btn-xs btn-secondary">Reset Workflow</button>
+          </div>
+
+          <div id="ppm-error-banner" class="ppm-alert-banner hidden" role="alert"></div>
+
+          <div class="ppm-stepper" role="tablist" aria-label="Passport Photo Maker steps">
+            <button type="button" class="ppm-step-tab is-active" data-step="1">
+              <span class="ppm-step-num">1</span>
+              <span>Upload &amp; Edit</span>
+            </button>
+            <button type="button" class="ppm-step-tab" data-step="2" disabled>
+              <span class="ppm-step-num">2</span>
+              <span>Photo Settings</span>
+            </button>
+            <button type="button" class="ppm-step-tab" data-step="3" disabled>
+              <span class="ppm-step-num">3</span>
+              <span>Print Layout</span>
+            </button>
+            <button type="button" class="ppm-step-tab" data-step="4" disabled>
+              <span class="ppm-step-num">4</span>
+              <span>Preview &amp; Export</span>
+            </button>
+          </div>
+
+          <div id="ppm-upload-empty" class="empty-drop-state">
+            <div id="ppm-dropzone" class="tool-dropzone">
+              <div class="dropzone-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>
+              </div>
+              <h3 class="dropzone-title">Upload Your Photograph</h3>
+              <p class="dropzone-desc">Drag &amp; drop a front-facing JPG, PNG, or WebP portrait (max 50 MB)</p>
+              <button id="ppm-browse-btn" type="button" class="btn btn-primary btn-action-primary">+ Choose Photo</button>
+              <input type="file" id="ppm-file-input" class="hidden" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            </div>
+          </div>
+
+          <div id="ppm-studio-shell" class="hidden">
+            <div class="ppm-file-strip">
+              <div id="ppm-file-meta" class="ppm-file-meta">photo.jpg</div>
+              <div class="ppm-file-actions">
+                <button type="button" id="ppm-replace-btn" class="btn btn-xs btn-secondary">Replace Photo</button>
+                <button type="button" id="ppm-remove-btn" class="btn btn-xs btn-ghost">Remove</button>
+              </div>
+            </div>
+
+            <!-- STEP 1: Upload & Edit -->
+            <div class="ppm-step-panel" data-step="1">
+              <div class="ppm-two-col">
+                <div class="ppm-panel">
+                  <h3 class="ppm-panel-title">Adjust &amp; Frame Photograph</h3>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label">
+                      <span>Zoom</span>
+                      <span id="ppm-zoom-val" class="range-val-badge">100%</span>
+                    </div>
+                    <div class="ppm-inline-row">
+                      <button type="button" id="ppm-zoom-out-btn" class="btn btn-xs btn-secondary" aria-label="Zoom out">&minus;</button>
+                      <input type="range" id="ppm-zoom-range" class="range-slider" min="50" max="300" value="100" aria-label="Zoom level">
+                      <button type="button" id="ppm-zoom-in-btn" class="btn btn-xs btn-secondary" aria-label="Zoom in">+</button>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label">
+                      <span>Rotate</span>
+                    </div>
+                    <div class="ppm-inline-row">
+                      <button type="button" id="ppm-rotate-left-btn" class="btn btn-sm btn-secondary" style="flex: 1;">Rotate Left 90&deg;</button>
+                      <button type="button" id="ppm-rotate-right-btn" class="btn btn-sm btn-secondary" style="flex: 1;">Rotate Right 90&deg;</button>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label">
+                      <span>Straighten Angle</span>
+                      <span id="ppm-tilt-val" class="range-val-badge">0&deg;</span>
+                    </div>
+                    <input type="range" id="ppm-tilt-range" class="range-slider" min="-15" max="15" step="0.5" value="0" aria-label="Straighten tilt angle">
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer; color: var(--text-secondary);">
+                      <input type="checkbox" id="ppm-guide-toggle" checked style="accent-color: var(--color-primary); width: 16px; height: 16px;">
+                      <span>Show face positioning guide overlay (preview only)</span>
+                    </label>
+                  </div>
+
+                  <div class="ppm-step-footer" style="margin-top: 12px;">
+                    <button type="button" id="ppm-reset-adjust-btn" class="btn btn-sm btn-secondary">Reset Adjustments</button>
+                    <button type="button" id="ppm-next-step2-btn" class="btn btn-primary btn-action-primary">Next: Photo Settings &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="ppm-panel">
+                  <h3 class="ppm-panel-title">Live Frame Preview</h3>
+                  <div class="ppm-canvas-stage">
+                    <canvas id="ppm-edit-canvas"></canvas>
+                    <p class="ppm-stage-hint">Drag photo inside frame to center head &amp; shoulders · Scroll to zoom</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Passport Photo Settings -->
+            <div class="ppm-step-panel hidden" data-step="2">
+              <div class="ppm-two-col">
+                <div class="ppm-panel">
+                  <h3 class="ppm-panel-title">Photo Size &amp; Background</h3>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label">
+                      <span>Photo Size Preset</span>
+                    </div>
+                    <div class="ppm-choice-grid">
+                      <button type="button" class="ppm-choice-btn ppm-size-btn active" data-preset="indian-passport">
+                        <strong>Indian Passport</strong>
+                        <small>35 &times; 45 mm</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-size-btn" data-preset="standard-passport">
+                        <strong>Standard Passport</strong>
+                        <small>35 &times; 45 mm</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-size-btn" data-preset="visa">
+                        <strong>Visa Photo</strong>
+                        <small>2 &times; 2 inch</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-size-btn" data-preset="us-passport">
+                        <strong>US Passport</strong>
+                        <small>2 &times; 2 inch</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-size-btn" data-preset="custom">
+                        <strong>Custom Size</strong>
+                        <small>mm or inches</small>
+                      </button>
+                    </div>
+                    <div id="ppm-photo-dims-readout" class="ppm-seg-status" style="margin-top: 8px; font-weight: 600;">
+                      35 &times; 45 mm &middot; 413&times;531 px @ 300 DPI
+                    </div>
+                  </div>
+
+                  <div id="ppm-custom-size-row" class="ppm-control-group hidden">
+                    <div class="ppm-num-fields">
+                      <div>
+                        <label class="form-label" for="ppm-custom-w-input">Width</label>
+                        <input type="number" id="ppm-custom-w-input" class="form-control" min="10" max="180" step="0.1" value="35">
+                      </div>
+                      <div>
+                        <label class="form-label" for="ppm-custom-h-input">Height</label>
+                        <input type="number" id="ppm-custom-h-input" class="form-control" min="10" max="220" step="0.1" value="45">
+                      </div>
+                      <div>
+                        <label class="form-label" for="ppm-custom-unit-select">Unit</label>
+                        <select id="ppm-custom-unit-select" class="form-control">
+                          <option value="mm">mm</option>
+                          <option value="in">inch</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label">
+                      <span>Background Color (Browser Segmentation)</span>
+                    </div>
+                    <div class="ppm-bg-grid">
+                      <button type="button" class="ppm-bg-btn active" data-bg="original">
+                        <span class="ppm-bg-swatch" style="background: linear-gradient(135deg, #cbd5e1 45%, #94a3b8 55%);"></span>
+                        <span>Original</span>
+                      </button>
+                      <button type="button" class="ppm-bg-btn" data-bg="white">
+                        <span class="ppm-bg-swatch" style="background: #FFFFFF;"></span>
+                        <span>White</span>
+                      </button>
+                      <button type="button" class="ppm-bg-btn" data-bg="light-blue">
+                        <span class="ppm-bg-swatch" style="background: #CBE6FF;"></span>
+                        <span>Light Blue</span>
+                      </button>
+                      <button type="button" class="ppm-bg-btn" data-bg="blue">
+                        <span class="ppm-bg-swatch" style="background: #2563EB;"></span>
+                        <span>Blue</span>
+                      </button>
+                      <button type="button" class="ppm-bg-btn" data-bg="red">
+                        <span class="ppm-bg-swatch" style="background: #DC2626;"></span>
+                        <span>Red</span>
+                      </button>
+                      <button type="button" class="ppm-bg-btn" data-bg="grey">
+                        <span class="ppm-bg-swatch" style="background: #D1D5DB;"></span>
+                        <span>Grey</span>
+                      </button>
+                      <div class="ppm-color-picker-wrap">
+                        <button type="button" class="ppm-bg-btn" data-bg="custom">
+                          <span>Custom</span>
+                        </button>
+                        <input type="color" id="ppm-custom-bg-input" value="#CBE6FF" aria-label="Custom background color">
+                      </div>
+                    </div>
+                    <div id="ppm-seg-status" class="ppm-seg-status">
+                      Original photograph background is preserved with zero masking.
+                    </div>
+                  </div>
+
+                  <div id="ppm-feather-group" class="ppm-control-group hidden">
+                    <div class="ppm-num-fields">
+                      <div>
+                        <div class="ppm-control-label">
+                          <span>Hair &amp; Edge Softness</span>
+                          <span id="ppm-feather-val" class="range-val-badge">0.5px</span>
+                        </div>
+                        <input type="range" id="ppm-feather-range" class="range-slider" min="0" max="3" step="0.5" value="0.5" aria-label="Edge softness">
+                      </div>
+                      <div>
+                        <div class="ppm-control-label">
+                          <span>Edge / Halo Cleanup</span>
+                          <span id="ppm-trim-val" class="range-val-badge">0</span>
+                        </div>
+                        <input type="range" id="ppm-trim-range" class="range-slider" min="-25" max="25" step="1" value="0" aria-label="Edge cleanup threshold">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ppm-step-footer">
+                    <button type="button" id="ppm-back-step1-btn" class="btn btn-secondary">&larr; Back</button>
+                    <button type="button" id="ppm-next-step3-btn" class="btn btn-primary btn-action-primary">Next: Print Layout &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="ppm-panel">
+                  <h3 class="ppm-panel-title">Photo Settings Preview</h3>
+                  <div class="ppm-canvas-stage ppm-settings-stage">
+                    <div class="ppm-preview-canvas-wrap">
+                      <canvas id="ppm-settings-preview-canvas"></canvas>
+                      <div id="ppm-settings-processing-pill" class="ppm-processing-pill hidden" aria-live="polite">
+                        <svg class="ppm-spinner-arc" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle class="ppm-arc-track" cx="12" cy="12" r="9"/>
+                          <path class="ppm-arc-sweep" d="M12 3a9 9 0 0 1 9 9"/>
+                        </svg>
+                        <span id="ppm-processing-pill-text">Removing background...</span>
+                      </div>
+                    </div>
+                    <p class="ppm-stage-hint">Aspect ratio stays locked &mdash; faces are never stretched or distorted</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Print Sheet Configuration -->
+            <div class="ppm-step-panel hidden" data-step="3">
+              <div class="ppm-two-col">
+                <div class="ppm-panel">
+                  <h3 class="ppm-panel-title">Print Sheet Configuration</h3>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label"><span>Paper Size</span></div>
+                    <div class="ppm-choice-grid">
+                      <button type="button" class="ppm-choice-btn ppm-paper-btn active" data-paper="a4">
+                        <strong>A4</strong>
+                        <small>210 &times; 297 mm</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-paper-btn" data-paper="a5">
+                        <strong>A5</strong>
+                        <small>148 &times; 210 mm</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-paper-btn" data-paper="4r">
+                        <strong>4R (4&times;6 in)</strong>
+                        <small>102 &times; 152 mm</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-paper-btn" data-paper="5r">
+                        <strong>5R (5&times;7 in)</strong>
+                        <small>127 &times; 178 mm</small>
+                      </button>
+                      <button type="button" class="ppm-choice-btn ppm-paper-btn" data-paper="custom">
+                        <strong>Custom</strong>
+                        <small>Defined mm</small>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="ppm-custom-paper-row" class="ppm-control-group hidden">
+                    <div class="ppm-num-fields">
+                      <div>
+                        <label class="form-label" for="ppm-paper-w-input">Paper Width (mm)</label>
+                        <input type="number" id="ppm-paper-w-input" class="form-control" min="40" max="600" value="210">
+                      </div>
+                      <div>
+                        <label class="form-label" for="ppm-paper-h-input">Paper Height (mm)</label>
+                        <input type="number" id="ppm-paper-h-input" class="form-control" min="40" max="800" value="297">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label"><span>Orientation</span></div>
+                    <div class="ppm-inline-row">
+                      <button type="button" class="btn btn-sm btn-secondary ppm-orient-btn active" data-orient="portrait" style="flex: 1;">Portrait</button>
+                      <button type="button" class="btn btn-sm btn-secondary ppm-orient-btn" data-orient="landscape" style="flex: 1;">Landscape</button>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-control-label">
+                      <span>Number of Copies</span>
+                      <span id="ppm-total-pages-badge" class="range-val-badge">1 page</span>
+                    </div>
+                    <div class="ppm-inline-row">
+                      <button type="button" id="ppm-copies-dec-btn" class="btn btn-sm btn-secondary" aria-label="Decrease copies">&minus;</button>
+                      <input type="number" id="ppm-copies-input" class="form-control" min="1" max="500" value="6" style="max-width: 110px; text-align: center;" aria-label="Number of copies">
+                      <button type="button" id="ppm-copies-inc-btn" class="btn btn-sm btn-secondary" aria-label="Increase copies">+</button>
+                    </div>
+                    <div class="ppm-copy-chips">
+                      <button type="button" class="ppm-copy-chip" data-copies="1">1</button>
+                      <button type="button" class="ppm-copy-chip" data-copies="2">2</button>
+                      <button type="button" class="ppm-copy-chip" data-copies="4">4</button>
+                      <button type="button" class="ppm-copy-chip active" data-copies="6">6</button>
+                      <button type="button" class="ppm-copy-chip" data-copies="8">8</button>
+                      <button type="button" class="ppm-copy-chip" data-copies="12">12</button>
+                      <button type="button" class="ppm-copy-chip" data-copies="16">16</button>
+                      <button type="button" class="ppm-copy-chip" data-copies="24">24</button>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <div class="ppm-num-fields">
+                      <div>
+                        <label class="form-label" for="ppm-gapx-input">H Spacing (mm)</label>
+                        <input type="number" id="ppm-gapx-input" class="form-control" min="0" max="30" step="0.5" value="4.5">
+                      </div>
+                      <div>
+                        <label class="form-label" for="ppm-gapy-input">V Spacing (mm)</label>
+                        <input type="number" id="ppm-gapy-input" class="form-control" min="0" max="30" step="0.5" value="4">
+                      </div>
+                      <div>
+                        <label class="form-label" for="ppm-margin-input">Margin (mm)</label>
+                        <input type="number" id="ppm-margin-input" class="form-control" min="0" max="40" step="0.5" value="5">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ppm-control-group">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer; color: var(--text-secondary);">
+                      <input type="checkbox" id="ppm-cutlines-toggle" checked style="accent-color: var(--color-primary); width: 16px; height: 16px;">
+                      <span>Include thin cut guide lines around each photo</span>
+                    </label>
+                  </div>
+
+                  <div id="ppm-layout-warning" class="ppm-alert-banner hidden" role="alert"></div>
+
+                  <div class="ppm-step-footer">
+                    <button type="button" id="ppm-back-step2-btn" class="btn btn-secondary">&larr; Back</button>
+                    <button type="button" id="ppm-next-step4-btn" class="btn btn-primary btn-action-primary">Preview &amp; Export &rarr;</button>
+                  </div>
+                </div>
+
+                <div class="ppm-panel">
+                  <h3 class="ppm-panel-title">Automatic Grid Preview</h3>
+                  <div class="ppm-mini-sheet-wrap">
+                    <canvas id="ppm-mini-sheet-canvas"></canvas>
+                    <div id="ppm-layout-summary" class="ppm-stage-hint" style="font-weight: 600; color: var(--text-primary);">
+                      Up to 6 photos per row &middot; Aligned from left side
+                    </div>
+                    <p class="ppm-stage-hint" style="margin-top: 0;">Maximum 6 photos per row. Extra copies spill automatically onto new pages at true physical dimensions.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Live Print Preview & Export -->
+            <div class="ppm-step-panel hidden" data-step="4">
+              <div class="ppm-panel">
+                <div class="ppm-preview-toolbar">
+                  <div>
+                    <h3 class="ppm-panel-title" style="margin-bottom: 4px;">Live Print Sheet Preview</h3>
+                    <div id="ppm-final-specs" style="font-size: 0.82rem; color: var(--text-secondary);"></div>
+                  </div>
+                  <div class="ppm-inline-row" style="flex-wrap: wrap;">
+                    <div id="ppm-page-nav-bar" class="ppm-inline-row hidden">
+                      <button type="button" id="ppm-prev-page-btn" class="btn btn-xs btn-secondary">&larr; Prev</button>
+                      <span id="ppm-page-indicator" style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Page 1 of 1</span>
+                      <button type="button" id="ppm-next-page-btn" class="btn btn-xs btn-secondary">Next &rarr;</button>
+                    </div>
+                    <div class="ppm-inline-row" role="group" aria-label="Preview zoom">
+                      <button type="button" class="btn btn-xs btn-secondary ppm-pzoom-btn active" data-pzoom="fit">Fit</button>
+                      <button type="button" class="btn btn-xs btn-secondary ppm-pzoom-btn" data-pzoom="0.75">75%</button>
+                      <button type="button" class="btn btn-xs btn-secondary ppm-pzoom-btn" data-pzoom="1">100%</button>
+                      <button type="button" class="btn btn-xs btn-secondary ppm-pzoom-btn" data-pzoom="1.5">150%</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="ppm-final-warning" class="ppm-alert-banner hidden" role="alert"></div>
+
+                <div id="ppm-final-stage" class="ppm-final-stage">
+                  <canvas id="ppm-final-sheet-canvas" class="is-fit"></canvas>
+                </div>
+
+                <div class="ppm-export-actions">
+                  <button type="button" id="ppm-print-btn" class="btn btn-primary btn-action-primary ppm-print-glow">Print Sheet</button>
+                  <button type="button" id="ppm-dl-pdf-btn" class="btn btn-secondary">Download PDF (300 DPI)</button>
+                  <button type="button" id="ppm-dl-jpg-btn" class="btn btn-secondary">Download JPG</button>
+                  <button type="button" id="ppm-dl-png-btn" class="btn btn-secondary">Download PNG</button>
+                  <button type="button" id="ppm-back-step3-btn" class="btn btn-ghost" style="margin-left: auto;">&larr; Modify Settings</button>
+                </div>
+
+                <p class="ppm-print-note">
+                  <strong>Print tip:</strong> Select Actual Size / 100% scale in your printer settings for accurate physical dimensions.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ppm-disclaimer">
+            <strong>Official Compliance Notice:</strong> Official passport, visa, and ID photograph requirements (including head height ratio, neutral expression, lighting, glasses, and exact background shade) vary by country and document type. Veltora processes your photograph locally without automatically verifying or guaranteeing official acceptance.
+          </div>
         </div>
 
                 <div id="tool-pdf-compressor" class="tool-workspace-container hidden">
@@ -5787,6 +6234,7 @@
               <li><a href="#" class="footer-view-all" data-nav-filter="image">Image Tools</a></li>
               <li><a href="#" class="footer-view-all" data-nav-filter="file">File Utilities</a></li>
               <li><a href="#pvc-card-maker" data-tool="pvc-card-maker">PVC Card Maker</a></li>
+              <li><a href="#passport-photo-maker" data-tool="passport-photo-maker">Passport Photo Maker</a></li>
             </ul>
           </details>
 
@@ -6566,7 +7014,7 @@
     <div class="command-palette-card">
       <div class="cp-search-bar">
         <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 53 tools (e.g. compress pdf, png to jpg, aadhaar, exif)..." autocomplete="off" aria-label="Global tool search">
+        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 54 tools (e.g. compress pdf, passport photo, aadhaar, exif)..." autocomplete="off" aria-label="Global tool search">
         <button type="button" id="cp-clear-btn" class="cp-clear-btn hidden">Clear</button>
         <kbd>Esc</kbd>
       </div>
@@ -6580,7 +7028,7 @@
           <span><kbd>&crarr;</kbd> Open tool</span>
           <span><kbd>Esc</kbd> Close</span>
         </div>
-        <span id="cp-result-count">53 tools</span>
+        <span id="cp-result-count">54 tools</span>
       </div>
     </div>
   </div>
@@ -6672,6 +7120,7 @@
   <script src="js/cardcraft/crop-editor.js"></script>
   <script src="js/cardcraft/print-engine.js"></script>
   <script src="js/pvc-card-maker.js"></script>
+  <script src="js/passport-photo-maker.js"></script>
   <script src="js/tool-guides.js"></script>
   <script src="js/app.js?v=3.0.0"></script>
 </body>
