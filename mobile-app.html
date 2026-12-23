@@ -153,10 +153,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-on-surface">
 
-  <!-- Desktop Browser Landing View (md and above) -->
   <div class="hidden md:flex min-h-screen flex-col">
 
-    <!-- Top Papercraft Navigation -->
     <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
         <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
@@ -183,10 +181,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-section flex flex-col gap-section">
 
-      <!-- Hero Section: Editorial Pitch + Layered App Mockup Pair -->
       <section id="overview" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-          <!-- Privacy Trust Chip -->
           <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary self-start">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
             <span class="font-label text-label-md" data-design-text-token="label-md">Veltora Mobile · 100% Client-Side Privacy</span>
@@ -201,7 +197,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
 
-          <!-- Primary & Secondary CTAs -->
           <div class="flex flex-wrap items-center gap-gutter-md">
             <button type="button" data-apk-trigger="true" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary border border-light-primary shadow-[2px_3px_0_0_rgba(28,28,23,0.22)] hover:-translate-y-0.5 transition-transform duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">android</span>
@@ -214,7 +209,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </a>
           </div>
 
-          <!-- Key App Metrics -->
           <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">52</span>
@@ -231,7 +225,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- Right: Layered Papercraft App Screen Showcase -->
         <div class="lg:col-span-6 relative pt-gutter-xs pl-gutter-xs">
           <div aria-hidden="true" class="absolute inset-0 top-gutter-sm left-gutter-sm rounded-lg bg-light-surface-container-high border border-light-outline-variant"></div>
           <div class="relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[4px_5px_0_0_rgba(28,28,23,0.12)] p-gutter-lg">
@@ -254,7 +247,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- 8 Tool Categories Grid (from Mobile App) -->
       <section id="categories" class="scroll-mt-24 flex flex-col gap-gutter-lg">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
           <div class="flex flex-col gap-gutter-xs">
@@ -333,9 +325,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Feature Deep-Dive: PDF to PNG & QR Code Studio -->
       <section id="qr-studio" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
-        <!-- Feature 1: PDF to PNG -->
         <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[3px_4px_0_0_rgba(28,28,23,0.10)] grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
           <div class="sm:col-span-5">
             <div class="rounded-lg overflow-hidden border-2 border-light-on-surface bg-light-surface-container-low shadow-[2px_3px_0_0_rgba(28,28,23,0.16)]">
@@ -355,7 +345,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </article>
 
-        <!-- Feature 2: QR Code Generator -->
         <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[3px_4px_0_0_rgba(28,28,23,0.10)] grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
           <div class="sm:col-span-5">
             <div class="rounded-lg overflow-hidden border-2 border-light-on-surface bg-light-surface-container-low shadow-[2px_3px_0_0_rgba(28,28,23,0.16)]">
@@ -380,7 +369,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
-      <!-- How It Works: 3-Step Papercraft Workflow -->
       <section id="how-it-works" class="flex flex-col gap-gutter-lg">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
           <div class="flex flex-col gap-gutter-xs">
@@ -428,9 +416,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Local-First Comparison + Quick FAQ -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        <!-- Left: Local-First vs Cloud -->
         <div class="lg:col-span-6 p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[3px_4px_0_0_rgba(28,28,23,0.10)] flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
             <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Why Local Workbench?</h2>
@@ -464,7 +450,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- Right: FAQ Accordion -->
         <div id="faq" class="lg:col-span-6 p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[3px_4px_0_0_rgba(28,28,23,0.10)] flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
             <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Quick Questions</h2>
@@ -496,7 +481,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Bottom Papercraft CTA Banner -->
       <section id="download" class="relative pt-gutter-xs pl-gutter-xs">
         <div aria-hidden="true" class="absolute inset-0 top-gutter-sm left-gutter-sm rounded-lg bg-light-surface-container-high border border-light-outline-variant"></div>
         <div class="relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[4px_5px_0_0_rgba(28,28,23,0.12)] p-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
@@ -518,7 +502,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Shared Footer -->
     <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-auto">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
         <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">© 2026 Veltora · Mobile &amp; Web</span>
@@ -528,10 +511,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <!-- Mobile Browser Landing View (below md) -->
   <div class="flex md:hidden min-h-screen flex-col">
 
-    <!-- Mobile Header -->
     <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
       <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
         <a href="#mobile-top" class="flex items-center gap-gutter-xs">
@@ -549,7 +530,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main id="mobile-top" class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
 
-      <!-- Hero -->
       <section class="flex flex-col gap-gutter-md">
         <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary self-start">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
@@ -575,7 +555,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </a>
         </div>
 
-        <!-- App Screens Pair -->
         <div class="relative pt-gutter-xs pl-gutter-xs">
           <div aria-hidden="true" class="absolute inset-0 top-gutter-sm left-gutter-sm rounded-lg bg-light-surface-container-high border border-light-outline-variant"></div>
           <div class="relative rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[3px_4px_0_0_rgba(28,28,23,0.12)] p-gutter-sm grid grid-cols-2 gap-gutter-sm">
@@ -589,7 +568,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- 8 Categories Compact Papercraft Grid -->
       <section class="flex flex-col gap-gutter-sm">
         <div class="flex items-end justify-between border-b border-light-outline-variant pb-gutter-xs">
           <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">8 Craft Folders</h2>
@@ -662,7 +640,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Interactive Feature Tabs: Lossless Conversion vs Design Studio -->
       <section class="flex flex-col gap-gutter-sm">
         <div role="tablist" aria-label="Featured tools" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant">
           <button id="tab-lossless" type="button" role="tab" aria-selected="true" aria-controls="panel-lossless" class="px-gutter-sm py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary shadow-[1px_2px_0_0_rgba(28,28,23,0.18)] flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
@@ -733,7 +710,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
-      <!-- 3-Step Local Processing -->
       <section class="flex flex-col gap-gutter-sm">
         <div class="flex items-end justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
           <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">How It Works</h2>
@@ -769,7 +745,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Quick FAQ -->
       <section class="flex flex-col gap-gutter-sm">
         <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Quick Questions</h2>
         <div class="flex flex-col gap-gutter-xs">
@@ -784,7 +759,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Bottom Download Card -->
       <section id="mobile-download" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[3px_4px_0_0_rgba(28,28,23,0.12)] flex flex-col gap-gutter-sm">
         <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Carry all 52 tools offline.</h2>
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Install the Android APK or open the browser workbench anytime.</p>
@@ -802,7 +776,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <!-- Papercraft Desktop / iOS Info Popup (APK Download restricted to Android browsers) -->
   <div id="apk-info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="apk-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md">
     <div id="apk-modal-backdrop" class="absolute inset-0 bg-light-on-surface/55"></div>
     <div class="relative w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-[4px_5px_0_0_rgba(28,28,23,0.22)] overflow-hidden">
@@ -845,7 +818,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <!-- Toast Banner for Android APK Download Status -->
   <div id="apk-toast" hidden role="status" aria-live="polite" class="fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-md bg-light-on-surface text-light-surface border border-light-on-surface shadow-[3px_4px_0_0_rgba(28,28,23,0.25)] font-label text-label-md flex items-center gap-gutter-xs max-w-[90vw]">
     <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">download_done</span>
     <span id="apk-toast-text">Starting Veltora-Mobile.apk download...</span>
