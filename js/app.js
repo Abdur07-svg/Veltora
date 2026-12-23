@@ -104,7 +104,7 @@ const App = (() => {
       id: 'image-converter',
       name: 'Image Converter',
       category: ['image', 'convert'],
-      desc: 'Universal image converter for JPG, PNG, WebP, GIF and BMP formats with instant ZIP download.',
+      desc: 'Universal image converter for JPG, PNG, WebP, SVG, GIF and BMP formats with instant ZIP download.',
       icon: 'convert-img',
       badge: 'Universal',
       accepts: ['image/*']
@@ -501,7 +501,7 @@ const App = (() => {
     'jpg-to-pdf': 'photos images compile pdf',
     'png-to-pdf': 'screenshots graphics compile pdf',
     'image-resizer': 'dimensions width height pixels scale aspect ratio',
-    'image-converter': 'format webp jpg png gif bmp',
+    'image-converter': 'format webp jpg png svg vector gif bmp png to svg jpg to svg',
     'pdf-extractor': 'extract select keep specific pages',
     'pdf-merger': 'combine join bind append pdfs',
     'pdf-splitter': 'divide separate cut pages ranges',

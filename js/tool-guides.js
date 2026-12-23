@@ -108,7 +108,7 @@ const ToolGuides = (() => {
       title: 'How to use Image Converter',
       steps: [
         { label: 'Add Images', desc: 'Tap **+ Add Images** to select JPG, PNG, WebP, GIF, or BMP files.' },
-        { label: 'Select Target Format', desc: 'Choose **PNG**, **JPG / JPEG**, or **WebP**.' },
+        { label: 'Select Target Format', desc: 'Choose **PNG**, **JPG / JPEG**, **WebP**, **SVG**, **GIF**, or **BMP**.' },
         { label: 'Convert', desc: 'Tap **Convert Format** to process all images in bulk.' },
         { label: 'Download', desc: 'Tap **Download All (ZIP)** to download your converted files.' }
       ]
