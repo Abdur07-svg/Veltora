@@ -67,9 +67,13 @@ public final class UpdateDialogUi {
         downloadStatusTv = null;
     }
 
+    public boolean isShowing() {
+        return currentDialog != null && currentDialog.isShowing();
+    }
+
     public void showUpdateAvailable(final UpdateCheckResult result, final UpdatePromptActions actions) {
         if (activity == null || activity.isFinishing() || result == null || result.info == null) return;
-        dismissActiveDialog();
+        if (isShowing()) return;
 
         final UpdateCheckResult.UpdateInfo info = result.info;
         final Palette pal = Palette.of(isDarkTheme);
@@ -93,16 +97,16 @@ public final class UpdateDialogUi {
         titleCol.setOrientation(LinearLayout.VERTICAL);
 
         TextView titleTv = new TextView(activity);
-        titleTv.setText("Veltora Update Available");
+        titleTv.setText("A New Update is Available!");
         titleTv.setTextColor(pal.textPrimary);
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f);
         titleTv.setTypeface(null, Typeface.BOLD);
         titleCol.addView(titleTv);
 
         TextView subtitleTv = new TextView(activity);
-        subtitleTv.setText("A New Update is Available");
+        subtitleTv.setText("Veltora Update Ready");
         subtitleTv.setTextColor(pal.coral);
-        subtitleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        subtitleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         subtitleTv.setTypeface(null, Typeface.BOLD);
         titleCol.addView(subtitleTv);
 
@@ -110,7 +114,7 @@ public final class UpdateDialogUi {
         card.addView(headerRow);
 
         TextView descTv = new TextView(activity);
-        descTv.setText("A newer version of Veltora is ready to download and install.");
+        descTv.setText("A new version of Veltora is ready to install.");
         descTv.setTextColor(pal.textSecondary);
         descTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         descTv.setPadding(0, dp(12), 0, dp(10));
@@ -167,7 +171,7 @@ public final class UpdateDialogUi {
         notesScroll.addView(notesTv);
         card.addView(notesScroll);
 
-        // Buttons Row: Later + Update Now
+        // Buttons Row: Remind Me Later + Update Now
         LinearLayout btnRow = new LinearLayout(activity);
         btnRow.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams btnRowLp = new LinearLayout.LayoutParams(
@@ -177,20 +181,20 @@ public final class UpdateDialogUi {
         btnRowLp.topMargin = dp(16);
         btnRow.setLayoutParams(btnRowLp);
 
-        Button laterBtn = buildSecondaryButton("Later", pal);
-        LinearLayout.LayoutParams leftLp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        Button laterBtn = buildSecondaryButton("Remind Me Later", pal);
+        LinearLayout.LayoutParams leftLp = new LinearLayout.LayoutParams(0, dp(44), 1.15f);
         leftLp.setMarginEnd(dp(8));
         laterBtn.setLayoutParams(leftLp);
 
         Button updateBtn = buildPrimaryButton("Update Now", pal);
-        LinearLayout.LayoutParams rightLp = new LinearLayout.LayoutParams(0, dp(44), 1.25f);
+        LinearLayout.LayoutParams rightLp = new LinearLayout.LayoutParams(0, dp(44), 1f);
         updateBtn.setLayoutParams(rightLp);
 
         btnRow.addView(laterBtn);
         btnRow.addView(updateBtn);
         card.addView(btnRow);
 
-        AlertDialog dialog = createDialogFromView(card, true);
+        AlertDialog dialog = createDialogFromView(card, false);
         laterBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -269,10 +269,16 @@ const MobileApp = (() => {
       subEl.textContent = 'Automatic checks run inside Veltora Android APK';
     }
 
+    let snoozedVersion = '';
+
     if (checkBtn) {
       checkBtn.addEventListener('click', () => {
         MobileUtils.triggerHaptic('light');
         if (window.AndroidBridge && typeof window.AndroidBridge.checkForUpdates === 'function') {
+          if (snoozedVersion && typeof window.AndroidBridge.showSnoozedUpdate === 'function') {
+            window.AndroidBridge.showSnoozedUpdate();
+            return;
+          }
           if (subEl) subEl.textContent = 'Checking GitHub Releases...';
           window.AndroidBridge.checkForUpdates();
         } else {
@@ -283,6 +289,11 @@ const MobileApp = (() => {
 
     window.VeltoraUpdateManager = {
       onNativeStatus(status, message, version) {
+        if (status !== 'snoozed') {
+          snoozedVersion = '';
+        } else if (version) {
+          snoozedVersion = version;
+        }
         if (!subEl) return;
         if (status === 'checking') {
           subEl.textContent = 'Checking GitHub Releases...';

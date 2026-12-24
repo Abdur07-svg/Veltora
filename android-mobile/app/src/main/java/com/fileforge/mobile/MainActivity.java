@@ -147,7 +147,17 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    triggerManualUpdateCheck();
+                    triggerManualUpdateCheck(false);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void showSnoozedUpdate() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    triggerManualUpdateCheck(true);
                 }
             });
         }
@@ -648,7 +658,7 @@ public class MainActivity extends Activity {
             @Override
             public void run() {
                 if (!isFinishing() && updateChecker != null) {
-                    updateChecker.checkAutoIfDue(createUpdateCheckCallback());
+                    updateChecker.checkOnLaunch(createUpdateCheckCallback());
                 }
             }
         }, 2500L);
@@ -657,8 +667,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (updateChecker != null && webPageLoaded) {
-            updateChecker.checkAutoIfDue(createUpdateCheckCallback());
+        if (updateChecker != null
+            && webPageLoaded
+            && (updateDialogUi == null || !updateDialogUi.isShowing())
+            && (updateDownloader == null || !updateDownloader.isDownloading())) {
+            updateChecker.checkOnForeground(createUpdateCheckCallback());
         }
     }
 
@@ -673,22 +686,43 @@ public class MainActivity extends Activity {
     private UpdateChecker.Callback createUpdateCheckCallback() {
         return new UpdateChecker.Callback() {
             @Override
-            public void onResult(UpdateCheckResult result, boolean isManual) {
-                handleUpdateCheckResult(result, isManual);
+            public void onResult(UpdateCheckResult result, boolean isManual, boolean snoozed, long snoozeRemainingMs) {
+                handleUpdateCheckResult(result, isManual, snoozed, snoozeRemainingMs);
             }
         };
     }
 
-    private void triggerManualUpdateCheck() {
+    private void triggerManualUpdateCheck(boolean forceShowSnoozed) {
         if (updateChecker == null) return;
         notifyWebUpdateStatus("checking", "Checking GitHub Releases...", "");
-        updateChecker.checkManually(createUpdateCheckCallback());
+        updateChecker.checkManually(forceShowSnoozed, createUpdateCheckCallback());
     }
 
-    private void handleUpdateCheckResult(final UpdateCheckResult result, boolean isManual) {
+    private void handleUpdateCheckResult(
+        final UpdateCheckResult result,
+        boolean isManual,
+        boolean snoozed,
+        long snoozeRemainingMs
+    ) {
         if (isFinishing() || result == null) return;
 
         if (result.status == UpdateCheckResult.Status.UPDATE_AVAILABLE && result.info != null) {
+            if (snoozed) {
+                String snoozeText = "Update v" + result.info.versionName
+                    + " snoozed (" + UpdateChecker.formatRemainingTime(snoozeRemainingMs)
+                    + " left) · Tap again to view";
+                notifyWebUpdateStatus("snoozed", snoozeText, result.info.versionName);
+                if (isManual) {
+                    Toast.makeText(
+                        this,
+                        "Update v" + result.info.versionName + " snoozed ("
+                            + UpdateChecker.formatRemainingTime(snoozeRemainingMs) + " left)",
+                        Toast.LENGTH_SHORT
+                    ).show();
+                }
+                return;
+            }
+
             notifyWebUpdateStatus("available", "Update ready: v" + result.info.versionName, result.info.versionName);
             updateDialogUi.showUpdateAvailable(result, new UpdateDialogUi.UpdatePromptActions() {
                 @Override
@@ -699,9 +733,15 @@ public class MainActivity extends Activity {
                 @Override
                 public void onLater() {
                     if (updateChecker != null) {
-                        updateChecker.markLaterDismissedForSession();
+                        updateChecker.snoozeFor12Hours(result.info.versionName);
+                        long rem = updateChecker.getRemainingSnoozeMs(result.info.versionName);
+                        String snoozeText = "Update v" + result.info.versionName
+                            + " snoozed (" + UpdateChecker.formatRemainingTime(rem)
+                            + " left) · Tap to view";
+                        notifyWebUpdateStatus("snoozed", snoozeText, result.info.versionName);
+                    } else {
+                        notifyWebUpdateStatus("snoozed", "Reminder snoozed for 12 hours", result.info.versionName);
                     }
-                    notifyWebUpdateStatus("later", "Update postponed", result.info.versionName);
                 }
             });
             return;
