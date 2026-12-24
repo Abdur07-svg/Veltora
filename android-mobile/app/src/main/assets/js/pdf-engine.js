@@ -700,9 +700,15 @@ const MobilePdfEngine = (() => {
 
     if (onProgress) onProgress(75, 'Applying 128-bit password encryption...');
     let permissions = -4;
-    if (options.restrictPrinting) permissions &= ~(1 << 2);
-    if (options.restrictModifying) permissions &= ~(1 << 3);
-    if (options.restrictCopying) permissions &= ~(1 << 4);
+    if (options.restrictPrinting) {
+      permissions &= ~((1 << 2) | (1 << 11));
+    }
+    if (options.restrictModifying) {
+      permissions &= ~((1 << 3) | (1 << 5) | (1 << 8) | (1 << 10));
+    }
+    if (options.restrictCopying) {
+      permissions &= ~((1 << 4) | (1 << 9));
+    }
 
     const ownerPassword = password + '_owner_' + Date.now();
     const encryptedBytes = encryptRawPdfBytes(rawPdfBytes, password, ownerPassword, permissions);

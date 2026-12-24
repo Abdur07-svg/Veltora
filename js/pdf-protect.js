@@ -625,15 +625,15 @@ const PDFProtect = (() => {
 
       showProgress(65, 'Applying PDF Standard 128-bit encryption cipher...');
 
-      let permissions = -64;
+      let permissions = -4;
       if (dom.restrictPrinting && dom.restrictPrinting.checked) {
-        permissions &= ~(1 << 2);
+        permissions &= ~((1 << 2) | (1 << 11));
       }
       if (dom.restrictCopying && dom.restrictCopying.checked) {
-        permissions &= ~(1 << 4);
+        permissions &= ~((1 << 4) | (1 << 9));
       }
       if (dom.restrictModifying && dom.restrictModifying.checked) {
-        permissions &= ~(1 << 3);
+        permissions &= ~((1 << 3) | (1 << 5) | (1 << 8) | (1 << 10));
       }
 
       const ownerPassword = password + '_owner_' + Date.now();
