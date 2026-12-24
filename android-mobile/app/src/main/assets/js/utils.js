@@ -192,7 +192,7 @@ const MobileUtils = (() => {
     }
 
     function parseFilename(filename) {
-      filename = filename ? filename.trim() : 'fileforge-file';
+      filename = filename ? filename.trim() : 'veltora-file';
       const lastDotIndex = filename.lastIndexOf('.');
       if (lastDotIndex > 0 && lastDotIndex < filename.length - 1) {
         return {
@@ -207,17 +207,17 @@ const MobileUtils = (() => {
     }
 
     function sanitizeBase(base) {
-      if (!base) return 'fileforge-file';
+      if (!base) return 'veltora-file';
       return base
         .replace(/[/\\:*?"<>|]/g, '_')
         .replace(/\.\.+/g, '_')
         .replace(/^\.+|\.+$/g, '')
-        .trim() || 'fileforge-file';
+        .trim() || 'veltora-file';
     }
 
     function getFullFilename() {
       const filenameInput = document.getElementById('save-modal-filename-input');
-      const rawBase = filenameInput ? filenameInput.value : (pendingDownload ? pendingDownload.baseName : 'fileforge-file');
+      const rawBase = filenameInput ? filenameInput.value : (pendingDownload ? pendingDownload.baseName : 'veltora-file');
       const safeBase = sanitizeBase(rawBase);
       let ext = pendingDownload ? pendingDownload.extension : '';
       if (!ext && pendingDownload && pendingDownload.mimeType) {
@@ -346,7 +346,7 @@ const MobileUtils = (() => {
     function showBrowserDownloadComplete(blob, filename, mimeType) {
       initModal();
 
-      const parsed = parseFilename(filename || 'fileforge-file');
+      const parsed = parseFilename(filename || 'veltora-file');
       const safeBase = sanitizeBase(parsed.base);
       const ext = parsed.ext || (mimeType && mimeType.includes('pdf') ? '.pdf' : (mimeType && mimeType.includes('png') ? '.png' : '.jpg'));
       const finalFilename = safeBase + ext;
@@ -440,7 +440,7 @@ const MobileUtils = (() => {
 
       initModal();
 
-      const parsed = parseFilename(filename || 'fileforge-file');
+      const parsed = parseFilename(filename || 'veltora-file');
       const safeBase = sanitizeBase(parsed.base);
       const ext = parsed.ext || (mimeType.includes('pdf') ? '.pdf' : (mimeType.includes('png') ? '.png' : (mimeType.includes('svg') ? '.svg' : '.jpg')));
 
@@ -528,7 +528,7 @@ const MobileUtils = (() => {
   function downloadBlob(blob, filename, mimeType = null) {
     if (!blob || !(blob instanceof Blob) || blob.size <= 0) {
       showToast('Unable to create the file: File is empty or missing.', 'error');
-      console.error('FileForge Download Error: invalid or 0-byte blob', { blob, filename });
+      console.error('Veltora Download Error: invalid or 0-byte blob', { blob, filename });
       return;
     }
 
@@ -551,7 +551,7 @@ const MobileUtils = (() => {
     }
   }
 
-  async function shareBlob(blob, filename, title = 'FileForge File') {
+  async function shareBlob(blob, filename, title = 'Veltora File') {
     triggerHaptic('light');
     filename = sanitizeFilename(filename, 'share_file');
 
@@ -561,7 +561,7 @@ const MobileUtils = (() => {
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({
             title: title,
-            text: `Processed with FileForge Mobile: ${filename}`,
+            text: `Processed with Veltora Mobile: ${filename}`,
             files: [file]
           });
           showToast('Shared successfully!', 'success');

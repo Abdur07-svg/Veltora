@@ -148,46 +148,79 @@ const MobileImageToPdf = (() => {
     canvas.width = imgObj.naturalWidth || imgObj.width;
     canvas.height = imgObj.naturalHeight || imgObj.height;
     const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(imgObj, 0, 0);
 
     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const d = imgData.data;
+    const totalPixels = Math.floor(d.length / 4);
 
-    const threshold = 120 + (sensitivity / 100) * 125;
+    const sampleStep = Math.max(1, Math.floor(totalPixels / 4000));
+    let transparentSamples = 0;
+    let totalSamples = 0;
+    const lumSamples = [];
+    for (let p = 0; p < totalPixels; p += sampleStep) {
+      const idx = p * 4;
+      const a = d[idx + 3];
+      totalSamples++;
+      if (a <= 25) {
+        transparentSamples++;
+      } else {
+        lumSamples.push(0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2]);
+      }
+    }
+    const hasExistingAlpha = totalSamples > 0 && (transparentSamples / totalSamples) > 0.05;
+
+    let cutoff = 185;
+    let feather = 32;
+    if (!hasExistingAlpha && lumSamples.length > 0) {
+      lumSamples.sort((a, b) => a - b);
+      const paperLum = Math.max(120, Math.min(255, lumSamples[Math.floor(lumSamples.length * 0.80)] || 245));
+      const sens = Math.min(95, Math.max(10, Number(sensitivity) || 45)) / 100;
+      cutoff = paperLum * (0.98 - sens * 0.44);
+      feather = Math.max(15, cutoff * 0.22);
+    }
 
     let minX = canvas.width, minY = canvas.height, maxX = 0, maxY = 0;
     let hasInk = false;
 
     for (let i = 0; i < d.length; i += 4) {
-      const r = d[i], g = d[i + 1], b = d[i + 2];
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-
-      if (lum >= threshold) {
+      const origAlpha = d[i + 3];
+      if (origAlpha <= 10) {
         d[i + 3] = 0;
-      } else {
-        const alphaFactor = Math.min(1, Math.max(0, (threshold - lum) / (threshold * 0.45)));
-        const alpha = Math.round(alphaFactor * 255);
+        continue;
+      }
+
+      let alpha = origAlpha;
+      if (!hasExistingAlpha) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        if (lum >= cutoff) {
+          alpha = 0;
+        } else {
+          const alphaFactor = Math.min(1, Math.max(0, (cutoff - lum) / feather));
+          alpha = Math.round(alphaFactor * 255 * (origAlpha / 255));
+        }
         d[i + 3] = alpha;
+      }
 
-        if (alpha > 20) {
-          const pixelIdx = i / 4;
-          const px = pixelIdx % canvas.width;
-          const py = Math.floor(pixelIdx / canvas.width);
-          if (px < minX) minX = px;
-          if (px > maxX) maxX = px;
-          if (py < minY) minY = py;
-          if (py > maxY) maxY = py;
-          hasInk = true;
+      if (alpha > 20) {
+        const pixelIdx = i / 4;
+        const px = pixelIdx % canvas.width;
+        const py = Math.floor(pixelIdx / canvas.width);
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+        if (py < minY) minY = py;
+        if (py > maxY) maxY = py;
+        hasInk = true;
 
-          if (inkColor === 'black') {
-            d[i] = 20;
-            d[i + 1] = 20;
-            d[i + 2] = 20;
-          } else if (inkColor === 'blue') {
-            d[i] = 20;
-            d[i + 1] = 60;
-            d[i + 2] = 165;
-          }
+        if (inkColor === 'black') {
+          d[i] = 20;
+          d[i + 1] = 20;
+          d[i + 2] = 20;
+        } else if (inkColor === 'blue') {
+          d[i] = 20;
+          d[i + 1] = 60;
+          d[i + 2] = 165;
         }
       }
     }
@@ -195,17 +228,18 @@ const MobileImageToPdf = (() => {
     ctx.putImageData(imgData, 0, 0);
 
     let finalCanvas = canvas;
-    if (autoCrop && hasInk && minX < maxX && minY < maxY) {
+    if (autoCrop && hasInk && minX <= maxX && minY <= maxY) {
       const pad = 8;
       const cropX = Math.max(0, minX - pad);
       const cropY = Math.max(0, minY - pad);
-      const cropW = Math.min(canvas.width - cropX, (maxX - minX) + pad * 2);
-      const cropH = Math.min(canvas.height - cropY, (maxY - minY) + pad * 2);
+      const cropW = Math.max(1, Math.min(canvas.width - cropX, (maxX - minX) + pad * 2 + 1));
+      const cropH = Math.max(1, Math.min(canvas.height - cropY, (maxY - minY) + pad * 2 + 1));
 
       const cropped = document.createElement('canvas');
       cropped.width = cropW;
       cropped.height = cropH;
       const cCtx = cropped.getContext('2d');
+      cCtx.clearRect(0, 0, cropW, cropH);
       cCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
       finalCanvas = cropped;
     }

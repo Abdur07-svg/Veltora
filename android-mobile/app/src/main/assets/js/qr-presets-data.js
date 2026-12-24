@@ -1,5 +1,5 @@
 /**
- * FileForge QR Designer - Presets Data
+ * Veltora QR Designer - Presets Data
  * Exactly 45 Style Presets across 9 Themes
  * Exactly 52 Frame Presets across 7 Themes
  */
@@ -47,7 +47,7 @@ const QR_PRESETS_DATA = (() => {
     { id: 'nature-olive', name: 'Sunlit Olive', theme: 'nature', pattern: 'square', cornerSq: 'square', cornerDot: 'square', fgColor: '#3F6212', bgColor: '#F7FEE7', eyeColor: '#365314' },
 
     // 5. Sunset & Warmth (5)
-    { id: 'warm-coral', name: 'FileForge Coral', theme: 'sunset', pattern: 'rounded', cornerSq: 'extra-rounded', cornerDot: 'dot', fgColor: '#FF5733', bgColor: '#FFF7ED', eyeColor: '#E03E1A' },
+    { id: 'warm-coral', name: 'Veltora Coral', theme: 'sunset', pattern: 'rounded', cornerSq: 'extra-rounded', cornerDot: 'dot', fgColor: '#FF5733', bgColor: '#FFF7ED', eyeColor: '#E03E1A' },
     { id: 'warm-amber', name: 'Sunset Amber', theme: 'sunset', pattern: 'classy', cornerSq: 'square', cornerDot: 'square', fgColor: '#D97706', bgColor: '#FFFBEB', eyeColor: '#B45309' },
     { id: 'warm-crimson', name: 'Fiery Crimson', theme: 'sunset', pattern: 'square', cornerSq: 'square', cornerDot: 'dot', fgColor: '#DC2626', bgColor: '#FEF2F2', eyeColor: '#B91C1C' },
     { id: 'warm-tangerine', name: 'Golden Sun', theme: 'sunset', pattern: 'dots', cornerSq: 'dot', cornerDot: 'dot', fgColor: '#EA580C', bgColor: '#FFF7ED', eyeColor: '#C2410C' },

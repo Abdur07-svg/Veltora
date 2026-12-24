@@ -237,12 +237,17 @@ def setup_android_source_files():
     # Generate all high-res Android mipmap and drawable icons
     generate_crisp_icons()
 
-    # 1. AndroidManifest.xml
-    with open(MANIFEST, 'w', encoding='utf-8') as f:
-        f.write('''<?xml version="1.0" encoding="utf-8"?>
+    # 1. AndroidManifest.xml (preserve tracked source file with native permissions & provider)
+    if not os.path.exists(MANIFEST):
+        with open(MANIFEST, 'w', encoding='utf-8') as f:
+            f.write('''<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.fileforge.mobile">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
@@ -335,13 +340,16 @@ def setup_android_source_files():
     </style>
 </resources>''')
 
-    # 5. xml/file_paths.xml
-    with open(os.path.join(RES_DIR, 'xml', 'file_paths.xml'), 'w', encoding='utf-8') as f:
-        f.write('''<?xml version="1.0" encoding="utf-8"?>
+    # 5. xml/file_paths.xml (preserve tracked source file when present)
+    file_paths_xml = os.path.join(RES_DIR, 'xml', 'file_paths.xml')
+    if not os.path.exists(file_paths_xml):
+        with open(file_paths_xml, 'w', encoding='utf-8') as f:
+            f.write('''<?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <external-path name="external_files" path="." />
     <external-files-path name="external_app_files" path="." />
     <files-path name="files" path="." />
+    <cache-path name="cache" path="." />
 </paths>''')
 
     # 6. layout/activity_main.xml
@@ -358,9 +366,11 @@ def setup_android_source_files():
         android:layout_height="match_parent" />
 </FrameLayout>''')
 
-    # 7. GenericFileProvider.java
-    with open(os.path.join(JAVA_SRC, 'com', 'fileforge', 'mobile', 'GenericFileProvider.java'), 'w', encoding='utf-8') as f:
-        f.write('''package com.fileforge.mobile;
+    # 7. GenericFileProvider.java (preserve tracked implementation)
+    provider_java = os.path.join(JAVA_SRC, 'com', 'fileforge', 'mobile', 'GenericFileProvider.java')
+    if not os.path.exists(provider_java):
+        with open(provider_java, 'w', encoding='utf-8') as f:
+            f.write('''package com.fileforge.mobile;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -376,9 +386,11 @@ public class GenericFileProvider extends ContentProvider {
     @Override public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) { return 0; }
 }''')
 
-    # 8. MainActivity.java
-    with open(os.path.join(JAVA_SRC, 'com', 'fileforge', 'mobile', 'MainActivity.java'), 'w', encoding='utf-8') as f:
-        f.write('''package com.fileforge.mobile;
+    # 8. MainActivity.java (preserve tracked implementation with update checker)
+    main_activity_java = os.path.join(JAVA_SRC, 'com', 'fileforge', 'mobile', 'MainActivity.java')
+    if not os.path.exists(main_activity_java):
+        with open(main_activity_java, 'w', encoding='utf-8') as f:
+            f.write('''package com.fileforge.mobile;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;

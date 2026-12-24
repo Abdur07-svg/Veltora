@@ -1,5 +1,5 @@
 /**
- * FileForge — Unified QR Frame & Style Preset Renderer
+ * Veltora — Unified QR Frame & Style Preset Renderer
  * 
  * Guarantees 100% mathematical and visual fidelity between:
  *  - Frame preset thumbnails

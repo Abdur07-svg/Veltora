@@ -194,6 +194,9 @@ const MobileApp = (() => {
   function initPreferences() {
     const savedTheme = localStorage.getItem('fileforge_mobile_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    if (window.AndroidBridge && typeof window.AndroidBridge.setAppThemeDark === 'function') {
+      try { window.AndroidBridge.setAppThemeDark(savedTheme === 'dark'); } catch (e) {}
+    }
     const themeToggle = document.getElementById('toggle-dark-mode');
     if (themeToggle) {
       themeToggle.checked = savedTheme === 'dark';
@@ -202,8 +205,13 @@ const MobileApp = (() => {
         const theme = themeToggle.checked ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('fileforge_mobile_theme', theme);
+        if (window.AndroidBridge && typeof window.AndroidBridge.setAppThemeDark === 'function') {
+          try { window.AndroidBridge.setAppThemeDark(theme === 'dark'); } catch (e) {}
+        }
       });
     }
+
+    initMobileUpdateUi();
 
     const hapticEnabled = localStorage.getItem('fileforge_mobile_haptic') !== 'false';
     const hapticToggle = document.getElementById('toggle-haptic');
@@ -234,6 +242,59 @@ const MobileApp = (() => {
     }
 
     initMobilePrivacyCenter();
+  }
+
+  function initMobileUpdateUi() {
+    const versionLine = document.getElementById('mobile-app-version-line');
+    const subEl = document.getElementById('mobile-update-status-sub');
+    const checkBtn = document.getElementById('btn-check-updates');
+
+    const hasBridge = Boolean(
+      window.AndroidBridge && typeof window.AndroidBridge.checkForUpdates === 'function'
+    );
+
+    if (hasBridge && typeof window.AndroidBridge.getAppVersionName === 'function') {
+      try {
+        const ver = window.AndroidBridge.getAppVersionName();
+        if (ver) {
+          if (versionLine) {
+            versionLine.innerHTML = `Version ${ver} (Release Build) &bull; Developed by <a href="https://github.com/Abdur07-svg/" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 2px;">Abdur</a>`;
+          }
+          if (subEl) {
+            subEl.textContent = `Current v${ver} · Tap to check GitHub Releases`;
+          }
+        }
+      } catch (_e) {}
+    } else if (subEl) {
+      subEl.textContent = 'Automatic checks run inside Veltora Android APK';
+    }
+
+    if (checkBtn) {
+      checkBtn.addEventListener('click', () => {
+        MobileUtils.triggerHaptic('light');
+        if (window.AndroidBridge && typeof window.AndroidBridge.checkForUpdates === 'function') {
+          if (subEl) subEl.textContent = 'Checking GitHub Releases...';
+          window.AndroidBridge.checkForUpdates();
+        } else {
+          MobileUtils.showToast('Update checker runs inside the Veltora Android APK.');
+        }
+      });
+    }
+
+    window.VeltoraUpdateManager = {
+      onNativeStatus(status, message, version) {
+        if (!subEl) return;
+        if (status === 'checking') {
+          subEl.textContent = 'Checking GitHub Releases...';
+        } else if (status === 'available' && version) {
+          subEl.textContent = `Update available: v${version}`;
+        } else if (status === 'up_to_date') {
+          subEl.textContent = message || (version ? `Up to date (v${version})` : 'Up to date');
+        } else if (message) {
+          subEl.textContent = message;
+        }
+      }
+    };
   }
 
   function refreshMobilePrivacyCenter() {
@@ -2976,7 +3037,7 @@ const MobileApp = (() => {
             globalOrientation: orientationSelect ? orientationSelect.value : 'auto',
             margin: marginSelect ? marginSelect.value : 'none',
             printLayout: layoutSelect ? layoutSelect.value : 'fit',
-            filename: 'FileForge_Images.pdf'
+            filename: 'Veltora_Images.pdf'
           };
 
           generatedPdf = await MobileImageToPdf.generatePdf(imageItems, options, signatureData, (curr, total) => {

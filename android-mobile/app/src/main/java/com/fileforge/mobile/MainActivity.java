@@ -1,13 +1,21 @@
 package com.fileforge.mobile;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.OpenableColumns;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -33,7 +41,16 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> filePathCallback;
     private final static int FILECHOOSER_RESULTCODE = 101;
     private final static int CREATE_FILE_REQUEST_CODE = 102;
+    private final static int INSTALL_UNKNOWN_APPS_REQUEST_CODE = 103;
+    private final static int REQUEST_POST_NOTIFICATIONS_CODE = 104;
     private long backPressedTime = 0;
+
+    private UpdateChecker updateChecker;
+    private UpdateDownloader updateDownloader;
+    private UpdateDialogUi updateDialogUi;
+    private File pendingInstallApkFile = null;
+    private UpdateCheckResult.UpdateInfo pendingDownloadAfterNotify = null;
+    private final Handler uiHandler = new Handler(Looper.getMainLooper());
 
     private byte[] pendingSaveBytes = null;
     private String pendingSaveFilename = null;
@@ -92,6 +109,46 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isFileForgeApp() {
             return true;
+        }
+
+        @JavascriptInterface
+        public String getAppVersionName() {
+            return updateChecker != null ? updateChecker.getInstalledVersionName() : "1.0.0";
+        }
+
+        @JavascriptInterface
+        public long getAppVersionCode() {
+            try {
+                PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    return pi.getLongVersionCode();
+                }
+                return pi.versionCode;
+            } catch (Exception e) {
+                return 0L;
+            }
+        }
+
+        @JavascriptInterface
+        public void setAppThemeDark(final boolean dark) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (updateDialogUi != null) {
+                        updateDialogUi.setDarkTheme(dark);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void checkForUpdates() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    triggerManualUpdateCheck();
+                }
+            });
         }
 
         @JavascriptInterface
@@ -577,8 +634,217 @@ public class MainActivity extends Activity {
             }
         });
 
+        updateChecker = new UpdateChecker(this);
+        updateDownloader = new UpdateDownloader(this);
+        updateDialogUi = new UpdateDialogUi(this);
+        int nightFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        updateDialogUi.setDarkTheme(nightFlags == Configuration.UI_MODE_NIGHT_YES);
+
         captureIncomingIntent(getIntent());
         webView.loadUrl("file:///android_asset/index.html");
+
+        uiHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!isFinishing() && updateChecker != null) {
+                    updateChecker.checkAutoIfDue(createUpdateCheckCallback());
+                }
+            }
+        }, 2500L);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (updateChecker != null && webPageLoaded) {
+            updateChecker.checkAutoIfDue(createUpdateCheckCallback());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        uiHandler.removeCallbacksAndMessages(null);
+        if (updateDialogUi != null) updateDialogUi.dismissActiveDialog();
+        if (updateDownloader != null) updateDownloader.destroy();
+        super.onDestroy();
+    }
+
+    private UpdateChecker.Callback createUpdateCheckCallback() {
+        return new UpdateChecker.Callback() {
+            @Override
+            public void onResult(UpdateCheckResult result, boolean isManual) {
+                handleUpdateCheckResult(result, isManual);
+            }
+        };
+    }
+
+    private void triggerManualUpdateCheck() {
+        if (updateChecker == null) return;
+        notifyWebUpdateStatus("checking", "Checking GitHub Releases...", "");
+        updateChecker.checkManually(createUpdateCheckCallback());
+    }
+
+    private void handleUpdateCheckResult(final UpdateCheckResult result, boolean isManual) {
+        if (isFinishing() || result == null) return;
+
+        if (result.status == UpdateCheckResult.Status.UPDATE_AVAILABLE && result.info != null) {
+            notifyWebUpdateStatus("available", "Update ready: v" + result.info.versionName, result.info.versionName);
+            updateDialogUi.showUpdateAvailable(result, new UpdateDialogUi.UpdatePromptActions() {
+                @Override
+                public void onUpdateNow() {
+                    beginUpdateDownloadWithPermissions(result.info);
+                }
+
+                @Override
+                public void onLater() {
+                    if (updateChecker != null) {
+                        updateChecker.markLaterDismissedForSession();
+                    }
+                    notifyWebUpdateStatus("later", "Update postponed", result.info.versionName);
+                }
+            });
+            return;
+        }
+
+        if (result.status == UpdateCheckResult.Status.UP_TO_DATE) {
+            notifyWebUpdateStatus("up_to_date", result.message, result.installedVersion);
+            if (isManual) {
+                Toast.makeText(this, result.message, Toast.LENGTH_SHORT).show();
+            }
+            return;
+        }
+
+        notifyWebUpdateStatus("error", result.message, result.installedVersion);
+        if (isManual) {
+            Toast.makeText(this, result.message, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void beginUpdateDownloadWithPermissions(UpdateCheckResult.UpdateInfo info) {
+        if (info == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            pendingDownloadAfterNotify = info;
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_POST_NOTIFICATIONS_CODE);
+            return;
+        }
+        startUpdateDownload(info);
+    }
+
+    private void startUpdateDownload(final UpdateCheckResult.UpdateInfo info) {
+        if (info == null || updateDownloader == null) return;
+        updateDialogUi.showDownloadProgress(info.versionName, new UpdateDialogUi.CancelAction() {
+            @Override
+            public void onCancel() {
+                updateDownloader.cancelDownload();
+                notifyWebUpdateStatus("cancelled", "Update download cancelled.", info.versionName);
+            }
+        });
+
+        updateDownloader.startDownload(info, new UpdateDownloader.Listener() {
+            @Override
+            public void onProgress(int percent, long downloadedBytes, long totalBytes) {
+                updateDialogUi.updateDownloadProgress(percent, downloadedBytes, totalBytes);
+            }
+
+            @Override
+            public void onCompleted(File apkFile) {
+                updateDialogUi.dismissActiveDialog();
+                verifyAndInstallApk(apkFile);
+            }
+
+            @Override
+            public void onFailed(String reason) {
+                updateDialogUi.dismissActiveDialog();
+                updateDialogUi.showNoticeDialog("Download Failed", reason);
+                notifyWebUpdateStatus("error", reason, info.versionName);
+            }
+
+            @Override
+            public void onCancelled() {
+                updateDialogUi.dismissActiveDialog();
+                Toast.makeText(MainActivity.this, "Update download cancelled", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void verifyAndInstallApk(final File apkFile) {
+        UpdateSecurityValidator.ApkVerifyResult verify =
+            UpdateSecurityValidator.verifyDownloadedApkCompatibility(this, apkFile);
+        if (!verify.valid) {
+            if (apkFile != null && apkFile.exists()) {
+                try { apkFile.delete(); } catch (Exception ignored) {}
+            }
+            updateDialogUi.showNoticeDialog("Update Verification Failed", verify.message);
+            return;
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            pendingInstallApkFile = apkFile;
+            updateDialogUi.showInstallPermissionRequired(false, new UpdateDialogUi.PermissionActions() {
+                @Override
+                public void onOpenSettings() {
+                    openUnknownAppSourcesSettings();
+                }
+
+                @Override
+                public void onDismiss() {
+                    pendingInstallApkFile = null;
+                }
+            });
+            return;
+        }
+
+        launchSystemApkInstaller(apkFile);
+    }
+
+    private void openUnknownAppSourcesSettings() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Intent settingsIntent = new Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())
+                );
+                startActivityForResult(settingsIntent, INSTALL_UNKNOWN_APPS_REQUEST_CODE);
+            }
+        } catch (Exception e) {
+            updateDialogUi.showNoticeDialog(
+                "Permission Required",
+                "Please enable 'Install unknown apps' for Veltora in Android Settings -> Apps -> Special app access."
+            );
+        }
+    }
+
+    private void launchSystemApkInstaller(File apkFile) {
+        if (apkFile == null || !apkFile.exists()) {
+            updateDialogUi.showNoticeDialog("Installer Error", "Downloaded APK file is no longer available.");
+            return;
+        }
+        try {
+            Uri apkUri = GenericFileProvider.getUriForFile(this, apkFile);
+            Intent installIntent = new Intent(Intent.ACTION_VIEW);
+            installIntent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(installIntent);
+        } catch (Exception e) {
+            updateDialogUi.showNoticeDialog(
+                "Cannot Open Installer",
+                "Unable to launch Android Package Installer: " + e.getMessage()
+            );
+        }
+    }
+
+    private void notifyWebUpdateStatus(final String status, final String message, final String version) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null && webPageLoaded) {
+                    String js = "window.VeltoraUpdateManager && window.VeltoraUpdateManager.onNativeStatus('"
+                        + escapeJs(status) + "', '" + escapeJs(message) + "', '" + escapeJs(version) + "');";
+                    webView.evaluateJavascript(js, null);
+                }
+            }
+        });
     }
 
     @Override
@@ -670,8 +936,40 @@ public class MainActivity extends Activity {
                 pendingSaveBytes = null;
                 notifySaveError("Save cancelled or destination unavailable.");
             }
+        } else if (requestCode == INSTALL_UNKNOWN_APPS_REQUEST_CODE) {
+            File targetApk = pendingInstallApkFile;
+            if (targetApk != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                if (getPackageManager().canRequestPackageInstalls()) {
+                    pendingInstallApkFile = null;
+                    launchSystemApkInstaller(targetApk);
+                } else {
+                    updateDialogUi.showInstallPermissionRequired(true, new UpdateDialogUi.PermissionActions() {
+                        @Override
+                        public void onOpenSettings() {
+                            openUnknownAppSourcesSettings();
+                        }
+
+                        @Override
+                        public void onDismiss() {
+                            pendingInstallApkFile = null;
+                        }
+                    });
+                }
+            }
         } else {
             super.onActivityResult(requestCode, resultCode, data);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_POST_NOTIFICATIONS_CODE) {
+            UpdateCheckResult.UpdateInfo info = pendingDownloadAfterNotify;
+            pendingDownloadAfterNotify = null;
+            if (info != null) {
+                startUpdateDownload(info);
+            }
         }
     }
 
@@ -691,7 +989,7 @@ public class MainActivity extends Activity {
                     if (backPressedTime + 2000 > System.currentTimeMillis()) {
                         finish();
                     } else {
-                        Toast.makeText(MainActivity.this, "Press back again to exit FileForge", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, "Press back again to exit Veltora", Toast.LENGTH_SHORT).show();
                         backPressedTime = System.currentTimeMillis();
                     }
                 }
