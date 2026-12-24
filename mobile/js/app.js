@@ -92,7 +92,7 @@ const MobileApp = (() => {
       id: 'image-converter',
       name: 'Image Converter',
       category: 'image',
-      desc: 'Convert JPG, PNG, WebP formats',
+      desc: 'Convert PNG, JPG, WebP, GIF, SVG',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>'
     },
     {
@@ -3745,6 +3745,8 @@ const MobileApp = (() => {
     const fileNameEl = document.getElementById('name-image-converter');
     const fileSizeEl = document.getElementById('size-image-converter');
     const formatSelect = document.getElementById('format-image-converter');
+    const svgModeGroup = document.getElementById('svg-mode-group-image-converter');
+    const svgModeSelect = document.getElementById('svg-mode-image-converter');
     const actionBtn = document.getElementById('btn-image-converter');
     const resultBox = document.getElementById('result-image-converter');
     const previewImg = document.getElementById('preview-image-converter');
@@ -3757,6 +3759,15 @@ const MobileApp = (() => {
     bindFileTrigger(box, input);
     bindFileTrigger(changeBtn, input);
 
+    function syncSvgModeVisibility() {
+      if (!svgModeGroup || !formatSelect) return;
+      svgModeGroup.classList.toggle('hidden', formatSelect.value !== 'image/svg+xml');
+    }
+
+    if (formatSelect) {
+      formatSelect.addEventListener('change', syncSvgModeVisibility);
+    }
+
     if (input) {
       input.addEventListener('change', () => {
         if (input.files && input.files[0]) {
@@ -3767,6 +3778,7 @@ const MobileApp = (() => {
           box.classList.add('hidden');
           selectedSec.classList.remove('hidden');
           resultBox.classList.add('hidden');
+          syncSvgModeVisibility();
         }
       });
     }
@@ -3780,7 +3792,8 @@ const MobileApp = (() => {
 
         try {
           const targetFmt = formatSelect ? formatSelect.value : 'image/png';
-          convertedResult = await MobileImageEngine.convertImage(currentFile, targetFmt);
+          const svgMode = svgModeSelect ? svgModeSelect.value : 'embed';
+          convertedResult = await MobileImageEngine.convertImage(currentFile, targetFmt, 0.92, { svgMode });
           previewImg.src = convertedResult.previewUrl;
           resultBox.classList.remove('hidden');
           MobileUtils.triggerHaptic('success');
@@ -3797,7 +3810,7 @@ const MobileApp = (() => {
     if (downloadBtn) {
       downloadBtn.addEventListener('click', () => {
         if (convertedResult && convertedResult.blob) {
-          MobileUtils.downloadBlob(convertedResult.blob, convertedResult.filename);
+          MobileUtils.downloadBlob(convertedResult.blob, convertedResult.filename, convertedResult.blob.type);
         }
       });
     }
@@ -3822,6 +3835,8 @@ const MobileApp = (() => {
       if (fileNameEl) fileNameEl.textContent = '';
       if (fileSizeEl) fileSizeEl.textContent = '';
       if (formatSelect) formatSelect.value = 'image/png';
+      if (svgModeSelect) svgModeSelect.value = 'embed';
+      if (svgModeGroup) svgModeGroup.classList.add('hidden');
       if (actionBtn) {
         actionBtn.disabled = false;
         actionBtn.textContent = 'Convert Image';

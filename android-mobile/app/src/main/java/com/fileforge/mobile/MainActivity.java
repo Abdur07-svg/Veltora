@@ -84,6 +84,7 @@ public class MainActivity extends Activity {
             if (lowerFilename.endsWith(".jpg") || lowerFilename.endsWith(".jpeg")) return "image/jpeg";
             if (lowerFilename.endsWith(".png")) return "image/png";
             if (lowerFilename.endsWith(".webp")) return "image/webp";
+            if (lowerFilename.endsWith(".gif")) return "image/gif";
             if (lowerFilename.endsWith(".svg")) return "image/svg+xml";
             if (lowerFilename.endsWith(".zip")) return "application/zip";
             if (lowerFilename.endsWith(".txt")) return "text/plain";

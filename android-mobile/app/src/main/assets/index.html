@@ -1243,8 +1243,8 @@
           <div class="mobile-upload-box" id="upload-image-converter" tabindex="0" role="button">
             <div class="upload-icon">🔄</div>
             <div class="upload-title">+ Select Image</div>
-            <div class="upload-sub">Convert to JPG, PNG, or WebP</div>
-            <input type="file" id="input-image-converter" class="mobile-file-input hidden" accept="image/*">
+            <div class="upload-sub">Convert to PNG, JPG, WebP, GIF, or SVG</div>
+            <input type="file" id="input-image-converter" class="mobile-file-input hidden" accept="image/*,.svg">
           </div>
 
           <div id="selected-image-converter" class="mobile-file-selected hidden">
@@ -1263,6 +1263,16 @@
                 <option value="image/png">PNG (Lossless)</option>
                 <option value="image/jpeg">JPG (Standard)</option>
                 <option value="image/webp">WebP (Modern Compact)</option>
+                <option value="image/gif">GIF (256-Color)</option>
+                <option value="image/svg+xml">SVG (Vector / Embedded)</option>
+              </select>
+            </div>
+
+            <div id="svg-mode-group-image-converter" class="mobile-control-group hidden">
+              <label class="mobile-control-label">SVG Export Style</label>
+              <select id="svg-mode-image-converter" class="mobile-select">
+                <option value="embed">Exact Image in SVG (Lossless)</option>
+                <option value="trace">Vector Trace Shapes (Logos/Icons)</option>
               </select>
             </div>
 
