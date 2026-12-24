@@ -4269,3 +4269,109 @@ body.in-subview #mobile-top-header,
   gap: 10px;
 }
 
+/* PDF Protect (Security & Privacy) */
+.mobile-pwd-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-pwd-input-wrap .mobile-input {
+  padding-right: 64px;
+}
+
+.mobile-pwd-input-wrap .mobile-input.input-error {
+  border-color: var(--color-danger, #ef4444);
+}
+
+.mobile-pwd-input-wrap .mobile-input.input-success {
+  border-color: var(--color-success, #22c55e);
+}
+
+.mobile-pwd-toggle-btn {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.mobile-pwd-feedback {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.mobile-pwd-feedback.is-error {
+  color: var(--color-danger, #ef4444);
+}
+
+.mobile-pwd-feedback.is-success {
+  color: var(--color-success, #22c55e);
+}
+
+.mobile-protect-details {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.mobile-protect-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-protect-summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.mobile-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.mobile-checkbox-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.mobile-security-note {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+

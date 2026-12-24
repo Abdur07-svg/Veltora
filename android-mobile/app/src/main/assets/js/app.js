@@ -117,6 +117,13 @@ const MobileApp = (() => {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 12 18 15 15"/></svg>'
     },
     {
+      id: 'pdf-protect',
+      name: 'PDF Protect',
+      category: 'security',
+      desc: 'Encrypt PDF with password & restrictions',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+    },
+    {
       id: 'zip-creator',
       name: 'ZIP File Creator',
       category: 'archive',
@@ -893,6 +900,7 @@ const MobileApp = (() => {
     initPdfMerger();
     initPdfSplitter();
     initPdfPageExtractor();
+    initPdfProtect();
     initZipCreator();
     initZipExtractor();
     initDownloadAllZip();
@@ -1633,6 +1641,241 @@ const MobileApp = (() => {
     }
 
     registerToolReset('pdf-compressor', resetPdfCompressor);
+  }
+
+  function initPdfProtect() {
+    const input = document.getElementById('input-pdf-protect');
+    const box = document.getElementById('upload-pdf-protect');
+    const changeBtn = document.getElementById('change-pdf-protect');
+    const selectedSec = document.getElementById('selected-pdf-protect');
+    const fileNameEl = document.getElementById('name-pdf-protect');
+    const fileSizeEl = document.getElementById('size-pdf-protect');
+    const pwdInput = document.getElementById('pwd-pdf-protect');
+    const confirmInput = document.getElementById('confirm-pdf-protect');
+    const toggleBtn = document.getElementById('toggle-pwd-pdf-protect');
+    const feedbackEl = document.getElementById('feedback-pdf-protect');
+    const restrictPrintEl = document.getElementById('restrict-print-pdf-protect');
+    const restrictCopyEl = document.getElementById('restrict-copy-pdf-protect');
+    const restrictEditEl = document.getElementById('restrict-edit-pdf-protect');
+    const actionBtn = document.getElementById('btn-pdf-protect');
+    const progressWrap = document.getElementById('progress-pdf-protect');
+    const progressBar = document.getElementById('bar-pdf-protect');
+    const progressText = document.getElementById('text-progress-pdf-protect');
+    const resultBox = document.getElementById('result-pdf-protect');
+    const resultStats = document.getElementById('stats-pdf-protect');
+    const downloadBtn = document.getElementById('dl-pdf-protect');
+    const shareBtn = document.getElementById('share-pdf-protect');
+
+    let currentFile = null;
+    let protectedPdfResult = null;
+
+    bindFileTrigger(box, input);
+    bindFileTrigger(changeBtn, input);
+
+    function validatePasswordFields() {
+      if (!pwdInput || !confirmInput) return;
+      const pwd = pwdInput.value;
+      const confirm = confirmInput.value;
+
+      if (!confirm) {
+        confirmInput.classList.remove('input-error', 'input-success');
+        if (feedbackEl) {
+          feedbackEl.className = 'mobile-pwd-feedback hidden';
+          feedbackEl.textContent = '';
+        }
+        return;
+      }
+
+      if (pwd !== confirm) {
+        confirmInput.classList.add('input-error');
+        confirmInput.classList.remove('input-success');
+        if (feedbackEl) {
+          feedbackEl.className = 'mobile-pwd-feedback is-error';
+          feedbackEl.textContent = 'Passwords do not match';
+        }
+      } else {
+        confirmInput.classList.remove('input-error');
+        confirmInput.classList.add('input-success');
+        if (feedbackEl) {
+          feedbackEl.className = 'mobile-pwd-feedback is-success';
+          feedbackEl.textContent = 'Passwords match';
+        }
+      }
+    }
+
+    if (pwdInput && confirmInput) {
+      pwdInput.addEventListener('input', validatePasswordFields);
+      confirmInput.addEventListener('input', validatePasswordFields);
+    }
+
+    if (toggleBtn && pwdInput && confirmInput) {
+      toggleBtn.addEventListener('click', () => {
+        MobileUtils.triggerHaptic('light');
+        const nextType = pwdInput.type === 'password' ? 'text' : 'password';
+        pwdInput.type = nextType;
+        confirmInput.type = nextType;
+        toggleBtn.textContent = nextType === 'password' ? 'Show' : 'Hide';
+      });
+    }
+
+    function loadSelectedFile(file) {
+      if (!file) return;
+      const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+      if (!isPdf) {
+        MobileUtils.showToast('Please select a valid PDF document.', 'error');
+        return;
+      }
+      MobileUtils.triggerHaptic('light');
+      currentFile = file;
+      protectedPdfResult = null;
+      if (fileNameEl) fileNameEl.textContent = file.name;
+      if (fileSizeEl) fileSizeEl.textContent = MobileUtils.formatBytes(file.size);
+      if (box) box.classList.add('hidden');
+      if (selectedSec) selectedSec.classList.remove('hidden');
+      if (resultBox) resultBox.classList.add('hidden');
+      if (actionBtn) {
+        actionBtn.classList.remove('hidden');
+        actionBtn.disabled = false;
+        actionBtn.textContent = 'Protect PDF';
+      }
+      preflightPdfFile(currentFile);
+    }
+
+    registerToolOpener('pdf-protect', (files) => files[0] && loadSelectedFile(files[0]));
+
+    if (input) {
+      input.addEventListener('change', () => {
+        if (input.files && input.files[0]) {
+          loadSelectedFile(input.files[0]);
+        }
+      });
+    }
+
+    if (actionBtn) {
+      actionBtn.addEventListener('click', async () => {
+        if (!currentFile) return;
+        const password = pwdInput ? pwdInput.value : '';
+        const confirm = confirmInput ? confirmInput.value : '';
+
+        if (!password) {
+          MobileUtils.showToast('Please enter a password', 'error');
+          if (pwdInput) pwdInput.focus();
+          return;
+        }
+        if (password.length < 3) {
+          MobileUtils.showToast('Password must be at least 3 characters', 'error');
+          if (pwdInput) pwdInput.focus();
+          return;
+        }
+        if (password !== confirm) {
+          MobileUtils.showToast('Passwords do not match', 'error');
+          if (confirmInput) confirmInput.focus();
+          return;
+        }
+
+        MobileUtils.triggerHaptic('light');
+        actionBtn.disabled = true;
+        actionBtn.textContent = 'Encrypting PDF...';
+        if (progressWrap) progressWrap.classList.remove('hidden');
+        if (progressBar) progressBar.style.width = '15%';
+        if (progressText) progressText.textContent = 'Starting encryption...';
+
+        try {
+          protectedPdfResult = await MobilePdfEngine.protectPdf(
+            currentFile,
+            password,
+            {
+              restrictPrinting: !!(restrictPrintEl && restrictPrintEl.checked),
+              restrictCopying: !!(restrictCopyEl && restrictCopyEl.checked),
+              restrictModifying: !!(restrictEditEl && restrictEditEl.checked)
+            },
+            (pct, msg) => {
+              if (progressBar) progressBar.style.width = `${pct}%`;
+              if (progressText) progressText.textContent = msg;
+            }
+          );
+
+          if (pwdInput) pwdInput.value = '';
+          if (confirmInput) {
+            confirmInput.value = '';
+            confirmInput.classList.remove('input-error', 'input-success');
+          }
+          if (feedbackEl) {
+            feedbackEl.className = 'mobile-pwd-feedback hidden';
+            feedbackEl.textContent = '';
+          }
+
+          if (resultStats) {
+            resultStats.innerHTML = `
+              <div class="stat-pill"><span class="label">Pages:</span> <strong>${protectedPdfResult.pageCount}</strong></div>
+              <div class="stat-pill"><span class="label">Size:</span> <strong class="text-success">${MobileUtils.formatBytes(protectedPdfResult.newSize)}</strong></div>
+              <div class="stat-pill"><span class="label">Cipher:</span> <strong class="text-primary">128-bit</strong></div>
+            `;
+          }
+          if (resultBox) resultBox.classList.remove('hidden');
+          MobileUtils.triggerHaptic('success');
+          MobileUtils.showToast('PDF password protected successfully!', 'success');
+        } catch (err) {
+          handlePdfToolError(err, 'PDF Encryption failed');
+        } finally {
+          actionBtn.disabled = false;
+          actionBtn.textContent = 'Protect PDF';
+          if (progressWrap) progressWrap.classList.add('hidden');
+        }
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        if (protectedPdfResult && protectedPdfResult.blob) {
+          MobileUtils.downloadBlob(protectedPdfResult.blob, protectedPdfResult.filename);
+        }
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        if (protectedPdfResult && protectedPdfResult.blob) {
+          MobileUtils.shareBlob(protectedPdfResult.blob, protectedPdfResult.filename, 'Protected PDF');
+        }
+      });
+    }
+
+    function resetPdfProtect() {
+      currentFile = null;
+      protectedPdfResult = null;
+      if (input) input.value = '';
+      if (box) box.classList.remove('hidden');
+      if (selectedSec) selectedSec.classList.add('hidden');
+      if (fileNameEl) fileNameEl.textContent = '';
+      if (fileSizeEl) fileSizeEl.textContent = '';
+      if (pwdInput) {
+        pwdInput.value = '';
+        pwdInput.type = 'password';
+      }
+      if (confirmInput) {
+        confirmInput.value = '';
+        confirmInput.type = 'password';
+        confirmInput.classList.remove('input-error', 'input-success');
+      }
+      if (toggleBtn) toggleBtn.textContent = 'Show';
+      if (feedbackEl) {
+        feedbackEl.className = 'mobile-pwd-feedback hidden';
+        feedbackEl.textContent = '';
+      }
+      if (restrictPrintEl) restrictPrintEl.checked = false;
+      if (restrictCopyEl) restrictCopyEl.checked = false;
+      if (restrictEditEl) restrictEditEl.checked = false;
+      if (progressWrap) progressWrap.classList.add('hidden');
+      if (progressBar) progressBar.style.width = '0%';
+      if (actionBtn) {
+        actionBtn.disabled = false;
+        actionBtn.textContent = 'Protect PDF';
+      }
+      if (resultBox) resultBox.classList.add('hidden');
+    }
+
+    registerToolReset('pdf-protect', resetPdfProtect);
   }
 
   function initImageToPdf() {

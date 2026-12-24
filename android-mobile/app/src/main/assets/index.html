@@ -1461,6 +1461,109 @@
           </div>
         </div>
 
+        <div id="tool-view-pdf-protect" class="mobile-tool-view hidden">
+          <div class="mobile-tool-nav">
+            <button type="button" class="mobile-back-btn" aria-label="Back to Tools">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h2 class="mobile-tool-header-title">PDF Protect</h2>
+          </div>
+
+          <div class="mobile-upload-box" id="upload-pdf-protect" tabindex="0" role="button">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="upload-title">+ Select PDF Document</div>
+            <div class="upload-sub">Encrypt PDF with password &amp; permissions on your device</div>
+            <input type="file" id="input-pdf-protect" class="mobile-file-input hidden" accept=".pdf,application/pdf">
+          </div>
+
+          <div id="selected-pdf-protect" class="mobile-file-selected hidden">
+            <div class="file-info-card">
+              <div class="file-info-icon">🔒</div>
+              <div class="file-info-meta">
+                <div id="name-pdf-protect" class="file-info-name">document.pdf</div>
+                <div id="size-pdf-protect" class="file-info-size">0 KB</div>
+              </div>
+              <button type="button" id="change-pdf-protect" class="btn btn-xs btn-secondary">Change</button>
+            </div>
+
+            <div class="mobile-control-group">
+              <label for="pwd-pdf-protect" class="mobile-control-label">Enter Password (min 3 characters)</label>
+              <div class="mobile-pwd-input-wrap">
+                <input type="password" id="pwd-pdf-protect" class="mobile-input" placeholder="Enter a strong password" autocomplete="new-password">
+                <button type="button" id="toggle-pwd-pdf-protect" class="mobile-pwd-toggle-btn">Show</button>
+              </div>
+            </div>
+
+            <div class="mobile-control-group">
+              <label for="confirm-pdf-protect" class="mobile-control-label">Confirm Password</label>
+              <div class="mobile-pwd-input-wrap">
+                <input type="password" id="confirm-pdf-protect" class="mobile-input" placeholder="Re-enter password to confirm" autocomplete="new-password">
+              </div>
+              <div id="feedback-pdf-protect" class="mobile-pwd-feedback hidden"></div>
+            </div>
+
+            <details class="mobile-protect-details">
+              <summary class="mobile-protect-summary">
+                <span>Optional Permission Restrictions</span>
+                <span>▾</span>
+              </summary>
+              <div class="mobile-checkbox-list">
+                <label class="mobile-checkbox-row">
+                  <input type="checkbox" id="restrict-print-pdf-protect">
+                  <span>Restrict Printing</span>
+                </label>
+                <label class="mobile-checkbox-row">
+                  <input type="checkbox" id="restrict-copy-pdf-protect">
+                  <span>Restrict Copying Text &amp; Images</span>
+                </label>
+                <label class="mobile-checkbox-row">
+                  <input type="checkbox" id="restrict-edit-pdf-protect">
+                  <span>Restrict Modifying Document</span>
+                </label>
+              </div>
+            </details>
+
+            <div id="progress-pdf-protect" class="mobile-progress-wrap hidden">
+              <div class="mobile-progress-bar-bg">
+                <div id="bar-pdf-protect" class="mobile-progress-bar-fill"></div>
+              </div>
+              <div id="text-progress-pdf-protect" class="mobile-progress-text">Encrypting PDF...</div>
+            </div>
+
+            <button type="button" id="btn-pdf-protect" class="btn btn-primary btn-block">Protect PDF</button>
+
+            <div id="result-pdf-protect" class="mobile-result-box hidden">
+              <div class="result-header">✓ PDF Encrypted (128-bit)</div>
+              <div id="stats-pdf-protect" class="result-stats-row"></div>
+              <div class="result-actions-row">
+                <button type="button" id="dl-pdf-protect" class="btn btn-success">Download</button>
+                <button type="button" id="share-pdf-protect" class="btn btn-secondary">Share</button>
+              </div>
+            </div>
+
+            <div class="mobile-security-note">
+              <strong>100% On-Device Encryption:</strong> Your PDF and password never leave your phone. Encryption uses standard 128-bit PDF Revision 3 ciphers in local device RAM.
+            </div>
+          </div>
+
+          <div class="mobile-accordion" style="margin-top: 20px;">
+            <div class="mobile-accordion-header">
+              <span>How to use PDF Protect</span>
+              <span class="mobile-accordion-icon">▾</span>
+            </div>
+            <div class="mobile-accordion-body">
+              <ol class="guide-step-list">
+                <li>Tap <strong>+ Select PDF Document</strong> to pick your file.</li>
+                <li>Type and confirm your desired password.</li>
+                <li>Optionally restrict printing, copying, or editing.</li>
+                <li>Tap <strong>Protect PDF</strong> and then <strong>Download</strong> or <strong>Share</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
         <div id="tool-view-zip-creator" class="mobile-tool-view hidden">
           <div class="mobile-tool-nav">
             <button type="button" class="mobile-back-btn" aria-label="Back to Tools">
@@ -2848,7 +2951,7 @@
             { id: 'pdf-page-extractor', name: 'PDF Page Extractor', desc: 'Extract specific pages from PDF', implemented: true },
             { id: 'pdf-to-jpg', name: 'PDF to JPG', desc: 'Extract PDF pages as JPG images', implemented: true },
             { id: 'pdf-to-png', name: 'PDF to PNG', desc: 'Extract PDF pages as PNG images', implemented: true },
-            { id: 'pdf-protect', name: 'PDF Protect', desc: 'Encrypt PDF with strong password', implemented: false },
+            { id: 'pdf-protect', name: 'PDF Protect', desc: 'Encrypt PDF with strong password', implemented: true },
             { id: 'pdf-rotate', name: 'PDF Rotate', desc: 'Rotate pages visually by angle', implemented: false },
             { id: 'pdf-delete-pages', name: 'Delete Pages', desc: 'Remove unwanted pages from PDF', implemented: false },
             { id: 'pdf-reorder-pages', name: 'Reorder Pages', desc: 'Reorder pages via drag and drop', implemented: false },
@@ -2976,7 +3079,7 @@
           color: '#f43f5e',
           count: 5,
           tools: [
-            { id: 'pdf-protect', name: 'PDF Protect', desc: 'Encrypt PDF with custom password', implemented: false },
+            { id: 'pdf-protect', name: 'PDF Protect', desc: 'Encrypt PDF with custom password', implemented: true },
             { id: 'pdf-watermark', name: 'PDF Watermark', desc: 'Stamp document with text or logo', implemented: false },
             { id: 'image-watermark', name: 'Image Watermark', desc: 'Stamp photo with watermark', implemented: false },
             { id: 'image-metadata-remover', name: 'Metadata Remover', desc: 'Strip EXIF & GPS location metadata', implemented: false },
@@ -3258,7 +3361,7 @@
             suggestedIds = ['download-all-zip', 'zip-creator'];
           }
         } else if (isPdf(firstFile)) {
-          suggestedIds = ['pdf-compressor', 'pdf-to-jpg', 'pdf-to-png', 'pdf-splitter', 'pdf-page-extractor', 'pdf-merger'];
+          suggestedIds = ['pdf-compressor', 'pdf-protect', 'pdf-to-jpg', 'pdf-to-png', 'pdf-splitter', 'pdf-page-extractor', 'pdf-merger'];
         } else if (isImg(firstFile)) {
           suggestedIds = ['image-compressor', 'image-to-pdf', 'image-resizer', 'image-converter', 'jpg-to-png', 'png-to-jpg'];
         } else if (isZip(firstFile)) {
