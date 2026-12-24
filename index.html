@@ -1618,6 +1618,41 @@
           </div>
           <button class="btn btn-secondary btn-sm" style="width: 100%;">Select Voter ID</button>
         </div>
+
+        <div class="doc-card" data-doctype="ayushman">
+          <div class="doc-card-badge">
+            <span class="badge badge-orange">PM-JAY / ABHA</span>
+          </div>
+          <div class="doc-card-header">
+            <div class="doc-icon-wrapper icon-ayushman">
+              <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div>
+              <div class="doc-card-title">Ayushman Card</div>
+              <span style="font-size: 0.75rem; color: var(--color-text-muted);">PM-JAY / MMSBY</span>
+            </div>
+          </div>
+          <p class="doc-card-desc">Ayushman Bharat / Swasthya Bima PDF. Auto-loads 2-page Front &amp; Back or A4 sheets.</p>
+          <div class="doc-preview-box">
+            <div class="mock-card mock-ayushman">
+              <div class="mock-header">
+                <div class="mock-emblem" style="background: #F59E0B;"></div>
+                <div class="mock-title-line" style="background: #EA580C;"></div>
+              </div>
+              <div class="mock-body">
+                <div class="mock-photo"></div>
+                <div class="mock-lines">
+                  <div class="mock-line" style="width: 78%;"></div>
+                  <div class="mock-line" style="width: 62%;"></div>
+                  <div class="mock-line" style="width: 86%;"></div>
+                </div>
+                <div class="mock-qr"></div>
+              </div>
+              <div style="height: 4px; background: #EA580C; border-radius: 2px;"></div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="width: 100%;">Select Ayushman</button>
+        </div>
       </div>
 
       <div class="sample-docs-bar">
@@ -1637,6 +1672,10 @@
           <button class="btn btn-secondary btn-sm" id="btn-sample-voter">
             <i data-lucide="file-check" style="width: 14px; height: 14px;"></i>
             <span>Try Sample e-EPIC</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btn-sample-ayushman">
+            <i data-lucide="file-check" style="width: 14px; height: 14px;"></i>
+            <span>Try Sample Ayushman</span>
           </button>
         </div>
       </div>
@@ -2075,6 +2114,15 @@
               <select class="toolbar-select" id="select-card-preset">
                 <option value="cr80" selected>CR80 Standard (85.60 × 53.98 mm)</option>
                 <option value="custom">Custom Dimensions</option>
+              </select>
+            </div>
+
+            <div class="pvc-settings-row">
+              <span class="pvc-settings-label">Card Fit:</span>
+              <select class="toolbar-select" id="select-pvc-fit-mode">
+                <option value="auto" selected>Auto (No Distortion)</option>
+                <option value="contain">Fit Inside CR80 (Keep Ratio)</option>
+                <option value="fill">Fill Full CR80 (Stretch)</option>
               </select>
             </div>
 

@@ -531,9 +531,16 @@ html[data-theme="dark"] #tool-pvc-card-maker,
   margin-bottom: 24px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   #tool-pvc-card-maker .doc-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1080px) {
+  #tool-pvc-card-maker .doc-grid {
+    grid-template-columns: repeat(4, 1fr);
     gap: 18px;
   }
 }
@@ -619,6 +626,23 @@ html[data-theme="dark"] #tool-pvc-card-maker,
   color: var(--color-success);
 }
 
+#tool-pvc-card-maker .icon-ayushman {
+  background: rgba(234, 88, 12, 0.12);
+  color: #EA580C;
+}
+
+#tool-pvc-card-maker .badge-orange {
+  background: rgba(234, 88, 12, 0.14);
+  color: #C2410C;
+  border: 1px solid rgba(234, 88, 12, 0.28);
+}
+
+[data-theme="dark"] #tool-pvc-card-maker .badge-orange {
+  background: rgba(249, 115, 22, 0.18);
+  color: #FB923C;
+  border-color: rgba(249, 115, 22, 0.35);
+}
+
 #tool-pvc-card-maker .doc-card-title {
   font-size: 1rem;
   font-weight: 500;
@@ -676,6 +700,11 @@ html[data-theme="dark"] #tool-pvc-card-maker,
 #tool-pvc-card-maker .mock-voter {
   background: #F7F3EB;
   border-top: 3px solid #2C694E;
+}
+
+#tool-pvc-card-maker .mock-ayushman {
+  background: #FFFBF5;
+  border-top: 4px solid #EA580C;
 }
 
 @media (max-width: 767px) {
@@ -2073,8 +2102,13 @@ html[data-theme="dark"] #tool-pvc-card-maker .pvc-studio-viewport {
 #tool-pvc-card-maker .pvc-card-image {
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
+  background: #FFFFFF;
   display: block;
+}
+
+#tool-pvc-card-maker .pvc-card-image.fit-fill {
+  object-fit: fill;
 }
 
 #tool-pvc-card-maker .pvc-card-empty {

@@ -75,6 +75,7 @@ window.CardCraftPrint = (function () {
         cardWidth: CR80.width,
         cardHeight: CR80.height,
         orientation: 'landscape',
+        fitMode: 'auto',
         viewMode: 'both',
         printMode: 'both',
         duplexEdge: 'long',
@@ -119,13 +120,32 @@ window.CardCraftPrint = (function () {
       }
     }
 
+    shouldUseContain(srcCanvas, rotation, targetW, targetH) {
+      const mode = this.config.fitMode || 'auto';
+      if (mode === 'contain') return true;
+      if (mode === 'fill') return false;
+      if (!srcCanvas || !srcCanvas.width || !srcCanvas.height || !targetW || !targetH) return false;
+      const isRotated90or270 = (rotation === 90 || rotation === 270);
+      const effectiveSrcW = isRotated90or270 ? srcCanvas.height : srcCanvas.width;
+      const effectiveSrcH = isRotated90or270 ? srcCanvas.width : srcCanvas.height;
+      const srcRatio = effectiveSrcW / effectiveSrcH;
+      const dstRatio = targetW / targetH;
+      return Math.abs(srcRatio - dstRatio) > 0.10;
+    }
+
     getHighResCanvas(side = 'front') {
       const srcCanvas = side === 'front' ? this.frontCanvas : this.backCanvas;
       if (!srcCanvas) return null;
 
       const isLandscape = this.config.orientation === 'landscape';
-      const targetW = isLandscape ? CR80.pixelWidth : CR80.pixelHeight;
-      const targetH = isLandscape ? CR80.pixelHeight : CR80.pixelWidth;
+      const baseW = Number(this.config.cardWidth) > 10 ? Number(this.config.cardWidth) : CR80.width;
+      const baseH = Number(this.config.cardHeight) > 10 ? Number(this.config.cardHeight) : CR80.height;
+      const pxPerMm = CR80.dpi / 25.4;
+
+      const outMmW = isLandscape ? baseW : baseH;
+      const outMmH = isLandscape ? baseH : baseW;
+      const targetW = Math.max(100, Math.round(outMmW * pxPerMm));
+      const targetH = Math.max(100, Math.round(outMmH * pxPerMm));
 
       const outCanvas = document.createElement('canvas');
       outCanvas.width = targetW;
@@ -137,7 +157,6 @@ window.CardCraftPrint = (function () {
 
       ctx.save();
 
-      const pxPerMm = 300 / 25.4;
       const shiftX = this.config.offsetX * pxPerMm;
       const shiftY = this.config.offsetY * pxPerMm;
       ctx.translate(targetW / 2 + shiftX, targetH / 2 + shiftY);
@@ -151,9 +170,17 @@ window.CardCraftPrint = (function () {
       ctx.imageSmoothingQuality = 'high';
 
       const isRotated90or270 = (rotation === 90 || rotation === 270);
-      const drawW = isRotated90or270 ? targetH : targetW;
-      const drawH = isRotated90or270 ? targetW : targetH;
-      ctx.drawImage(srcCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+      const boxW = isRotated90or270 ? targetH : targetW;
+      const boxH = isRotated90or270 ? targetW : targetH;
+
+      if (this.shouldUseContain(srcCanvas, rotation, targetW, targetH)) {
+        const scale = Math.min(boxW / srcCanvas.width, boxH / srcCanvas.height);
+        const drawW = srcCanvas.width * scale;
+        const drawH = srcCanvas.height * scale;
+        ctx.drawImage(srcCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+      } else {
+        ctx.drawImage(srcCanvas, -boxW / 2, -boxH / 2, boxW, boxH);
+      }
 
       ctx.restore();
       return outCanvas;
@@ -164,6 +191,10 @@ window.CardCraftPrint = (function () {
 
       this.stageElement.innerHTML = '';
       const isLandscape = this.config.orientation === 'landscape';
+      const baseW = Number(this.config.cardWidth) > 10 ? Number(this.config.cardWidth) : CR80.width;
+      const baseH = Number(this.config.cardHeight) > 10 ? Number(this.config.cardHeight) : CR80.height;
+      const displayW = isLandscape ? baseW : baseH;
+      const displayH = isLandscape ? baseH : baseW;
       const viewMode = this.config.viewMode;
       const hasBack = !!this.backCanvas;
 
@@ -180,17 +211,19 @@ window.CardCraftPrint = (function () {
           <span>FRONT SIDE</span>
           <span class="pvc-dim-badge">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-            ${this.config.cardWidth.toFixed(2)} × ${this.config.cardHeight.toFixed(2)} mm
+            ${displayW.toFixed(2)} × ${displayH.toFixed(2)} mm
           </span>
         `;
         frontItem.appendChild(labelRow);
 
         const chassis = document.createElement('div');
         chassis.className = `pvc-card-chassis ${!isLandscape ? 'portrait' : ''}`;
+        chassis.style.aspectRatio = `${displayW} / ${displayH}`;
 
         if (this.frontCanvas) {
           const img = document.createElement('img');
-          img.className = 'pvc-card-image';
+          const useContain = this.shouldUseContain(this.frontCanvas, this.config.rotationFront, displayW, displayH);
+          img.className = `pvc-card-image ${useContain ? '' : 'fit-fill'}`.trim();
           img.src = this.frontCanvas.toDataURL('image/png');
           if (this.config.rotationFront !== 0) {
             img.style.transform = `rotate(${this.config.rotationFront}deg)`;
@@ -224,16 +257,18 @@ window.CardCraftPrint = (function () {
           <span>BACK SIDE</span>
           <span class="pvc-dim-badge">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-            ${this.config.cardWidth.toFixed(2)} × ${this.config.cardHeight.toFixed(2)} mm
+            ${displayW.toFixed(2)} × ${displayH.toFixed(2)} mm
           </span>
         `;
         backItem.appendChild(labelRow);
 
         const chassis = document.createElement('div');
         chassis.className = `pvc-card-chassis ${!isLandscape ? 'portrait' : ''}`;
+        chassis.style.aspectRatio = `${displayW} / ${displayH}`;
 
         const img = document.createElement('img');
-        img.className = 'pvc-card-image';
+        const useContain = this.shouldUseContain(this.backCanvas, this.config.rotationBack, displayW, displayH);
+        img.className = `pvc-card-image ${useContain ? '' : 'fit-fill'}`.trim();
         img.src = this.backCanvas.toDataURL('image/png');
         if (this.config.rotationBack !== 0) {
           img.style.transform = `rotate(${this.config.rotationBack}deg)`;
@@ -301,13 +336,16 @@ window.CardCraftPrint = (function () {
       const pageWidth = 210.0;
       const pageHeight = 297.0;
 
-      const cardW = 85.60;
-      const cardH = 53.98;
+      const isLandscape = this.config.orientation === 'landscape';
+      const baseW = Number(this.config.cardWidth) > 10 ? Number(this.config.cardWidth) : CR80.width;
+      const baseH = Number(this.config.cardHeight) > 10 ? Number(this.config.cardHeight) : CR80.height;
+      const cardW = isLandscape ? baseW : baseH;
+      const cardH = isLandscape ? baseH : baseW;
       const gap = 5.0;
       const topMargin = 10.0;
 
-      const totalGroupWidth = (cardW * 2) + gap; // 176.2 mm
-      const leftMargin = (pageWidth - totalGroupWidth) / 2; // 16.9 mm
+      const totalGroupWidth = (cardW * 2) + gap;
+      const leftMargin = Math.max(5.0, (pageWidth - totalGroupWidth) / 2);
       const frontX = leftMargin;
       const backX = leftMargin + cardW + gap;
       const cardY = topMargin;

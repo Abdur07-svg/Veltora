@@ -5,7 +5,7 @@ const App = (() => {
       id: 'pvc-card-maker',
       name: 'PVC Card Maker',
       category: ['pdf', 'image', 'edit'],
-      desc: 'Extract PAN, Aadhaar and Voter ID cards from PDFs or images, adjust cropping, and prepare print-ready PVC card layouts.',
+      desc: 'Extract PAN, Aadhaar, Voter ID and Ayushman cards from PDFs or images, adjust cropping, and prepare print-ready PVC card layouts.',
       icon: 'credit-card',
       badge: 'CR80 Studio',
       accepts: ['.pdf', 'application/pdf', 'image/*']
@@ -490,7 +490,7 @@ const App = (() => {
   ];
 
   const SEARCH_ALIASES = {
-    'pvc-card-maker': 'pan epan aadhaar voter epic cr80 id card pvc print studio crop',
+    'pvc-card-maker': 'pan epan aadhaar voter epic ayushman pmjay abha mmsby cr80 id card pvc print studio crop',
     'passport-photo-maker': 'passport visa photo id 35x45 2x2 background remove white blue a4 4r 5r print sheet 300 dpi',
     'pdf-compressor': 'reduce shrink pdf size smaller document kb mb',
     'image-compressor': 'reduce shrink photo image size kb quality web',

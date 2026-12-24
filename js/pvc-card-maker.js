@@ -77,6 +77,7 @@
     elements.btnRotateBack = document.getElementById('btn-pvc-rotate-back');
 
     elements.selectCardPreset = document.getElementById('select-card-preset');
+    elements.selectPvcFitMode = document.getElementById('select-pvc-fit-mode');
     elements.inputCardWidth = document.getElementById('input-card-width');
     elements.inputCardHeight = document.getElementById('input-card-height');
     elements.btnOriLandscape = document.getElementById('btn-ori-landscape');
@@ -165,7 +166,12 @@
 
     state.isDoubleSided = true;
 
-    const typeLabels = { pan: 'PAN Card', aadhaar: 'Aadhaar Card', voter: 'Voter ID (e-EPIC)' };
+    const typeLabels = {
+      pan: 'PAN Card',
+      aadhaar: 'Aadhaar Card',
+      voter: 'Voter ID (e-EPIC)',
+      ayushman: 'Ayushman Card (PM-JAY)'
+    };
     const descElem = document.getElementById('selected-doc-badge');
     if (descElem) descElem.textContent = typeLabels[type] || 'Selected Document';
   }
@@ -212,6 +218,15 @@
     }
   }
 
+  async function computeAdaptivePdfScale(pdfDoc, pageNum) {
+    const page = await pdfDoc.getPage(pageNum);
+    const vp = page.getViewport({ scale: 1.0 });
+    return {
+      vp,
+      scale: Math.max(2.5, Math.min(6.0, 1800 / Math.max(vp.width, 100)))
+    };
+  }
+
   async function processPdfFile(file, password = '') {
     if (elements.progressBar) elements.progressBar.style.width = '60%';
     if (elements.progressText) elements.progressText.textContent = 'Rendering PDF pages at 300 DPI...';
@@ -222,8 +237,10 @@
     state.backSourceCanvas = null;
     state.activeSlot = 'front';
     state.slots.front.canvas = null;
+    state.slots.front.source = 'primary';
     state.slots.back.canvas = null;
     state.slots.back.cropBox = null;
+    state.slots.back.source = 'primary';
 
     if (pdfDoc.numPages > 1) {
       await renderPdfPageThumbnails(pdfDoc);
@@ -231,8 +248,23 @@
       if (elements.pdfPagesSection) elements.pdfPagesSection.style.display = 'none';
     }
 
-    const highResCanvas = await CardCraftPDF.renderPageToCanvas(pdfDoc, 1, 2.5);
+    const p1Info = await computeAdaptivePdfScale(pdfDoc, 1);
+    const highResCanvas = await CardCraftPDF.renderPageToCanvas(pdfDoc, 1, p1Info.scale);
     state.sourceCanvas = highResCanvas;
+
+    // Auto-load Page 2 as Back Side for 2-page card PDFs (like Ayushman Card Front + Back PDFs)
+    if (pdfDoc.numPages >= 2) {
+      const p2Info = await computeAdaptivePdfScale(pdfDoc, 2);
+      const isTwoPageCardPdf =
+        (state.docType === 'ayushman' && (p1Info.vp.width >= p1Info.vp.height * 1.15 || pdfDoc.numPages === 2)) ||
+        (pdfDoc.numPages === 2 && p1Info.vp.width > p1Info.vp.height * 1.25 && p2Info.vp.width > p2Info.vp.height * 1.25);
+      if (isTwoPageCardPdf) {
+        if (elements.progressBar) elements.progressBar.style.width = '82%';
+        if (elements.progressText) elements.progressText.textContent = 'Rendering Back Side (Page 2) at 300 DPI...';
+        state.backSourceCanvas = await CardCraftPDF.renderPageToCanvas(pdfDoc, 2, p2Info.scale);
+        state.slots.back.source = 'secondary';
+      }
+    }
 
     if (elements.progressBar) elements.progressBar.style.width = '100%';
     setTimeout(() => {
@@ -283,7 +315,8 @@
         elements.pdfPagesGrid.querySelectorAll('.pdf-page-thumb').forEach(t => t.classList.remove('active'));
         thumbWrap.classList.add('active');
         state.selectedPdfPage = p;
-        state.sourceCanvas = await CardCraftPDF.renderPageToCanvas(pdfDoc, p, 2.5);
+        const pInfo = await computeAdaptivePdfScale(pdfDoc, p);
+        state.sourceCanvas = await CardCraftPDF.renderPageToCanvas(pdfDoc, p, pInfo.scale);
         showToast('info', 'Page Selected', `Switched to Page ${p}`);
       });
 
@@ -344,22 +377,37 @@
 
     if (state.detectedBoxes.length >= 2) {
       state.isDoubleSided = true;
+      state.backSourceCanvas = null;
       state.slots.front.cropBox = state.detectedBoxes[0];
       state.slots.back.cropBox = state.detectedBoxes[1];
       state.slots.front.fineRotation = 0;
       state.slots.back.fineRotation = 0;
       state.slots.front.canvas = cropEditor.extractCropFromSource(state.sourceCanvas, state.slots.front.cropBox, 0);
-      const backSource = state.backSourceCanvas || state.sourceCanvas;
-      state.slots.back.canvas = cropEditor.extractCropFromSource(backSource, state.slots.back.cropBox, 0);
+      state.slots.back.canvas = cropEditor.extractCropFromSource(state.sourceCanvas, state.slots.back.cropBox, 0);
     } else if (state.detectedBoxes.length === 1) {
-      state.isDoubleSided = false;
       state.slots.front.cropBox = state.detectedBoxes[0];
       state.slots.front.fineRotation = 0;
-      state.slots.back.cropBox = null;
-      state.slots.back.fineRotation = 0;
-      state.slots.back.canvas = null;
       state.slots.front.canvas = cropEditor.extractCropFromSource(state.sourceCanvas, state.slots.front.cropBox, 0);
-      state.activeSlot = 'front';
+
+      if (state.backSourceCanvas) {
+        const backDetectType = state.docType === 'ayushman' ? 'ayushman' : 'single';
+        const backDetect = await CardCraftDetector.detectCard(state.backSourceCanvas, backDetectType);
+        const bw = state.backSourceCanvas.width;
+        const bh = state.backSourceCanvas.height;
+        const backBox = (backDetect && backDetect.boxes && backDetect.boxes[0])
+          ? backDetect.boxes[0]
+          : { x: 0, y: 0, width: bw, height: bh, label: 'Back Side' };
+        state.isDoubleSided = true;
+        state.slots.back.cropBox = backBox;
+        state.slots.back.fineRotation = 0;
+        state.slots.back.canvas = cropEditor.extractCropFromSource(state.backSourceCanvas, backBox, 0);
+      } else {
+        state.isDoubleSided = false;
+        state.slots.back.cropBox = null;
+        state.slots.back.fineRotation = 0;
+        state.slots.back.canvas = null;
+        state.activeSlot = 'front';
+      }
     } else {
       state.isDoubleSided = false;
       const cw = Math.round(W * 0.44);
@@ -386,6 +434,15 @@
     const activeCrop = (state.activeSlot === 'back' && state.slots.back.cropBox) ? state.slots.back.cropBox : state.slots.front.cropBox;
     const activeRot = (state.activeSlot === 'back' && typeof state.slots.back.fineRotation === 'number') ? state.slots.back.fineRotation : (state.slots.front.fineRotation || 0);
     cropEditor.loadSlotData(currentSource, activeCrop, activeRot, state.detectedBoxes);
+
+    const aspectSelect = document.getElementById('select-crop-aspect');
+    if (activeCrop && activeCrop.width > 0 && activeCrop.height > 0) {
+      const boxRatio = activeCrop.width / activeCrop.height;
+      const isWideNonCr80 = Math.abs(boxRatio - 1.5858) > 0.14;
+      cropEditor.aspectRatioMode = isWideNonCr80 ? 'free' : 'cr80';
+      cropEditor.targetAspectRatio = isWideNonCr80 ? null : CardCraftCropper.CR80_RATIO;
+      if (aspectSelect) aspectSelect.value = isWideNonCr80 ? 'free' : 'cr80';
+    }
     if (typeof window.requestAnimationFrame === 'function') {
       window.requestAnimationFrame(() => {
         if (cropEditor) cropEditor.fitToScreen();
@@ -418,7 +475,7 @@
     const nextSource = (slotName === 'back' && state.backSourceCanvas) ? state.backSourceCanvas : state.sourceCanvas;
     const nextSlotData = state.slots[slotName];
 
-    cropEditor.loadSlotData(nextSource, nextSlotData.cropBox, nextSlotData.fineRotation || 0, state.detectedBoxes);
+    cropEditor.loadSlotData(nextSource, nextSlotData.cropBox, nextSlotData.fineRotation || 0, (slotName === 'back' && state.backSourceCanvas) ? [] : state.detectedBoxes);
 
     if (cropEditor && typeof cropEditor.focus === 'function') {
       cropEditor.focus();
@@ -638,6 +695,7 @@
     }
 
     const isLandscape = elements.btnOriLandscape?.classList.contains('active') ?? true;
+    const fitMode = elements.selectPvcFitMode?.value || 'auto';
     const printMode = elements.selectPvcPrintMode?.value || 'both';
     const duplexEdge = elements.selectPvcDuplexEdge?.value || 'long';
     const offsetX = parseFloat(elements.inputOffsetX?.value || '0.0');
@@ -647,6 +705,7 @@
       cardWidth: width,
       cardHeight: height,
       orientation: isLandscape ? 'landscape' : 'portrait',
+      fitMode: fitMode,
       printMode: printMode,
       duplexEdge: duplexEdge,
       offsetX: offsetX,
@@ -657,18 +716,26 @@
   async function loadSampleDocument(type) {
     selectDocumentType(type);
 
-    let sampleCanvas;
+    state.pdfDoc = null;
+    state.activeSlot = 'front';
+    state.slots.front.canvas = null;
+    state.slots.back.canvas = null;
+    state.slots.back.cropBox = null;
+
     if (type === 'pan') {
-      sampleCanvas = CardCraftSamples.createSamplePanCanvas();
+      state.sourceCanvas = CardCraftSamples.createSamplePanCanvas();
+      state.backSourceCanvas = null;
     } else if (type === 'aadhaar') {
-      sampleCanvas = CardCraftSamples.createSampleAadhaarCanvas();
+      state.sourceCanvas = CardCraftSamples.createSampleAadhaarCanvas();
+      state.backSourceCanvas = null;
+    } else if (type === 'ayushman') {
+      state.sourceCanvas = CardCraftSamples.createSampleAyushmanCanvas('front');
+      state.backSourceCanvas = CardCraftSamples.createSampleAyushmanCanvas('back');
     } else {
-      sampleCanvas = CardCraftSamples.createSampleVoterCanvas();
+      state.sourceCanvas = CardCraftSamples.createSampleVoterCanvas();
+      state.backSourceCanvas = null;
     }
 
-    state.sourceCanvas = sampleCanvas;
-    state.backSourceCanvas = null;
-    state.pdfDoc = null;
     if (elements.pdfPagesSection) elements.pdfPagesSection.style.display = 'none';
 
     goToStep(3);
@@ -761,10 +828,12 @@
     const btnSamplePan = document.getElementById('btn-sample-pan');
     const btnSampleAadhaar = document.getElementById('btn-sample-aadhaar');
     const btnSampleVoter = document.getElementById('btn-sample-voter');
+    const btnSampleAyushman = document.getElementById('btn-sample-ayushman');
 
     if (btnSamplePan) btnSamplePan.addEventListener('click', () => loadSampleDocument('pan'));
     if (btnSampleAadhaar) btnSampleAadhaar.addEventListener('click', () => loadSampleDocument('aadhaar'));
     if (btnSampleVoter) btnSampleVoter.addEventListener('click', () => loadSampleDocument('voter'));
+    if (btnSampleAyushman) btnSampleAyushman.addEventListener('click', () => loadSampleDocument('ayushman'));
 
     if (elements.dropzone && elements.fileInput) {
       elements.dropzone.addEventListener('click', () => elements.fileInput.click());
@@ -906,7 +975,7 @@
       btnCropAuto.addEventListener('click', async () => {
         if (cropEditor) {
           const isBackSingleFile = state.activeSlot === 'back' && Boolean(state.backSourceCanvas);
-          const detectType = isBackSingleFile ? 'single' : state.docType;
+          const detectType = (isBackSingleFile && state.docType !== 'ayushman') ? 'single' : state.docType;
           const slotIdx = (state.activeSlot === 'back' && !state.backSourceCanvas) ? 1 : 0;
           await cropEditor.autoFix(detectType, slotIdx);
         } else {
@@ -921,7 +990,7 @@
       btnModeAuto.addEventListener('click', () => {
         if (cropEditor) {
           const isBackSingleFile = state.activeSlot === 'back' && Boolean(state.backSourceCanvas);
-          const detectType = isBackSingleFile ? 'single' : state.docType;
+          const detectType = (isBackSingleFile && state.docType !== 'ayushman') ? 'single' : state.docType;
           const slotIdx = (state.activeSlot === 'back' && !state.backSourceCanvas) ? 1 : 0;
           cropEditor.autoFix(detectType, slotIdx);
           cropEditor.setMode('auto');
@@ -1136,6 +1205,7 @@
     }
 
     [
+      elements.selectPvcFitMode,
       elements.inputCardWidth,
       elements.inputCardHeight,
       elements.selectPvcPrintMode,

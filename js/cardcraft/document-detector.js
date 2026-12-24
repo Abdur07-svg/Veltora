@@ -134,6 +134,14 @@ window.CardCraftDetector = (function () {
       }
     }
 
+    // For Ayushman Bharat / PM-JAY PDFs & card exports, trim white margins cleanly or detect A4 cutouts
+    if (docType === 'ayushman') {
+      const ayushmanResult = runHeuristicDetection(sourceCanvas, 'ayushman');
+      if (ayushmanResult && ayushmanResult.success && ayushmanResult.boxes && ayushmanResult.boxes.length > 0) {
+        return ayushmanResult;
+      }
+    }
+
     // For known Indian ID sheet formats (PAN, Voter e-EPIC, Aadhaar), check sheet layout first;
     // if input is a camera photo of a single physical card, fall back cleanly to single-card detection
     if (docType === 'pan' || docType === 'voter' || docType === 'aadhaar') {
@@ -1011,6 +1019,125 @@ window.CardCraftDetector = (function () {
 
       if (singleAadhaarPhoto) {
         return singleAadhaarPhoto;
+      }
+    }
+
+    if (docType === 'ayushman') {
+      const ratio = W / H;
+
+      // Case 1: Full-bleed or thinly margined landscape Ayushman Card page (e.g. 2-page PM-JAY / MMSBY PDF)
+      if (ratio >= 1.25 && ratio <= 2.45) {
+        let trimX0 = 0, trimY0 = 0, trimX1 = W - 1, trimY1 = H - 1;
+        if (fullData) {
+          const isContentPixel = (idx) => {
+            const r = fullData[idx], g = fullData[idx + 1], b = fullData[idx + 2];
+            return r < 245 || g < 245 || b < 245;
+          };
+
+          const rowThreshold = Math.max(8, Math.round(W * 0.03));
+          for (let y = 0; y < Math.round(H * 0.25); y++) {
+            let cnt = 0;
+            for (let x = 0; x < W; x += 2) {
+              if (isContentPixel((y * W + x) * 4)) cnt += 2;
+            }
+            if (cnt >= rowThreshold) { trimY0 = y; break; }
+          }
+          for (let y = H - 1; y >= Math.round(H * 0.75); y--) {
+            let cnt = 0;
+            for (let x = 0; x < W; x += 2) {
+              if (isContentPixel((y * W + x) * 4)) cnt += 2;
+            }
+            if (cnt >= rowThreshold) { trimY1 = y; break; }
+          }
+
+          const colThreshold = Math.max(6, Math.round(H * 0.03));
+          for (let x = 0; x < Math.round(W * 0.25); x++) {
+            let cnt = 0;
+            for (let y = trimY0; y <= trimY1; y += 2) {
+              if (isContentPixel((y * W + x) * 4)) cnt += 2;
+            }
+            if (cnt >= colThreshold) { trimX0 = x; break; }
+          }
+          for (let x = W - 1; x >= Math.round(W * 0.75); x--) {
+            let cnt = 0;
+            for (let y = trimY0; y <= trimY1; y += 2) {
+              if (isContentPixel((y * W + x) * 4)) cnt += 2;
+            }
+            if (cnt >= colThreshold) { trimX1 = x; break; }
+          }
+        }
+
+        const trimW = trimX1 - trimX0 + 1;
+        const trimH = trimY1 - trimY0 + 1;
+        if (trimW >= W * 0.65 && trimH >= H * 0.60) {
+          const padX = trimX0 > 2 ? 2 : 0;
+          const padY = trimY0 > 2 ? 2 : 0;
+          return {
+            success: true,
+            boxes: [
+              clampBox(trimX0 - padX, trimY0 - padY, trimW + padX * 2, trimH + padY * 2, W, H, 'Ayushman Card')
+            ],
+            confidence: 0.97,
+            method: 'ayushman-card-page-detected',
+            message: 'Detected full Ayushman Card boundaries with clean margin trim.'
+          };
+        }
+      }
+
+      // Case 2: A4 / portrait sheet containing Front & Back cards (side-by-side or stacked)
+      if (fullData && isWhiteSheet) {
+        const leftCard = findPanColoredCard(fullData, W, H, Math.round(H * 0.04), Math.round(H * 0.96), Math.round(W * 0.02), Math.round(W * 0.50));
+        const rightCard = findVoterRectCard(fullData, W, H, Math.round(H * 0.04), Math.round(H * 0.96), Math.round(W * 0.50), Math.round(W * 0.98)) ||
+                          findPanColoredCard(fullData, W, H, Math.round(H * 0.04), Math.round(H * 0.96), Math.round(W * 0.50), Math.round(W * 0.98));
+
+        if (leftCard && rightCard && leftCard.width <= W * 0.48 && rightCard.width <= W * 0.48) {
+          return {
+            success: true,
+            boxes: [
+              clampBox(leftCard.x, leftCard.y, leftCard.width, leftCard.height, W, H, 'Ayushman Front Side'),
+              clampBox(rightCard.x, rightCard.y, rightCard.width, rightCard.height, W, H, 'Ayushman Back Side')
+            ],
+            confidence: 0.92,
+            method: 'ayushman-a4-dual-detected',
+            message: 'Detected Front & Back Ayushman Cards on A4 sheet.'
+          };
+        }
+
+        const topCard = findPanColoredCard(fullData, W, H, Math.round(H * 0.02), Math.round(H * 0.50), Math.round(W * 0.04), Math.round(W * 0.96)) ||
+                        findVoterRectCard(fullData, W, H, Math.round(H * 0.02), Math.round(H * 0.50), Math.round(W * 0.04), Math.round(W * 0.96));
+        const botCard = findVoterRectCard(fullData, W, H, Math.round(H * 0.48), Math.round(H * 0.98), Math.round(W * 0.04), Math.round(W * 0.96)) ||
+                        findPanColoredCard(fullData, W, H, Math.round(H * 0.48), Math.round(H * 0.98), Math.round(W * 0.04), Math.round(W * 0.96));
+        if (topCard && botCard) {
+          return {
+            success: true,
+            boxes: [
+              clampBox(topCard.x, topCard.y, topCard.width, topCard.height, W, H, 'Ayushman Front Side'),
+              clampBox(botCard.x, botCard.y, botCard.width, botCard.height, W, H, 'Ayushman Back Side')
+            ],
+            confidence: 0.91,
+            method: 'ayushman-stacked-dual-detected',
+            message: 'Detected stacked Front & Back Ayushman Cards.'
+          };
+        }
+
+        if (topCard || leftCard) {
+          const singleSheetCard = topCard || leftCard;
+          return {
+            success: true,
+            boxes: [
+              clampBox(singleSheetCard.x, singleSheetCard.y, singleSheetCard.width, singleSheetCard.height, W, H, 'Ayushman Card')
+            ],
+            confidence: 0.90,
+            method: 'ayushman-sheet-single-detected',
+            message: 'Detected Ayushman Card cutout.'
+          };
+        }
+      }
+
+      // Case 3: Physical PVC Ayushman card photo taken with camera
+      const singleAyushmanPhoto = runSinglePhysicalCardDetection(canvas);
+      if (singleAyushmanPhoto) {
+        return singleAyushmanPhoto;
       }
     }
 

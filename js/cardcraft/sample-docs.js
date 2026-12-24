@@ -643,6 +643,87 @@ window.CardCraftSamples = (function () {
     return canvas;
   }
 
+  function createSampleAyushmanCanvas(side = 'front') {
+    const W = 1280;
+    const H = 646;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    if (side === 'back') {
+      ctx.strokeStyle = '#EA580C';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4, 4, W - 8, H - 8);
+
+      ctx.fillStyle = '#EA580C';
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AYUSHMAN BHARAT - HEALTH ASSURANCE CARD', W / 2, 68);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '18px Inter, sans-serif';
+      ctx.fillText('1. Cashless hospitalization cover up to Rs. 5 Lakhs per family per year.', 54, 150);
+      ctx.fillText('2. Valid at any empanelled public or private hospital across India.', 54, 240);
+      ctx.fillText('3. Beneficiary is not required to pay any extra charge at empanelled hospitals.', 54, 330);
+
+      ctx.strokeStyle = '#EA580C';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(40, 485);
+      ctx.lineTo(W - 40, 485);
+      ctx.stroke();
+
+      drawMockQRCode(ctx, W / 2 - 58, 504, 116);
+      ctx.fillStyle = '#1E293B';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('Download Ayushman App', 54, 555);
+      ctx.fillStyle = '#EA580C';
+      ctx.fillText('Helpline: 14555 / 1800-11-4477 | pmjay.gov.in', W - 490, 555);
+      return canvas;
+    }
+
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(0, 0, W, 118);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 24px Inter, sans-serif';
+    ctx.fillText('National Health Authority', 36, 48);
+    ctx.font = 'bold 28px Inter, sans-serif';
+    ctx.fillText('AYUSHMAN BHARAT PM-JAY CARD', W - 520, 72);
+
+    drawMockPhoto(ctx, 44, 160, 210, 245, '#E2E8F0', '#334155');
+
+    ctx.fillStyle = '#B45309';
+    ctx.font = 'bold 24px Inter, sans-serif';
+    ctx.fillText('NAME :', 310, 200);
+    ctx.fillText('YOB : 2004', 310, 275);
+    ctx.fillText('GENDER : M', 850, 275);
+    ctx.fillText('DISTRICT : BIRBHUM', 310, 345);
+    ctx.fillText('ABHA NO : 91-1514-0000-1234', 44, 470);
+    ctx.fillText('PM-JAY ID : P9X4K2M8L', 780, 470);
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 26px Inter, sans-serif';
+    ctx.fillText('ARJUN SHARMA', 415, 200);
+
+    drawMockQRCode(ctx, W - 200, 295, 150);
+
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(0, 512, W, H - 512);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 24px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('AYUSHMAN BHARAT PRADHAN MANTRI JAN AROGYA YOJANA (AB PM-JAY)', W / 2, 588);
+    ctx.textAlign = 'left';
+
+    return canvas;
+  }
+
   function canvasToBlob(canvas) {
     return new Promise((resolve) => {
       canvas.toBlob((blob) => resolve(blob), 'image/png');
@@ -653,6 +734,7 @@ window.CardCraftSamples = (function () {
     createSamplePanCanvas,
     createSampleAadhaarCanvas,
     createSampleVoterCanvas,
+    createSampleAyushmanCanvas,
     createSampleSingleCardCanvas,
     canvasToBlob
   };
