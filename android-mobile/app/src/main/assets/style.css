@@ -4374,4 +4374,59 @@ body.in-subview #mobile-top-header,
   color: var(--text-secondary);
 }
 
+/* In-App Feedback & Issue Modal */
+.mobile-fb-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mobile-fb-chip {
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-fb-chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.mobile-fb-textarea {
+  height: auto !important;
+  min-height: 104px;
+  padding: 12px 14px !important;
+  line-height: 1.45;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.mobile-fb-counter {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mobile-fb-privacy-note {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+
 

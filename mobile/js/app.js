@@ -219,6 +219,7 @@ const MobileApp = (() => {
     }
 
     initMobileUpdateUi();
+    initMobileFeedbackUi();
 
     const hapticEnabled = localStorage.getItem('fileforge_mobile_haptic') !== 'false';
     const hapticToggle = document.getElementById('toggle-haptic');
@@ -270,6 +271,10 @@ const MobileApp = (() => {
           if (subEl) {
             subEl.textContent = `Current v${ver} · Tap to check GitHub Releases`;
           }
+          const aboutTag = document.getElementById('mobile-about-version-tag');
+          const aboutVer = document.getElementById('mobile-about-version-text');
+          if (aboutTag) aboutTag.textContent = `v${ver}`;
+          if (aboutVer) aboutVer.textContent = ver;
         }
       } catch (_e) {}
     } else if (subEl) {
@@ -363,6 +368,211 @@ const MobileApp = (() => {
       el.textContent = ok ? 'Supported' : 'Unavailable';
       el.classList.toggle('is-supported', ok);
       el.classList.toggle('is-unavailable', !ok);
+    });
+  }
+
+  function initMobileFeedbackUi() {
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfvlTN-fyCr5GdGi3RpOoOHdERjCz92T53LxAxIdkKMbGQsWA/formResponse';
+    const ENTRY_CATEGORY = 'entry.2130251572';
+    const ENTRY_TOOL = 'entry.1075406008';
+    const ENTRY_MESSAGE = 'entry.1066923060';
+    const ENTRY_APP_INFO = 'entry.294959004';
+
+    const reportBtn = document.getElementById('btn-open-report-problem');
+    const feedbackBtn = document.getElementById('btn-open-send-feedback');
+    const modal = document.getElementById('mobile-feedback-modal');
+    const titleEl = document.getElementById('mobile-fb-title');
+    const closeBtn = document.getElementById('mobile-fb-close-btn');
+    const cancelBtn = document.getElementById('mobile-fb-cancel-btn');
+    const doneBtn = document.getElementById('mobile-fb-done-btn');
+    const formStep = document.getElementById('mobile-fb-form-step');
+    const successStep = document.getElementById('mobile-fb-success-step');
+    const categoryChips = document.querySelectorAll('#mobile-fb-category-group .mobile-fb-chip');
+    const toolSelect = document.getElementById('mobile-fb-tool');
+    const messageEl = document.getElementById('mobile-fb-message');
+    const charCountEl = document.getElementById('mobile-fb-char-count');
+    const errorEl = document.getElementById('mobile-fb-error');
+    const appInfoEl = document.getElementById('mobile-fb-app-info-preview');
+    const submitBtn = document.getElementById('mobile-fb-submit-btn');
+
+    if (!modal || !submitBtn) return;
+
+    let selectedCategory = 'Bug Report';
+    let isSubmitting = false;
+    let pendingNativeTimer = null;
+
+    function buildAppInfoString() {
+      let ver = '';
+      let device = '';
+      if (window.AndroidBridge) {
+        try {
+          if (typeof window.AndroidBridge.getAppVersionName === 'function') {
+            ver = window.AndroidBridge.getAppVersionName() || '';
+          }
+          if (typeof window.AndroidBridge.getDeviceSummary === 'function') {
+            device = window.AndroidBridge.getDeviceSummary() || '';
+          }
+        } catch (_e) {}
+      }
+      if (ver) {
+        return `Veltora Android v${ver}${device ? ' · ' + device : ''}`;
+      }
+      return `Veltora Mobile Web · ${navigator.platform || 'Browser'}`;
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat || 'Feedback';
+      categoryChips.forEach(chip => {
+        chip.classList.toggle('active', chip.getAttribute('data-category') === selectedCategory);
+      });
+      if (titleEl) {
+        titleEl.textContent = selectedCategory === 'Bug Report' ? 'Report a Problem' : 'Send Feedback';
+      }
+    }
+
+    function clearError() {
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+    }
+
+    function showError(msg) {
+      if (errorEl) {
+        errorEl.textContent = msg;
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function setSubmitting(busy) {
+      isSubmitting = busy;
+      submitBtn.disabled = busy;
+      submitBtn.textContent = busy ? 'Sending...' : 'Submit';
+      if (cancelBtn) cancelBtn.disabled = busy;
+    }
+
+    function finishSuccess() {
+      if (pendingNativeTimer) {
+        clearTimeout(pendingNativeTimer);
+        pendingNativeTimer = null;
+      }
+      setSubmitting(false);
+      if (messageEl) messageEl.value = '';
+      if (charCountEl) charCountEl.textContent = '0 / 1500';
+      if (formStep) formStep.classList.add('hidden');
+      if (successStep) successStep.classList.remove('hidden');
+      MobileUtils.triggerHaptic('success');
+    }
+
+    function finishError(msg) {
+      if (pendingNativeTimer) {
+        clearTimeout(pendingNativeTimer);
+        pendingNativeTimer = null;
+      }
+      setSubmitting(false);
+      showError(msg || 'Could not submit feedback. Please check internet connection.');
+      MobileUtils.triggerHaptic('warning');
+    }
+
+    window.VeltoraFeedbackManager = {
+      onNativeResult(ok, msg) {
+        if (!isSubmitting) return;
+        if (ok) finishSuccess();
+        else finishError(msg);
+      }
+    };
+
+    function openModal(defaultCategory) {
+      MobileUtils.triggerHaptic('light');
+      setCategory(defaultCategory || 'Bug Report');
+      clearError();
+      setSubmitting(false);
+      if (formStep) formStep.classList.remove('hidden');
+      if (successStep) successStep.classList.add('hidden');
+      if (appInfoEl) appInfoEl.textContent = `Includes: ${buildAppInfoString()}`;
+      if (charCountEl && messageEl) charCountEl.textContent = `${messageEl.value.length} / 1500`;
+      document.body.classList.add('modal-open');
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      if (isSubmitting) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+
+    if (reportBtn) reportBtn.addEventListener('click', () => openModal('Bug Report'));
+    if (feedbackBtn) feedbackBtn.addEventListener('click', () => openModal('Feedback'));
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (doneBtn) doneBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    categoryChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        MobileUtils.triggerHaptic('light');
+        setCategory(chip.getAttribute('data-category'));
+      });
+    });
+
+    if (messageEl && charCountEl) {
+      messageEl.addEventListener('input', () => {
+        charCountEl.textContent = `${messageEl.value.length} / 1500`;
+        clearError();
+      });
+    }
+
+    submitBtn.addEventListener('click', async () => {
+      if (isSubmitting) return;
+      clearError();
+
+      const msg = (messageEl ? messageEl.value : '').trim();
+      if (msg.length < 5) {
+        showError('Please write at least 5 characters so we understand your feedback.');
+        if (messageEl) messageEl.focus();
+        return;
+      }
+
+      if (navigator.onLine === false) {
+        showError('You appear to be offline. Please connect to the internet to submit.');
+        return;
+      }
+
+      const toolVal = toolSelect ? toolSelect.value : 'General App';
+      const appInfo = buildAppInfoString();
+      setSubmitting(true);
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.submitFeedback === 'function') {
+        pendingNativeTimer = setTimeout(() => {
+          finishError('Request timed out. Please check your internet connection and try again.');
+        }, 15000);
+        try {
+          window.AndroidBridge.submitFeedback(selectedCategory, toolVal, msg, appInfo);
+        } catch (err) {
+          finishError('Unable to send from native bridge.');
+        }
+        return;
+      }
+
+      try {
+        const params = new URLSearchParams();
+        params.append(ENTRY_CATEGORY, selectedCategory);
+        params.append(ENTRY_TOOL, toolVal);
+        params.append(ENTRY_MESSAGE, msg);
+        params.append(ENTRY_APP_INFO, appInfo);
+
+        await fetch(GOOGLE_FORM_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: params.toString()
+        });
+        finishSuccess();
+      } catch (err) {
+        finishError('Could not connect. Please check your internet connection.');
+      }
     });
   }
 
@@ -4849,6 +5059,15 @@ const MobileApp = (() => {
     const openModals = document.querySelectorAll('.mobile-modal-overlay:not(.hidden)');
     if (openModals.length > 0) {
       openModals.forEach(m => m.classList.add('hidden'));
+      return true;
+    }
+
+    const fbModal = document.getElementById('mobile-feedback-modal');
+    if (fbModal && !fbModal.classList.contains('hidden')) {
+      const closeFbBtn = document.getElementById('mobile-fb-close-btn');
+      if (closeFbBtn) closeFbBtn.click();
+      else fbModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
       return true;
     }
 

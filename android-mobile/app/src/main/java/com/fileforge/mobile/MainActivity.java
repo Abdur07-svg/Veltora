@@ -31,8 +31,12 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.RandomAccessFile;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
+import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -115,6 +119,68 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String getAppVersionName() {
             return updateChecker != null ? updateChecker.getInstalledVersionName() : "1.0.0";
+        }
+
+        @JavascriptInterface
+        public String getDeviceSummary() {
+            String rel = Build.VERSION.RELEASE != null ? Build.VERSION.RELEASE : "";
+            String model = Build.MODEL != null ? Build.MODEL : "";
+            return ("Android " + rel + " (" + model + ")").trim();
+        }
+
+        @JavascriptInterface
+        public void submitFeedback(
+            final String category,
+            final String toolName,
+            final String message,
+            final String appInfo
+        ) {
+            final String msgTrim = message != null ? message.trim() : "";
+            if (msgTrim.isEmpty()) {
+                notifyFeedbackResult(false, "Please enter your message.");
+                return;
+            }
+
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    HttpURLConnection conn = null;
+                    try {
+                        URL url = new URL("https://docs.google.com/forms/d/e/1FAIpQLSfvlTN-fyCr5GdGi3RpOoOHdERjCz92T53LxAxIdkKMbGQsWA/formResponse");
+                        conn = (HttpsURLConnection) url.openConnection();
+                        conn.setRequestMethod("POST");
+                        conn.setConnectTimeout(10000);
+                        conn.setReadTimeout(10000);
+                        conn.setDoOutput(true);
+                        conn.setInstanceFollowRedirects(true);
+                        conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+                        conn.setRequestProperty("User-Agent", "Veltora-Android/" + getAppVersionName());
+
+                        String body = "entry.2130251572=" + URLEncoder.encode(category != null ? category : "Feedback", "UTF-8")
+                            + "&entry.1075406008=" + URLEncoder.encode(toolName != null ? toolName : "General App", "UTF-8")
+                            + "&entry.1066923060=" + URLEncoder.encode(msgTrim, "UTF-8")
+                            + "&entry.294959004=" + URLEncoder.encode(appInfo != null ? appInfo : ("Veltora Android v" + getAppVersionName()), "UTF-8");
+
+                        byte[] postBytes = body.getBytes("UTF-8");
+                        conn.setFixedLengthStreamingMode(postBytes.length);
+                        try (OutputStream os = conn.getOutputStream()) {
+                            os.write(postBytes);
+                            os.flush();
+                        }
+
+                        int code = conn.getResponseCode();
+                        if (code >= 200 && code < 400) {
+                            notifyFeedbackResult(true, "Submitted successfully");
+                        } else {
+                            notifyFeedbackResult(false, "Unable to submit feedback (HTTP " + code + "). Please try again.");
+                        }
+                    } catch (Exception e) {
+                        notifyFeedbackResult(false, "Could not connect. Please check your internet connection.");
+                    } finally {
+                        if (conn != null) conn.disconnect();
+                    }
+                }
+            }).start();
         }
 
         @JavascriptInterface
@@ -882,6 +948,19 @@ public class MainActivity extends Activity {
                 if (webView != null && webPageLoaded) {
                     String js = "window.VeltoraUpdateManager && window.VeltoraUpdateManager.onNativeStatus('"
                         + escapeJs(status) + "', '" + escapeJs(message) + "', '" + escapeJs(version) + "');";
+                    webView.evaluateJavascript(js, null);
+                }
+            }
+        });
+    }
+
+    private void notifyFeedbackResult(final boolean ok, final String message) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null && webPageLoaded) {
+                    String js = "window.VeltoraFeedbackManager && window.VeltoraFeedbackManager.onNativeResult("
+                        + (ok ? "true" : "false") + ", '" + escapeJs(message) + "');";
                     webView.evaluateJavascript(js, null);
                 }
             }
