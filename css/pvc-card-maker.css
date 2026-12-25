@@ -566,9 +566,9 @@ html[data-theme="dark"] #tool-pvc-card-maker,
 }
 
 #tool-pvc-card-maker .doc-card.selected {
-  border: 2px solid var(--color-primary-blue);
+  border: 1px solid var(--color-primary-blue);
   background: var(--color-blue-subtle);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 0 0 1px var(--color-primary-blue), var(--shadow-md);
 }
 
 #tool-pvc-card-maker .doc-card.selected .btn-secondary {
@@ -578,9 +578,9 @@ html[data-theme="dark"] #tool-pvc-card-maker,
 }
 
 #tool-pvc-card-maker .doc-card-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+  position: static;
+  align-self: flex-end;
+  margin-bottom: 10px;
   z-index: 2;
 }
 
@@ -589,20 +589,27 @@ html[data-theme="dark"] #tool-pvc-card-maker,
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
-  padding-right: 92px;
+  padding-right: 0;
+  min-height: 44px;
 }
 
 #tool-pvc-card-maker .doc-card-header > div:last-child {
   min-width: 0;
+  flex: 1;
 }
 
 #tool-pvc-card-maker .doc-card-header span {
+  display: block;
   color: var(--color-text-secondary) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #tool-pvc-card-maker .doc-icon-wrapper {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background: var(--color-surface-secondary);
@@ -645,8 +652,12 @@ html[data-theme="dark"] #tool-pvc-card-maker,
 
 #tool-pvc-card-maker .doc-card-title {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #tool-pvc-card-maker .doc-card-desc {
@@ -770,8 +781,10 @@ html[data-theme="dark"] #tool-pvc-card-maker,
   }
 
   #tool-pvc-card-maker .doc-card-badge {
+    position: absolute;
     top: 12px;
     right: 12px;
+    margin-bottom: 0;
   }
 
   #tool-pvc-card-maker .doc-icon-wrapper {
@@ -788,7 +801,8 @@ html[data-theme="dark"] #tool-pvc-card-maker,
 
   #tool-pvc-card-maker .doc-card-header {
     margin-bottom: 6px;
-    padding-right: 86px;
+    min-height: 38px;
+    padding-right: 122px;
   }
 
   #tool-pvc-card-maker .doc-card-title {

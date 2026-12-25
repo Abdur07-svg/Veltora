@@ -342,7 +342,7 @@ window.CardCraftPrint = (function () {
       const cardW = isLandscape ? baseW : baseH;
       const cardH = isLandscape ? baseH : baseW;
       const gap = 5.0;
-      const topMargin = 10.0;
+      const topMargin = 4.0;
 
       const totalGroupWidth = (cardW * 2) + gap;
       const leftMargin = Math.max(5.0, (pageWidth - totalGroupWidth) / 2);

@@ -13,10 +13,10 @@ const ToolGuides = (() => {
     'pvc-card-maker': {
       title: 'How to use PVC Card Maker',
       steps: [
-        { label: 'Select Document', desc: 'Choose **PAN Card**, **Aadhaar Card**, or **Voter ID**.' },
-        { label: 'Upload Original File', desc: 'Upload the e-PAN, e-Aadhaar, or e-EPIC PDF or image.' },
-        { label: 'Crop Front & Back', desc: 'Verify or refine the auto-detected CR80 crop boundaries.' },
-        { label: 'Print & Export', desc: 'Download 300 DPI print-ready PVC cards or A4 printable PDF.' }
+        { label: 'Select Card Type', desc: 'Choose **PAN Card**, **Aadhaar Card**, **Voter ID (e-EPIC)**, or **Ayushman Card (PM-JAY / ABHA)**.' },
+        { label: 'Upload Original File', desc: 'Drop or select your e-PAN, e-Aadhaar, e-EPIC, or Ayushman PDF or scanned image.' },
+        { label: 'Detect & Adjust Crop', desc: 'Verify or refine the auto-detected Front & Back card boundaries.' },
+        { label: 'Print & Export', desc: 'Preview CR80 layout and download 300 DPI **Front/Back PNG**, **2-Page CR80 PDF**, **A4 Two-Side PDF**, or **Direct Print**.' }
       ]
     },
     'passport-photo-maker': {
@@ -475,15 +475,6 @@ const ToolGuides = (() => {
         { label: 'Customize Style or Image Art', desc: 'Pick **45 Presets**, **52 Frames**, fine-tuned dot shapes, or open **Image Art** to blend a custom photo into **Visual QR Art** or mount a **Center Logo**.' },
         { label: 'Adjust Subject & Protection', desc: 'Tune **Zoom**, **Tone**, **Subject Focus** region, **Dots on Subject**, and **Scan Protection** while checking live scannability.' },
         { label: 'Download & Export', desc: 'Download crisp **PNG**, **Vector SVG**, or **A4 PDF**, or copy directly to clipboard.' }
-      ]
-    },
-    'pvc-card-maker': {
-      title: 'How to use PVC Card Maker',
-      steps: [
-        { label: 'Select Card Type', desc: 'Choose **PAN Card**, **Aadhaar Card**, or **Voter ID (e-EPIC)**.' },
-        { label: 'Upload Document', desc: 'Drop or select your original letter PDF or scanned image copy.' },
-        { label: 'Detect & Adjust Crop', desc: 'Verify the automatically identified card boundary or drag handles to fine-tune.' },
-        { label: 'Print Studio', desc: 'Preview CR80 layout and export **Front PDF**, **Back PDF**, **2-Page CR80 PDF**, **A4 Two-Side PDF**, or **Direct Print**.' }
       ]
     }
   };
