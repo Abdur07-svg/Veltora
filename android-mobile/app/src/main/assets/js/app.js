@@ -503,6 +503,9 @@ const MobileApp = (() => {
 
     if (reportBtn) reportBtn.addEventListener('click', () => openModal('Bug Report'));
     if (feedbackBtn) feedbackBtn.addEventListener('click', () => openModal('Feedback'));
+    document.querySelectorAll('.mobile-open-feedback-link').forEach(btn => {
+      btn.addEventListener('click', () => openModal('Feedback'));
+    });
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
     if (doneBtn) doneBtn.addEventListener('click', closeModal);

@@ -6861,5 +6861,62 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   }
 }
 
+/* Browser Feedback & Issue Form Modal */
+.web-fb-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.web-fb-chip {
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0 8px;
+}
+
+.web-fb-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+}
+
+.web-fb-chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.web-fb-textarea {
+  height: auto !important;
+  min-height: 110px;
+  padding: 10px 12px !important;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.web-fb-counter {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.web-fb-privacy-note {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+
 
 

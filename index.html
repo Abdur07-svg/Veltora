@@ -6529,7 +6529,7 @@
               <li><a href="about.html" class="open-about-link">About</a></li>
               <li><a href="privacy.html" class="open-privacy-link">Privacy Policy</a></li>
               <li><a href="terms.html" class="open-terms-link">Terms of Use</a></li>
-              <li><a href="#" class="open-contact-link">Contact</a></li>
+              <li><a href="#feedback" class="open-contact-link">Feedback / Report Issue</a></li>
             </ul>
           </details>
 
@@ -6556,6 +6556,8 @@
           <a href="privacy.html" class="open-privacy-link">Privacy</a>
           <span aria-hidden="true">&middot;</span>
           <a href="terms.html" class="open-terms-link">Terms</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="#feedback" class="open-contact-link">Feedback</a>
         </div>
       </div>
     </div>
@@ -6800,16 +6802,15 @@
     </div>
   </div>
 
-  <div id="contact-modal" class="modal-container hidden" role="dialog" aria-modal="true">
+  <div id="contact-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="web-fb-modal-title">
     <div class="modal-backdrop"></div>
-    <div class="modal-card">
+    <div class="modal-card" style="max-width: 490px;">
       <div class="modal-header">
-        <h3 class="modal-title">
-          <svg style="width: 24px; height: 24px; color: var(--color-primary-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
+        <h3 class="modal-title" id="web-fb-modal-title">
+          <svg style="width: 22px; height: 22px; color: var(--color-primary-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
-          <span>Contact &amp; Support</span>
+          <span>Feedback &amp; Report an Issue</span>
         </h3>
         <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -6818,20 +6819,65 @@
           </svg>
         </button>
       </div>
-      <div class="modal-body" style="font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
-        <p style="margin-bottom: 12px;">
-          Have feedback, need assistance, or want to report an issue? Reach out to us directly:
-        </p>
-        <div style="background: var(--bg-surface-elevated); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 14px;">
-          <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Email Support</div>
-          <div><a href="mailto:support@veltora.app" style="color: var(--color-primary); font-weight: 600;">support@veltora.app</a></div>
+      <div class="modal-body" style="font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary);">
+        <div id="web-fb-form-step">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="margin-bottom: 6px;">Type</label>
+            <div class="web-fb-chips" id="web-fb-category-group">
+              <button type="button" class="web-fb-chip active" data-category="Bug Report">Bug Report</button>
+              <button type="button" class="web-fb-chip" data-category="Feedback">Feedback</button>
+              <button type="button" class="web-fb-chip" data-category="Feature Request">New Feature</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="web-fb-tool" class="form-label">Related Tool</label>
+            <select id="web-fb-tool" class="form-control">
+              <option value="General Website" selected>General Website / Navigation</option>
+              <option value="PVC Card Maker">PVC Card Maker</option>
+              <option value="Passport Photo Maker">Passport Photo Maker</option>
+              <option value="PDF Protect">PDF Protect</option>
+              <option value="PDF Compressor / Merger / Splitter">PDF Compressor / Merger / Splitter</option>
+              <option value="PDF to JPG / PNG">PDF to JPG / PNG</option>
+              <option value="Image to PDF">Image to PDF</option>
+              <option value="Image Tools">Image Tools (Resize / Crop / Convert)</option>
+              <option value="QR Code Generator">QR Code Generator</option>
+              <option value="ZIP & File Utilities">ZIP &amp; File Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px;">
+            <div class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="web-fb-message" style="margin: 0;">Message *</label>
+              <span id="web-fb-char-count" class="web-fb-counter">0 / 1500</span>
+            </div>
+            <textarea id="web-fb-message" class="form-control web-fb-textarea" rows="4" maxlength="1500" placeholder="Describe the issue or suggestion clearly..."></textarea>
+          </div>
+
+          <div id="web-fb-error" class="password-feedback-msg error hidden" style="margin-bottom: 12px;"></div>
+
+          <div class="web-fb-privacy-note">
+            <div id="web-fb-info-preview" style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">Includes: Veltora Web Browser</div>
+            <div>Only your message, category, and browser platform are sent directly (no email required, zero files uploaded).</div>
+          </div>
+
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+            <button type="button" class="btn btn-secondary modal-close-btn-text">Cancel</button>
+            <button type="button" id="web-fb-submit-btn" class="btn btn-primary">Submit Feedback</button>
+          </div>
         </div>
-        <p style="font-size: 0.82rem; color: var(--text-muted);">
-          Veltora is committed to 100% private, client-side document processing.
-        </p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary modal-close-btn-text">Close</button>
+
+        <div id="web-fb-success-step" class="hidden" style="text-align: center; padding: 18px 8px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(34, 197, 94, 0.14); color: var(--color-success, #22c55e); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 style="font-size: 1.08rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Thank You!</h4>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 18px;">
+            Your feedback/issue report has been submitted directly. Thank you for helping improve Veltora!
+          </p>
+          <button type="button" id="web-fb-done-btn" class="btn btn-primary" style="min-width: 140px;">Done</button>
+        </div>
       </div>
     </div>
   </div>

@@ -1762,10 +1762,17 @@ const App = (() => {
       });
     });
 
+    setupWebFeedbackForm();
+
     document.querySelectorAll('.open-contact-link').forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
-        openModal('contact-modal');
+        if (typeof closeMobileMenu === 'function') closeMobileMenu();
+        if (window.VeltoraWebFeedback && typeof window.VeltoraWebFeedback.open === 'function') {
+          window.VeltoraWebFeedback.open();
+        } else {
+          openModal('contact-modal');
+        }
       });
     });
 
@@ -1906,6 +1913,155 @@ const App = (() => {
     }
   }
 
+  function setupWebFeedbackForm() {
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfvlTN-fyCr5GdGi3RpOoOHdERjCz92T53LxAxIdkKMbGQsWA/formResponse';
+    const ENTRY_CATEGORY = 'entry.2130251572';
+    const ENTRY_TOOL = 'entry.1075406008';
+    const ENTRY_MESSAGE = 'entry.1066923060';
+    const ENTRY_APP_INFO = 'entry.294959004';
+
+    const modal = document.getElementById('contact-modal');
+    const formStep = document.getElementById('web-fb-form-step');
+    const successStep = document.getElementById('web-fb-success-step');
+    const chips = document.querySelectorAll('#web-fb-category-group .web-fb-chip');
+    const toolSelect = document.getElementById('web-fb-tool');
+    const messageEl = document.getElementById('web-fb-message');
+    const charCountEl = document.getElementById('web-fb-char-count');
+    const errorEl = document.getElementById('web-fb-error');
+    const infoPreview = document.getElementById('web-fb-info-preview');
+    const submitBtn = document.getElementById('web-fb-submit-btn');
+    const doneBtn = document.getElementById('web-fb-done-btn');
+
+    if (!modal || !submitBtn) return;
+
+    let selectedCategory = 'Bug Report';
+    let isSubmitting = false;
+
+    function getWebInfoString() {
+      const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Browser';
+      const isMob = /Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'Mobile Browser' : 'Desktop Browser';
+      return `Veltora Web v1.14.6 · ${isMob} (${plat})`;
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat || 'Feedback';
+      chips.forEach(c => c.classList.toggle('active', c.dataset.category === selectedCategory));
+    }
+
+    function clearError() {
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+    }
+
+    function showError(msg) {
+      if (errorEl) {
+        errorEl.textContent = msg;
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function preselectActiveTool() {
+      if (!toolSelect) return;
+      if (!activeToolId) {
+        toolSelect.value = 'General Website';
+        return;
+      }
+      if (activeToolId === 'pvc-card-maker') toolSelect.value = 'PVC Card Maker';
+      else if (activeToolId === 'passport-photo-maker') toolSelect.value = 'Passport Photo Maker';
+      else if (activeToolId === 'pdf-protect') toolSelect.value = 'PDF Protect';
+      else if (['pdf-compressor', 'pdf-merger', 'pdf-splitter', 'pdf-extractor'].includes(activeToolId)) toolSelect.value = 'PDF Compressor / Merger / Splitter';
+      else if (['pdf-to-jpg', 'pdf-to-png'].includes(activeToolId)) toolSelect.value = 'PDF to JPG / PNG';
+      else if (['image-to-pdf', 'jpg-to-pdf', 'png-to-pdf'].includes(activeToolId)) toolSelect.value = 'Image to PDF';
+      else if (activeToolId.startsWith('image-') || activeToolId.includes('-to-')) toolSelect.value = 'Image Tools';
+      else if (activeToolId === 'qr-generator') toolSelect.value = 'QR Code Generator';
+      else if (['zip-creator', 'zip-extractor', 'download-all-zip', 'file-analyzer', 'file-previewer', 'file-renamer', 'batch-processor'].includes(activeToolId)) toolSelect.value = 'ZIP & File Utilities';
+      else toolSelect.value = 'General Website';
+    }
+
+    function openWebFeedbackModal(defaultCat = 'Bug Report') {
+      setCategory(defaultCat);
+      clearError();
+      preselectActiveTool();
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Feedback';
+      if (formStep) formStep.classList.remove('hidden');
+      if (successStep) successStep.classList.add('hidden');
+      if (infoPreview) infoPreview.textContent = `Includes: ${getWebInfoString()}`;
+      if (charCountEl && messageEl) charCountEl.textContent = `${messageEl.value.length} / 1500`;
+      openModal('contact-modal');
+    }
+
+    window.VeltoraWebFeedback = { open: openWebFeedbackModal };
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => setCategory(chip.dataset.category));
+    });
+
+    if (messageEl && charCountEl) {
+      messageEl.addEventListener('input', () => {
+        charCountEl.textContent = `${messageEl.value.length} / 1500`;
+        clearError();
+      });
+    }
+
+    if (doneBtn) {
+      doneBtn.addEventListener('click', () => closeModal('contact-modal'));
+    }
+
+    submitBtn.addEventListener('click', async () => {
+      if (isSubmitting) return;
+      clearError();
+
+      const msg = (messageEl ? messageEl.value : '').trim();
+      if (msg.length < 5) {
+        showError('Please write at least 5 characters so we understand your feedback.');
+        if (messageEl) messageEl.focus();
+        return;
+      }
+
+      if (navigator.onLine === false) {
+        showError('You appear to be offline. Please connect to the internet to submit.');
+        return;
+      }
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const params = new URLSearchParams();
+        params.append(ENTRY_CATEGORY, selectedCategory);
+        params.append(ENTRY_TOOL, toolSelect ? toolSelect.value : 'General Website');
+        params.append(ENTRY_MESSAGE, msg);
+        params.append(ENTRY_APP_INFO, getWebInfoString());
+
+        await fetch(GOOGLE_FORM_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: params.toString()
+        });
+
+        if (messageEl) messageEl.value = '';
+        if (charCountEl) charCountEl.textContent = '0 / 1500';
+        if (formStep) formStep.classList.add('hidden');
+        if (successStep) successStep.classList.remove('hidden');
+        if (window.Utils && typeof Utils.showToast === 'function') {
+          Utils.showToast('Thank you! Feedback submitted.', 'success');
+        }
+      } catch (_err) {
+        showError('Unable to send feedback. Please check your internet connection.');
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Feedback';
+      }
+    });
+  }
+
   function openModal(id) {
 
     document.querySelectorAll('.modal-container').forEach(m => {
@@ -2025,7 +2181,14 @@ const App = (() => {
 
   function handleInitialRoute() {
     const hash = window.location.hash.replace(/^#\/?/, '');
-    if (hash && TOOLS_DATA.some(t => t.id === hash)) {
+    if (hash === 'feedback' || hash === 'contact' || hash === 'report-issue') {
+      showHomeView(false);
+      if (window.VeltoraWebFeedback && typeof window.VeltoraWebFeedback.open === 'function') {
+        window.VeltoraWebFeedback.open(hash === 'report-issue' ? 'Bug Report' : 'Feedback');
+      } else {
+        openModal('contact-modal');
+      }
+    } else if (hash && TOOLS_DATA.some(t => t.id === hash)) {
       openTool(hash);
     } else {
       showHomeView(false);
