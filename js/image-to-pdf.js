@@ -1,6 +1,9 @@
 const ImageToPDF = (() => {
 
   let imageList = [];
+  let selectedIds = new Set();
+  let listViewMode = 'grid';
+  let batchModeOpen = false;
 
   let currentEditingIndex = -1;
   let previewPageIndex = 0;
@@ -162,13 +165,10 @@ const ImageToPDF = (() => {
 
   const FILTER_PRESETS = [
     { id: 'original', name: 'Original', desc: 'No modification' },
-    { id: 'vibrant', name: 'Vibrant', desc: 'Vivid & clear' },
-    { id: 'soft-tone', name: 'Soft Tone', desc: 'Balanced & gentle' },
-    { id: 'color', name: 'Color', desc: 'Color enhanced' },
-    { id: 'sharp-black', name: 'Sharp Black', desc: 'Deep black text' },
-    { id: 'grayscale', name: 'Grayscale', desc: 'Clean B&W' },
-    { id: 'high-contrast', name: 'High Contrast', desc: 'Enhanced contrast' },
-    { id: 'clean-document', name: 'Clean Document', desc: 'Document white' }
+    { id: 'grayscale', name: 'Grayscale', desc: 'Neutral gray' },
+    { id: 'sharp-black', name: 'Black & White', desc: 'Crisp B&W' },
+    { id: 'vibrant', name: 'Auto Enhance', desc: 'Vivid & clear' },
+    { id: 'clean-document', name: 'Document', desc: 'Clean white' }
   ];
 
   function init() {
@@ -306,6 +306,7 @@ const ImageToPDF = (() => {
     syncPlacementPanels();
     updateScopeUI();
     bindEvents();
+    bindBatchControls();
   }
 
   function syncPlacementPanels() {
@@ -729,6 +730,7 @@ const ImageToPDF = (() => {
     showProgress(15, `Loading ${valid.length} image(s)...`);
 
     try {
+      let autoCroppedCount = 0;
       for (let i = 0; i < valid.length; i++) {
         const file = valid[i];
         let dpiInfo = null;
@@ -740,6 +742,7 @@ const ImageToPDF = (() => {
         }
         const dataUrl = await Utils.readFileAsDataURL(file);
         const img = await Utils.loadImage(dataUrl);
+        const autoCrop = null; // Simple Jellykit mode: keep original images untouched
 
         const item = {
           id: 'i2p_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
@@ -755,14 +758,25 @@ const ImageToPDF = (() => {
           detectedDpi: (dpiInfo && dpiInfo.dpiX) ? dpiInfo.dpiX : null,
           orientation: (dom.orientationSelect ? dom.orientationSelect.value : 'auto'),
           signature: null,
+          autoCropped: Boolean(autoCrop),
           editState: {
-            crop: null,
+            crop: autoCrop,
             rotate: 0,
             flipH: false,
             flipV: false,
             filter: 'original'
           }
         };
+
+        if (autoCrop) {
+          const off = document.createElement('canvas');
+          renderEditedImageToCanvas(off, img, item.editState);
+          item.previewDataUrl = off.toDataURL('image/jpeg', 0.9);
+          item.width = off.width;
+          item.height = off.height;
+          off.width = 0; off.height = 0;
+          autoCroppedCount++;
+        }
 
         imageList.push(item);
       }
@@ -775,13 +789,78 @@ const ImageToPDF = (() => {
       renderList();
       updateOriginalDpiInfo();
       updatePDFPreview();
-      Utils.showToast(`Added ${valid.length} image(s). Drag to reorder, click Edit to adjust, or add a signature!`, 'success');
+      Utils.showToast(`Added ${valid.length} image(s). Drag to reorder or click Create PDF.`, 'success');
     } catch (err) {
       console.error(err);
       Utils.showToast('Error loading images: ' + err.message, 'error');
     } finally {
       Utils.setProcessing(false);
       hideProgress();
+    }
+  }
+
+  function autoDetectDocumentBounds(img) {
+    try {
+      const natW = img.naturalWidth || img.width;
+      const natH = img.naturalHeight || img.height;
+      if (!natW || !natH || natW < 120 || natH < 120) return null;
+      const maxDim = 220;
+      const scale = Math.min(1, maxDim / Math.max(natW, natH));
+      const sw = Math.max(24, Math.round(natW * scale));
+      const sh = Math.max(24, Math.round(natH * scale));
+      const c = document.createElement('canvas');
+      c.width = sw; c.height = sh;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, sw, sh);
+      const data = ctx.getImageData(0, 0, sw, sh).data;
+      c.width = 0; c.height = 0;
+
+      let sumR = 0, sumG = 0, sumB = 0, sumLum = 0, sumLumSq = 0, n = 0;
+      const sample = (x, y) => {
+        const i = (y * sw + x) * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        sumR += r; sumG += g; sumB += b; sumLum += lum; sumLumSq += lum * lum; n++;
+      };
+      for (let x = 0; x < sw; x += 2) { sample(x, 1); sample(x, sh - 2); }
+      for (let y = 0; y < sh; y += 2) { sample(1, y); sample(sw - 2, y); }
+      if (!n) return null;
+
+      const bgR = sumR / n, bgG = sumG / n, bgB = sumB / n;
+      const meanLum = sumLum / n;
+      const stdDev = Math.sqrt(Math.max(0, sumLumSq / n - meanLum * meanLum));
+      if (stdDev > 34) return null;
+
+      let minX = sw, minY = sh, maxX = -1, maxY = -1;
+      for (let y = 2; y < sh - 2; y++) {
+        for (let x = 2; x < sw - 2; x++) {
+          const i = (y * sw + x) * 4;
+          if (Math.hypot(data[i] - bgR, data[i + 1] - bgG, data[i + 2] - bgB) > 32) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX <= minX || maxY <= minY) return null;
+      minX = Math.max(0, minX - 3); minY = Math.max(0, minY - 3);
+      maxX = Math.min(sw - 1, maxX + 3); maxY = Math.min(sh - 1, maxY + 3);
+
+      const cwFrac = (maxX - minX + 1) / sw;
+      const chFrac = (maxY - minY + 1) / sh;
+      const areaFrac = cwFrac * chFrac;
+      const trimmedAny = (minX / sw >= 0.06) || (minY / sh >= 0.06) || ((sw - 1 - maxX) / sw >= 0.06) || ((sh - 1 - maxY) / sh >= 0.06);
+      if (!trimmedAny || areaFrac < 0.25 || areaFrac > 0.92) return null;
+
+      return {
+        x: Math.round((minX / sw) * natW),
+        y: Math.round((minY / sh) * natH),
+        w: Math.max(10, Math.round(cwFrac * natW)),
+        h: Math.max(10, Math.round(chFrac * natH))
+      };
+    } catch (_) {
+      return null;
     }
   }
 
@@ -823,7 +902,8 @@ const ImageToPDF = (() => {
 
     imageList.forEach((item, index) => {
       const card = document.createElement('div');
-      card.className = 'i2p-item-card';
+      const isSelected = selectedIds.has(item.id);
+      card.className = 'i2p-item-card' + (isSelected ? ' is-selected' : '');
       card.draggable = true;
       card.dataset.index = index;
 
@@ -849,22 +929,21 @@ const ImageToPDF = (() => {
             </svg>
           </div>
           <div class="i2p-item-preview" style="cursor: pointer;" title="Click to preview Page ${pInfo.pageNumber}">
-            <img src="${item.previewDataUrl}" alt="${Utils.escapeHtml(badgeText)}">
-            <span class="i2p-page-badge" style="${badgeColor} font-weight: 700; font-size: 0.72rem; padding: 2px 6px;">${badgeText}</span>
-            ${hasEdits ? '<span class="i2p-edited-tag" title="Edited">Edited</span>' : ''}
+            <label class="i2p-card-check-overlay" title="Select image for batch edit">
+              <input type="checkbox" class="i2p-select-check i2p-item-checkbox" ${isSelected ? 'checked' : ''} aria-label="Select ${Utils.escapeHtml(item.name)}">
+            </label>
+            <img src="${item.previewDataUrl}" alt="Page ${index + 1}">
+            <button type="button" class="i2p-simple-remove-x" title="Remove image">&times;</button>
+            <span class="jk-page-num">${index + 1}</span>
           </div>
           <div class="i2p-item-info">
             <p class="i2p-item-name" title="${Utils.escapeHtml(item.name)}">${Utils.escapeHtml(item.name)}</p>
             <span class="i2p-item-dims">${item.width} × ${item.height} px ${item.detectedDpi ? '• ' + item.detectedDpi + ' DPI' : ''} ${item.editState.filter !== 'original' ? '• ' + getFilterName(item.editState.filter) : ''}</span>
           </div>
           <div class="i2p-item-actions">
-            <button type="button" class="btn btn-xs btn-secondary i2p-edit-btn" title="Edit image (Crop, Rotate, Filters)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px; margin-right: 4px;">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-              Edit
-            </button>
+            <button type="button" class="btn btn-xs btn-secondary i2p-edit-btn" title="Edit image (Crop, Rotate, Filters)">Edit</button>
+            <button type="button" class="i2p-quick-btn i2p-quick-rot" title="Rotate 90° Clockwise">↻</button>
+            <button type="button" class="i2p-quick-btn i2p-quick-flip" title="Flip Horizontal">⇄</button>
             <div class="i2p-order-btns">
               <button type="button" class="btn-icon i2p-move-up" title="Move Up" ${index === 0 ? 'disabled' : ''}>↑</button>
               <button type="button" class="btn-icon i2p-move-down" title="Move Down" ${index === imageList.length - 1 ? 'disabled' : ''}>↓</button>
@@ -941,10 +1020,55 @@ const ImageToPDF = (() => {
         });
       }
 
+      const simpleRemoveX = card.querySelector('.i2p-simple-remove-x');
+      if (simpleRemoveX) {
+        simpleRemoveX.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedIds.delete(item.id);
+          imageList.splice(index, 1);
+          const newTotal = getTotalPDFPages();
+          if (previewPageIndex >= newTotal) previewPageIndex = Math.max(0, newTotal - 1);
+          renderList();
+          updatePDFPreview();
+        });
+      }
+
       card.querySelector('.i2p-item-preview').addEventListener('click', () => {
-        previewPageIndex = pInfo.pageIndex;
-        updatePDFPreview();
+        if (!batchModeOpen) {
+          openEditor(index);
+        } else {
+          previewPageIndex = pInfo.pageIndex;
+          updatePDFPreview();
+        }
       });
+
+      const cb = card.querySelector('.i2p-item-checkbox');
+      if (cb) {
+        cb.addEventListener('click', (e) => e.stopPropagation());
+        cb.addEventListener('change', (e) => {
+          e.stopPropagation();
+          if (cb.checked) selectedIds.add(item.id);
+          else selectedIds.delete(item.id);
+          card.classList.toggle('is-selected', cb.checked);
+          updateBatchSelectionUI();
+        });
+      }
+
+      const quickRot = card.querySelector('.i2p-quick-rot');
+      if (quickRot) {
+        quickRot.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          await applyBatchTransform([item], (it) => { it.editState.rotate = (it.editState.rotate + 90) % 360; it.editState.crop = null; });
+        });
+      }
+
+      const quickFlip = card.querySelector('.i2p-quick-flip');
+      if (quickFlip) {
+        quickFlip.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          await applyBatchTransform([item], (it) => { it.editState.flipH = !it.editState.flipH; });
+        });
+      }
 
       card.querySelector('.i2p-edit-btn').addEventListener('click', () => openEditor(index));
 
@@ -969,6 +1093,7 @@ const ImageToPDF = (() => {
       });
 
       card.querySelector('.i2p-remove').addEventListener('click', () => {
+        selectedIds.delete(item.id);
         imageList.splice(index, 1);
         const newTotal = getTotalPDFPages();
         if (previewPageIndex >= newTotal) {
@@ -981,6 +1106,11 @@ const ImageToPDF = (() => {
       dom.imageListContainer.appendChild(card);
     });
 
+    if (dom.imageListContainer) {
+      dom.imageListContainer.classList.add('jk-thumb-grid');
+      dom.imageListContainer.classList.remove('i2p-grid-mode', 'i2p-simple-mode');
+    }
+    updateBatchSelectionUI();
     if (dom.generateBtn) dom.generateBtn.disabled = imageList.length === 0;
   }
 
@@ -1079,6 +1209,450 @@ const ImageToPDF = (() => {
     if (f === 'clean-document') {
       applyCleanDocumentPixelFilter(ctx, canvas.width, canvas.height);
     }
+
+    if (editState.sigOverlay && editState.sigOverlay.dataUrl && !editState._skipSigOverlay) {
+      compositeSignatureOverlay(ctx, canvas.width, canvas.height, editState.sigOverlay);
+    }
+  }
+
+  const sigImageCache = new Map();
+  let sessionSigDataUrl = '';
+  let edSigMode = 'draw';
+  let edSigPenColor = '#0f172a';
+  let edSigPos = 'br';
+  let edSigSizePct = 26;
+  let edSigStrokes = [];
+  let edSigCurrentStroke = null;
+  let edSigUploadedDataUrl = '';
+  let edSigInitialized = false;
+
+  function ensureSigImage(dataUrl) {
+    if (!dataUrl) return Promise.resolve(null);
+    const existing = sigImageCache.get(dataUrl);
+    if (existing && existing.complete && existing.naturalWidth > 0) {
+      return Promise.resolve(existing);
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        sigImageCache.set(dataUrl, img);
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = dataUrl;
+    });
+  }
+
+  function compositeSignatureOverlay(ctx, canvasW, canvasH, sigOverlay) {
+    const img = sigImageCache.get(sigOverlay.dataUrl);
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+    const pct = Math.max(8, Math.min(70, Number(sigOverlay.sizePct) || 26)) / 100;
+    const targetW = canvasW * pct;
+    const aspect = img.naturalHeight / (img.naturalWidth || 1);
+    const targetH = targetW * aspect;
+    let x = canvasW * 0.68;
+    let y = canvasH * 0.78;
+    if (typeof sigOverlay.xPct === 'number' && typeof sigOverlay.yPct === 'number') {
+      x = Math.max(0, Math.min(canvasW - targetW, sigOverlay.xPct * canvasW));
+      y = Math.max(0, Math.min(canvasH - targetH, sigOverlay.yPct * canvasH));
+    } else {
+      const padX = canvasW * 0.04;
+      const padY = canvasH * 0.04;
+      const pos = sigOverlay.pos || 'br';
+      x = canvasW - targetW - padX;
+      y = canvasH - targetH - padY;
+      if (pos === 'bl') { x = padX; y = canvasH - targetH - padY; }
+      else if (pos === 'tr') { x = canvasW - targetW - padX; y = padY; }
+      else if (pos === 'center') { x = (canvasW - targetW) / 2; y = (canvasH - targetH) / 2; }
+    }
+    ctx.save();
+    ctx.drawImage(img, x, y, targetW, targetH);
+    ctx.restore();
+  }
+
+  function removeWhiteBackgroundDataUrl(dataUrl, threshold = 225) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth || img.width;
+        c.height = img.naturalHeight || img.height;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0);
+        try {
+          const id = cx.getImageData(0, 0, c.width, c.height);
+          const d = id.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            if (lum >= threshold) {
+              d[i + 3] = 0;
+            } else if (lum >= threshold - 45) {
+              d[i + 3] = Math.round(((threshold - lum) / 45) * d[i + 3]);
+            }
+          }
+          cx.putImageData(id, 0, 0);
+        } catch (e) {}
+        resolve(c.toDataURL('image/png'));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+
+  function redrawEdSigCanvas() {
+    const c = document.getElementById('i2p-ed-sig-canvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    edSigStrokes.forEach((stroke) => {
+      if (!stroke.points || stroke.points.length < 1) return;
+      ctx.save();
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      const pts = stroke.points;
+      if (pts.length === 1) {
+        ctx.arc(pts[0].x, pts[0].y, 1.3, 0, Math.PI * 2);
+        ctx.fillStyle = stroke.color;
+        ctx.fill();
+      } else {
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const midX = (pts[i].x + pts[i + 1].x) / 2;
+          const midY = (pts[i].y + pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last.x, last.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
+
+  function switchEditorTab(tabName) {
+    document.querySelectorAll('#i2p-editor-modal .i2p-ed-tab').forEach((btn) => {
+      const active = btn.dataset.edTab === tabName;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    ['filters', 'signature', 'adjust'].forEach((name) => {
+      const panel = document.getElementById(`i2p-ed-panel-${name}`);
+      if (panel) panel.classList.toggle('hidden', name !== tabName);
+    });
+    if (tabName === 'adjust' && editorCropActive) {
+      drawEditorCanvas();
+    }
+  }
+
+  function syncEdSigDragBox() {
+    const box = document.getElementById('i2p-ed-sig-drag-box');
+    const imgEl = document.getElementById('i2p-ed-sig-drag-img');
+    const hint = document.getElementById('i2p-ed-sig-hint');
+    const rmBtn = document.getElementById('i2p-ed-sig-remove-btn');
+    if (!box || !imgEl) return;
+    const ov = editorTempState && editorTempState.sigOverlay;
+    if (!ov || !ov.dataUrl) {
+      box.classList.add('hidden');
+      if (hint) hint.classList.add('hidden');
+      if (rmBtn) rmBtn.disabled = true;
+      return;
+    }
+    if (typeof ov.xPct !== 'number' || typeof ov.yPct !== 'number') {
+      ov.xPct = 0.66;
+      ov.yPct = 0.78;
+    }
+    const sizePct = Math.max(10, Math.min(70, Number(ov.sizePct) || 26));
+    ov.sizePct = sizePct;
+    imgEl.src = ov.dataUrl;
+    box.style.width = `${sizePct}%`;
+    box.style.left = `${Math.max(0, Math.min(100 - sizePct, ov.xPct * 100))}%`;
+    box.style.top = `${Math.max(0, Math.min(92, ov.yPct * 100))}%`;
+    box.classList.remove('hidden');
+    if (hint) hint.classList.remove('hidden');
+    if (rmBtn) rmBtn.disabled = false;
+  }
+
+  function bindEdSigDragAndResize() {
+    const box = document.getElementById('i2p-ed-sig-drag-box');
+    const handle = document.getElementById('i2p-ed-sig-resize-handle');
+    const xBtn = document.getElementById('i2p-ed-sig-x-btn');
+    const wrap = document.getElementById('i2p-ed-img-wrap');
+    if (!box || !wrap || box.dataset.dragBound === '1') return;
+    box.dataset.dragBound = '1';
+
+    let mode = null;
+    let startX = 0, startY = 0;
+    let origXPct = 0, origYPct = 0, origSizePct = 26;
+
+    const getPt = (e) => ({ x: e.clientX, y: e.clientY });
+
+    box.addEventListener('pointerdown', (e) => {
+      if (e.target === xBtn) return;
+      if (!editorTempState || !editorTempState.sigOverlay) return;
+      e.preventDefault();
+      e.stopPropagation();
+      mode = (e.target === handle) ? 'resize' : 'move';
+      const pt = getPt(e);
+      startX = pt.x;
+      startY = pt.y;
+      origXPct = editorTempState.sigOverlay.xPct ?? 0.66;
+      origYPct = editorTempState.sigOverlay.yPct ?? 0.78;
+      origSizePct = editorTempState.sigOverlay.sizePct ?? 26;
+      try { box.setPointerCapture?.(e.pointerId); } catch (_) {}
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!mode || !editorTempState || !editorTempState.sigOverlay) return;
+      const rect = wrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const pt = getPt(e);
+      const dxPct = (pt.x - startX) / rect.width;
+      const dyPct = (pt.y - startY) / rect.height;
+
+      if (mode === 'move') {
+        const wFrac = (editorTempState.sigOverlay.sizePct || 26) / 100;
+        const hFrac = (box.getBoundingClientRect().height || 30) / rect.height;
+        editorTempState.sigOverlay.xPct = Math.max(0, Math.min(1 - wFrac, origXPct + dxPct));
+        editorTempState.sigOverlay.yPct = Math.max(0, Math.min(1 - hFrac, origYPct + dyPct));
+      } else if (mode === 'resize') {
+        const nextSize = Math.max(10, Math.min(70, origSizePct + dxPct * 100));
+        editorTempState.sigOverlay.sizePct = Math.round(nextSize * 10) / 10;
+      }
+      syncEdSigDragBox();
+    });
+
+    window.addEventListener('pointerup', () => { mode = null; });
+    window.addEventListener('pointercancel', () => { mode = null; });
+
+    if (xBtn) {
+      xBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        editorTempState.sigOverlay = null;
+        syncEdSigDragBox();
+      });
+    }
+  }
+
+  function syncEditorSigUI() {
+    bindEdSigDragAndResize();
+    syncEdSigDragBox();
+  }
+
+  function bindEditorTabsAndSignature() {
+    if (edSigInitialized) return;
+    edSigInitialized = true;
+
+    document.querySelectorAll('#i2p-editor-modal .i2p-ed-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchEditorTab(btn.dataset.edTab));
+    });
+
+    const applyAllBtn = document.getElementById('i2p-filter-apply-all-btn');
+    if (applyAllBtn) {
+      applyAllBtn.addEventListener('click', async () => {
+        const chosen = editorTempState.filter || 'original';
+        for (let i = 0; i < imageList.length; i++) {
+          const it = imageList[i];
+          it.editState = it.editState || {};
+          it.editState.filter = chosen;
+          if (it.editState.sigOverlay && it.editState.sigOverlay.dataUrl) {
+            await ensureSigImage(it.editState.sigOverlay.dataUrl);
+          }
+          const imgObj = await Utils.loadImage(it.originalDataUrl);
+          const off = document.createElement('canvas');
+          renderEditedImageToCanvas(off, imgObj, it.editState);
+          it.previewDataUrl = off.toDataURL('image/jpeg', 0.88);
+          it.width = off.width;
+          it.height = off.height;
+        }
+        renderList();
+        updatePDFPreview();
+        Utils.showToast(`Applied "${getFilterName(chosen)}" filter to all ${imageList.length} images!`, 'success');
+      });
+    }
+
+    const resetFilterBtn = document.getElementById('i2p-filter-reset-btn');
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => {
+        editorTempState.filter = 'original';
+        if (dom.filterCardsRow) {
+          dom.filterCardsRow.querySelectorAll('.i2p-filter-card').forEach((c) => {
+            c.classList.toggle('active', c.dataset.filter === 'original');
+          });
+        }
+        drawEditorCanvas();
+      });
+    }
+
+    document.querySelectorAll('#i2p-editor-modal .i2p-sig-subtab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        edSigMode = btn.dataset.sigMode;
+        document.querySelectorAll('#i2p-editor-modal .i2p-sig-subtab').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        const drawBox = document.getElementById('i2p-ed-sig-draw-box');
+        const upBox = document.getElementById('i2p-ed-sig-upload-box');
+        const drawTools = document.getElementById('i2p-ed-sig-draw-tools');
+        if (drawBox) drawBox.classList.toggle('hidden', edSigMode !== 'draw');
+        if (upBox) upBox.classList.toggle('hidden', edSigMode !== 'upload');
+        if (drawTools) drawTools.classList.toggle('hidden', edSigMode !== 'draw');
+      });
+    });
+
+    document.querySelectorAll('#i2p-editor-modal .i2p-sig-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        edSigPenColor = dot.dataset.penColor || '#0f172a';
+        document.querySelectorAll('#i2p-editor-modal .i2p-sig-dot').forEach((d) => {
+          d.classList.toggle('active', d === dot);
+        });
+      });
+    });
+
+    const sigCanvas = document.getElementById('i2p-ed-sig-canvas');
+    if (sigCanvas) {
+      const getSigPt = (ev) => {
+        const rect = sigCanvas.getBoundingClientRect();
+        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return {
+          x: ((clientX - rect.left) / (rect.width || 1)) * sigCanvas.width,
+          y: ((clientY - rect.top) / (rect.height || 1)) * sigCanvas.height
+        };
+      };
+      const startDraw = (ev) => {
+        if (ev.cancelable) ev.preventDefault();
+        const pt = getSigPt(ev);
+        edSigCurrentStroke = { color: edSigPenColor, points: [pt] };
+        edSigStrokes.push(edSigCurrentStroke);
+        redrawEdSigCanvas();
+      };
+      const moveDraw = (ev) => {
+        if (!edSigCurrentStroke) return;
+        if (ev.cancelable) ev.preventDefault();
+        edSigCurrentStroke.points.push(getSigPt(ev));
+        redrawEdSigCanvas();
+      };
+      const endDraw = () => {
+        edSigCurrentStroke = null;
+      };
+      sigCanvas.addEventListener('pointerdown', startDraw);
+      sigCanvas.addEventListener('pointermove', moveDraw);
+      window.addEventListener('pointerup', endDraw);
+      sigCanvas.addEventListener('pointercancel', endDraw);
+    }
+
+    const undoBtn = document.getElementById('i2p-ed-sig-undo-btn');
+    if (undoBtn) {
+      undoBtn.addEventListener('click', () => {
+        edSigStrokes.pop();
+        redrawEdSigCanvas();
+      });
+    }
+
+    const clearBtn = document.getElementById('i2p-ed-sig-clear-btn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        edSigStrokes = [];
+        redrawEdSigCanvas();
+      });
+    }
+
+    const browseBtn = document.getElementById('i2p-ed-sig-browse-btn');
+    const fileInput = document.getElementById('i2p-ed-sig-file-input');
+    const upName = document.getElementById('i2p-ed-sig-upload-name');
+    const rmBgCheck = document.getElementById('i2p-ed-sig-remove-bg');
+    if (browseBtn && fileInput) {
+      browseBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          let dataUrl = String(reader.result || '');
+          if (rmBgCheck && rmBgCheck.checked) {
+            dataUrl = await removeWhiteBackgroundDataUrl(dataUrl);
+          }
+          edSigUploadedDataUrl = dataUrl;
+          sessionSigDataUrl = dataUrl;
+          if (upName) upName.textContent = file.name;
+          await ensureSigImage(dataUrl);
+        };
+        reader.readAsDataURL(file);
+        fileInput.value = '';
+      });
+    }
+
+    document.querySelectorAll('#i2p-editor-modal .i2p-sig-pos-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        edSigPos = btn.dataset.sigPos || 'br';
+        document.querySelectorAll('#i2p-editor-modal .i2p-sig-pos-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        if (editorTempState.sigOverlay && editorTempState.sigOverlay.dataUrl) {
+          editorTempState.sigOverlay.pos = edSigPos;
+          await ensureSigImage(editorTempState.sigOverlay.dataUrl);
+          drawEditorCanvas();
+        }
+      });
+    });
+
+    const sizeSlider = document.getElementById('i2p-ed-sig-size');
+    const sizeVal = document.getElementById('i2p-ed-sig-size-val');
+    if (sizeSlider) {
+      sizeSlider.addEventListener('input', async () => {
+        edSigSizePct = Number(sizeSlider.value) || 26;
+        if (sizeVal) sizeVal.textContent = `${edSigSizePct}%`;
+        if (editorTempState.sigOverlay && editorTempState.sigOverlay.dataUrl) {
+          editorTempState.sigOverlay.sizePct = edSigSizePct;
+          await ensureSigImage(editorTempState.sigOverlay.dataUrl);
+          drawEditorCanvas();
+        }
+      });
+    }
+
+    const applySigBtn = document.getElementById('i2p-ed-sig-apply-btn');
+    if (applySigBtn) {
+      applySigBtn.addEventListener('click', async () => {
+        let dataUrl = '';
+        if (edSigMode === 'draw') {
+          if (edSigStrokes.length > 0 && sigCanvas) {
+            dataUrl = sigCanvas.toDataURL('image/png');
+            sessionSigDataUrl = dataUrl;
+          } else if (sessionSigDataUrl) {
+            dataUrl = sessionSigDataUrl;
+          }
+        } else {
+          dataUrl = edSigUploadedDataUrl || sessionSigDataUrl;
+        }
+        if (!dataUrl) {
+          Utils.showToast('Please draw or upload a signature first.', 'warning');
+          return;
+        }
+        await ensureSigImage(dataUrl);
+        editorTempState.sigOverlay = {
+          dataUrl,
+          xPct: 0.64,
+          yPct: 0.76,
+          sizePct: 28
+        };
+        syncEditorSigUI();
+        drawEditorCanvas();
+        Utils.showToast('Signature placed! Drag to move or resize.', 'success');
+      });
+    }
+
+    const removeSigBtn = document.getElementById('i2p-ed-sig-remove-btn');
+    if (removeSigBtn) {
+      removeSigBtn.addEventListener('click', () => {
+        editorTempState.sigOverlay = null;
+        syncEditorSigUI();
+        drawEditorCanvas();
+        Utils.showToast('Signature removed from this page.', 'info');
+      });
+    }
   }
 
   function applyCleanDocumentPixelFilter(ctx, w, h) {
@@ -1128,8 +1702,13 @@ const ImageToPDF = (() => {
     if (dom.editorMagnifier) dom.editorMagnifier.classList.add('hidden');
 
     editorImgObj = await Utils.loadImage(item.originalDataUrl);
+    if (editorTempState.sigOverlay && editorTempState.sigOverlay.dataUrl) {
+      await ensureSigImage(editorTempState.sigOverlay.dataUrl);
+    }
 
     syncEditorControlsUI();
+    syncEditorSigUI();
+    switchEditorTab('filters');
     renderFilterPresetCards();
 
     if (dom.editorModal) dom.editorModal.classList.remove('hidden');
@@ -1249,7 +1828,9 @@ const ImageToPDF = (() => {
       const canvasW = Math.max(80, Math.round(baseW * scale));
       const canvasH = Math.max(80, Math.round(baseH * scale));
 
-      renderEditedImageToCanvas(dom.editorCanvas, editorImgObj, editorTempState, canvasW, canvasH);
+      const displayStateNoSig = Object.assign({}, editorTempState, { _skipSigOverlay: true });
+      renderEditedImageToCanvas(dom.editorCanvas, editorImgObj, displayStateNoSig, canvasW, canvasH);
+      syncEdSigDragBox();
     }
 
     dom.editorCanvas.style.maxWidth = '100%';
@@ -1273,6 +1854,7 @@ const ImageToPDF = (() => {
   }
 
   function bindEditorEvents() {
+    bindEditorTabsAndSignature();
     if (dom.editorCloseBtn) dom.editorCloseBtn.addEventListener('click', handleCancelClick);
     if (dom.editorCancelBtn) dom.editorCancelBtn.addEventListener('click', handleCancelClick);
     if (dom.editorSaveBtn) dom.editorSaveBtn.addEventListener('click', saveEditorChanges);
@@ -1503,7 +2085,9 @@ const ImageToPDF = (() => {
     if (editorCropRatio === 'free') return;
     let targetRatio = 1;
     if (editorCropRatio === '1:1') targetRatio = 1;
+    else if (editorCropRatio === '3:4') targetRatio = 3 / 4;
     else if (editorCropRatio === '4:3') targetRatio = 4 / 3;
+    else if (editorCropRatio === '3:2') targetRatio = 3 / 2;
     else if (editorCropRatio === '16:9') targetRatio = 16 / 9;
     else if (editorCropRatio === 'a4') targetRatio = 210 / 297;
 
@@ -1815,6 +2399,9 @@ const ImageToPDF = (() => {
     }
 
     item.editState = JSON.parse(JSON.stringify(editorTempState));
+    if (item.editState.sigOverlay && item.editState.sigOverlay.dataUrl) {
+      await ensureSigImage(item.editState.sigOverlay.dataUrl);
+    }
 
     const offscreen = document.createElement('canvas');
     renderEditedImageToCanvas(offscreen, editorImgObj, item.editState);
@@ -3361,6 +3948,202 @@ const ImageToPDF = (() => {
 
   function hideProgress() {
     if (dom.progressContainer) dom.progressContainer.classList.add('hidden');
+  }
+
+  function updateBatchSelectionUI() {
+    // Drop IDs for removed images
+    const validIds = new Set(imageList.map((it) => it.id));
+    selectedIds.forEach((id) => { if (!validIds.has(id)) selectedIds.delete(id); });
+    const count = selectedIds.size;
+    const selBadge = document.getElementById('i2p-selected-count');
+    if (selBadge) selBadge.textContent = `${count} selected`;
+    const mobLabel = document.getElementById('i2p-mobile-sel-label');
+    if (mobLabel) mobLabel.textContent = `${count} sel`;
+    const selectAllCb = document.getElementById('i2p-select-all-cb');
+    if (selectAllCb) {
+      selectAllCb.checked = imageList.length > 0 && count === imageList.length;
+      selectAllCb.indeterminate = count > 0 && count < imageList.length;
+    }
+  }
+
+  async function reRenderItem(item) {
+    const imgObj = await Utils.loadImage(item.originalDataUrl);
+    const offscreen = document.createElement('canvas');
+    renderEditedImageToCanvas(offscreen, imgObj, item.editState);
+    item.previewDataUrl = offscreen.toDataURL('image/jpeg', 0.88);
+    item.width = offscreen.width;
+    item.height = offscreen.height;
+    offscreen.width = 0;
+    offscreen.height = 0;
+  }
+
+  function getBatchTargets(requireSelection) {
+    if (!imageList.length) return [];
+    const selected = imageList.filter((it) => selectedIds.has(it.id));
+    if (selected.length > 0) return selected;
+    if (requireSelection) {
+      Utils.showToast('Select one or more images first, or use Apply to All.', 'warning');
+      return [];
+    }
+    return imageList.slice();
+  }
+
+  async function applyBatchTransform(targets, mutator) {
+    if (!targets || !targets.length) return;
+    Utils.setProcessing(true);
+    try {
+      for (const it of targets) {
+        mutator(it);
+        await reRenderItem(it);
+      }
+      renderList();
+      updatePDFPreview();
+      Utils.showToast(`Updated ${targets.length} image${targets.length === 1 ? '' : 's'}!`, 'success');
+    } catch (err) {
+      Utils.showToast('Batch edit failed: ' + err.message, 'error');
+    } finally {
+      Utils.setProcessing(false);
+    }
+  }
+
+  async function applyAspectCropToTargets(targets, ratioKey) {
+    if (!targets || !targets.length) return;
+    const ratioMap = { '1:1': 1, '3:4': 3 / 4, '4:3': 4 / 3, '3:2': 3 / 2, '16:9': 16 / 9, 'a4': 210 / 297 };
+    await applyBatchTransform(targets, (it) => {
+      if (ratioKey === 'original' || !ratioMap[ratioKey]) {
+        it.editState.crop = null;
+        return;
+      }
+      const rot = ((it.editState.rotate % 360) + 360) % 360;
+      const is90 = rot === 90 || rot === 270;
+      const fullW = is90 ? it.originalHeight : it.originalWidth;
+      const fullH = is90 ? it.originalWidth : it.originalHeight;
+      const targetRatio = ratioMap[ratioKey];
+      const curRatio = fullW / (fullH || 1);
+      let cw = fullW, ch = fullH;
+      if (curRatio > targetRatio) {
+        cw = Math.max(1, Math.round(fullH * targetRatio));
+      } else {
+        ch = Math.max(1, Math.round(fullW / targetRatio));
+      }
+      it.editState.crop = {
+        x: Math.round((fullW - cw) / 2),
+        y: Math.round((fullH - ch) / 2),
+        w: cw,
+        h: ch
+      };
+    });
+  }
+
+  async function applyNormalizedCropFromEditor(useAll) {
+    if (!dom.editorCanvas || !editorImgObj || currentEditingIndex < 0) return;
+    const cw = dom.editorCanvas.width || 1;
+    const ch = dom.editorCanvas.height || 1;
+    const nx = Math.max(0, Math.min(0.99, editorCropRect.x / cw));
+    const ny = Math.max(0, Math.min(0.99, editorCropRect.y / ch));
+    const nw = Math.max(0.05, Math.min(1 - nx, editorCropRect.w / cw));
+    const nh = Math.max(0.05, Math.min(1 - ny, editorCropRect.h / ch));
+    const targets = useAll ? imageList.slice() : getBatchTargets(true);
+    if (!targets.length) return;
+
+    await applyBatchTransform(targets, (it) => {
+      const rot = ((it.editState.rotate % 360) + 360) % 360;
+      const is90 = rot === 90 || rot === 270;
+      const fullW = is90 ? it.originalHeight : it.originalWidth;
+      const fullH = is90 ? it.originalWidth : it.originalHeight;
+      it.editState.crop = {
+        x: Math.round(nx * fullW),
+        y: Math.round(ny * fullH),
+        w: Math.max(1, Math.round(nw * fullW)),
+        h: Math.max(1, Math.round(nh * fullH))
+      };
+    });
+    forceCloseEditor();
+  }
+
+  async function resetBatchItems(targets) {
+    if (!targets || !targets.length) return;
+    await applyBatchTransform(targets, (it) => {
+      it.editState = { crop: null, rotate: 0, flipH: false, flipV: false, filter: 'original' };
+    });
+  }
+
+  function bindBatchControls() {
+    const toggleBatchBtn = document.getElementById('i2p-toggle-batch-btn');
+    const batchBar = document.getElementById('i2p-batch-bar');
+    if (toggleBatchBtn && batchBar) {
+      toggleBatchBtn.addEventListener('click', () => {
+        batchModeOpen = !batchModeOpen;
+        batchBar.classList.toggle('hidden', !batchModeOpen);
+        toggleBatchBtn.classList.toggle('active', batchModeOpen);
+        toggleBatchBtn.setAttribute('aria-expanded', batchModeOpen ? 'true' : 'false');
+        toggleBatchBtn.textContent = batchModeOpen ? 'Done' : 'Batch Edit';
+        renderList();
+      });
+    }
+    const selectAllCb = document.getElementById('i2p-select-all-cb');
+    if (selectAllCb) {
+      selectAllCb.addEventListener('change', () => {
+        if (selectAllCb.checked) imageList.forEach((it) => selectedIds.add(it.id));
+        else selectedIds.clear();
+        renderList();
+      });
+    }
+    const gridBtn = document.getElementById('i2p-view-grid-btn');
+    const listBtn = document.getElementById('i2p-view-list-btn');
+    if (gridBtn && listBtn) {
+      gridBtn.addEventListener('click', () => {
+        listViewMode = 'grid';
+        gridBtn.classList.add('primary');
+        listBtn.classList.remove('primary');
+        renderList();
+      });
+      listBtn.addEventListener('click', () => {
+        listViewMode = 'list';
+        listBtn.classList.add('primary');
+        gridBtn.classList.remove('primary');
+        renderList();
+      });
+    }
+    const rotCcw = document.getElementById('i2p-batch-rot-ccw');
+    const rotCw = document.getElementById('i2p-batch-rot-cw');
+    const rotAll = document.getElementById('i2p-batch-apply-all-rot');
+    const flH = document.getElementById('i2p-batch-flip-h');
+    const flV = document.getElementById('i2p-batch-flip-v');
+    const cropRatioSel = document.getElementById('i2p-batch-crop-ratio');
+    const cropSelBtn = document.getElementById('i2p-batch-crop-sel');
+    const cropAllBtn = document.getElementById('i2p-batch-crop-all');
+    const resetSelBtn = document.getElementById('i2p-batch-reset-sel');
+    const resetAllBtn = document.getElementById('i2p-batch-reset-all');
+
+    if (rotCcw) rotCcw.addEventListener('click', () => applyBatchTransform(getBatchTargets(true), (it) => { it.editState.rotate = (it.editState.rotate + 270) % 360; it.editState.crop = null; }));
+    if (rotCw) rotCw.addEventListener('click', () => applyBatchTransform(getBatchTargets(true), (it) => { it.editState.rotate = (it.editState.rotate + 90) % 360; it.editState.crop = null; }));
+    if (rotAll) rotAll.addEventListener('click', () => applyBatchTransform(imageList.slice(), (it) => { it.editState.rotate = (it.editState.rotate + 90) % 360; it.editState.crop = null; }));
+    if (flH) flH.addEventListener('click', () => applyBatchTransform(getBatchTargets(true), (it) => { it.editState.flipH = !it.editState.flipH; }));
+    if (flV) flV.addEventListener('click', () => applyBatchTransform(getBatchTargets(true), (it) => { it.editState.flipV = !it.editState.flipV; }));
+    if (cropSelBtn) cropSelBtn.addEventListener('click', () => applyAspectCropToTargets(getBatchTargets(true), cropRatioSel ? cropRatioSel.value : '1:1'));
+    if (cropAllBtn) cropAllBtn.addEventListener('click', () => applyAspectCropToTargets(imageList.slice(), cropRatioSel ? cropRatioSel.value : '1:1'));
+    if (resetSelBtn) resetSelBtn.addEventListener('click', () => resetBatchItems(getBatchTargets(true)));
+    if (resetAllBtn) resetAllBtn.addEventListener('click', () => resetBatchItems(imageList.slice()));
+
+    const edCropSel = document.getElementById('i2p-crop-apply-selected-btn');
+    const edCropAll = document.getElementById('i2p-crop-apply-all-btn');
+    if (edCropSel) edCropSel.addEventListener('click', () => applyNormalizedCropFromEditor(false));
+    if (edCropAll) edCropAll.addEventListener('click', () => applyNormalizedCropFromEditor(true));
+
+    const mobRot = document.getElementById('i2p-mob-rot');
+    const mobCrop = document.getElementById('i2p-mob-crop');
+    const mobPrev = document.getElementById('i2p-mob-preview');
+    if (mobRot) mobRot.addEventListener('click', () => applyBatchTransform(selectedIds.size ? getBatchTargets(true) : imageList.slice(), (it) => { it.editState.rotate = (it.editState.rotate + 90) % 360; it.editState.crop = null; }));
+    if (mobCrop) mobCrop.addEventListener('click', () => {
+      if (!imageList.length) return;
+      const firstSelIdx = imageList.findIndex((it) => selectedIds.has(it.id));
+      openEditor(firstSelIdx >= 0 ? firstSelIdx : 0);
+    });
+    if (mobPrev) mobPrev.addEventListener('click', () => {
+      const pCanvas = document.getElementById('i2p-preview-canvas');
+      if (pCanvas) pCanvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   return {

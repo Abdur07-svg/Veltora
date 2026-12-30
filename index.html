@@ -31,6 +31,9 @@
 
   <link rel="stylesheet" href="style.css?v=4.1.0">
   <link rel="stylesheet" href="css/pvc-card-maker.css?v=4.0.2">
+  <link rel="stylesheet" href="css/pdf-to-word.css?v=2.0.0">
+  <link rel="stylesheet" href="css/veltora-tools-v2.css?v=1.0.0">
+  <link rel="stylesheet" href="css/i2p-batch.css?v=1.0.0">
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/pdf.min.js"></script>
@@ -95,6 +98,10 @@
               <a href="#pdf-to-jpg" class="dropdown-item" data-tool="pdf-to-jpg">
                 <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><circle cx="10" cy="12" r="2"></circle><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"></path></svg></div>
                 <div class="dropdown-item-text"><span class="dropdown-item-title">PDF to JPG</span><span class="dropdown-item-desc">Export pages as images</span></div>
+              </a>
+              <a href="#pdf-to-word" class="dropdown-item" data-tool="pdf-to-word">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2l1.5 5 1.5-5 1.5 5 1.5-5"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">PDF to Word</span><span class="dropdown-item-desc">Editable DOCX + local OCR</span></div>
               </a>
               <a href="#pdf-to-text" class="dropdown-item" data-tool="pdf-to-text">
                 <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21h1"></path><path d="M14 3h1"></path><path d="M19 3a2 2 0 0 1 2 2"></path><path d="M21 14v1"></path><path d="M21 19a2 2 0 0 1-2 2"></path><path d="M21 9v1"></path><path d="M3 14v1"></path><path d="M3 9v1"></path><path d="M5 21a2 2 0 0 1-2-2"></path><path d="M5 3a2 2 0 0 0-2 2"></path><path d="M7 12h10"></path><path d="M7 16h6"></path><path d="M7 8h8"></path><path d="M9 21h1"></path><path d="M9 3h1"></path></svg></div>
@@ -226,6 +233,26 @@
                 <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg></div>
                 <div class="dropdown-item-text"><span class="dropdown-item-title">QR Code Generator</span><span class="dropdown-item-desc">Custom stylized QR codes</span></div>
               </a>
+              <a href="#ocr-scanner" class="dropdown-item" data-tool="ocr-scanner">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">OCR Scanner</span><span class="dropdown-item-desc">Scan text from images &amp; PDFs</span></div>
+              </a>
+              <a href="#photo-signature-resizer" class="dropdown-item" data-tool="photo-signature-resizer">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">Photo &amp; Signature Resizer</span><span class="dropdown-item-desc">Exact px, DPI &amp; target KB</span></div>
+              </a>
+              <a href="#json-formatter" class="dropdown-item" data-tool="json-formatter">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">JSON Formatter</span><span class="dropdown-item-desc">Validate, format &amp; minify</span></div>
+              </a>
+              <a href="#color-palette-generator" class="dropdown-item" data-tool="color-palette-generator">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">Color Palette Generator</span><span class="dropdown-item-desc">Harmonies &amp; image extraction</span></div>
+              </a>
+              <a href="#invoice-generator" class="dropdown-item" data-tool="invoice-generator">
+                <div class="dropdown-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+                <div class="dropdown-item-text"><span class="dropdown-item-title">Invoice Generator</span><span class="dropdown-item-desc">GST billing, print &amp; PDF</span></div>
+              </a>
             </div>
           </li>
 
@@ -294,7 +321,7 @@
         </a>
         <a href="#" class="mobile-nav-item nav-home-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          <span>Home (54 Tools)</span>
+          <span>Home (60 Tools)</span>
         </a>
         <a href="mobile-app.html" id="mobile-apk-download-btn" class="mobile-nav-item" style="color: var(--color-primary-light); font-weight: 700;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -356,8 +383,8 @@
                 Free browser-based tools to compress, convert, edit and organize your files.
               </p>
               <div class="hero-stat-pills" aria-label="Tool suite summary">
-                <span class="hero-stat-pill hero-stat-pill-strong">54 Tools</span>
-                <span class="hero-stat-pill">20 PDF</span>
+                <span class="hero-stat-pill hero-stat-pill-strong">60 Tools</span>
+                <span class="hero-stat-pill">21 PDF</span>
                 <span class="hero-stat-pill">30 Images</span>
                 <span class="hero-stat-pill">8 File Utilities</span>
               </div>
@@ -593,7 +620,7 @@
       <div class="container">
         <div class="directory-header-row">
           <h2 class="directory-heading">All Tools</h2>
-          <span id="directory-count-meta" class="directory-count-meta">54 tools</span>
+          <span id="directory-count-meta" class="directory-count-meta">60 tools</span>
         </div>
 
         <div id="tools-grid" class="tools-grid">
@@ -921,6 +948,21 @@
             <p class="tool-card-desc">View, edit, or strip PDF Title, Author, Subject, and Keyword document properties.</p>
             <div class="tool-card-footer">
               <span>Edit Metadata</span>
+              <svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="tool-card" data-tool="pdf-to-word" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2l1.5 5 1.5-5 1.5 5 1.5-5"/></svg>
+              </div>
+              <span class="tool-badge">OCR + DOCX</span>
+            </div>
+            <h3 class="tool-card-title">PDF to Word</h3>
+            <p class="tool-card-desc">Convert normal and scanned PDF files into editable Word (.docx) documents directly in your browser.</p>
+            <div class="tool-card-footer">
+              <span>Convert to Word</span>
               <svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </div>
           </div>
@@ -1399,11 +1441,61 @@
             </div>
           </div>
 
+          <div class="tool-card" data-tool="ocr-scanner" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div>
+              <span class="tool-badge">Local OCR</span>
+            </div>
+            <h3 class="tool-card-title">OCR Scanner</h3>
+            <p class="tool-card-desc">Extract editable text from JPG, PNG, WebP images and scanned PDFs locally (English, Bengali &amp; Hindi).</p>
+            <div class="tool-card-footer"><span>Scan Text</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="photo-signature-resizer" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+              <span class="tool-badge">Target KB</span>
+            </div>
+            <h3 class="tool-card-title">Photo &amp; Signature Resizer</h3>
+            <p class="tool-card-desc">Resize photos &amp; signatures to exact px/mm/in, DPI, and target KB size limits for online forms.</p>
+            <div class="tool-card-footer"><span>Resize Now</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="json-formatter" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></div>
+              <span class="tool-badge">Offline</span>
+            </div>
+            <h3 class="tool-card-title">JSON Formatter &amp; Validator</h3>
+            <p class="tool-card-desc">Format, minify, and validate JSON with line/column error details and full Unicode/Bengali support.</p>
+            <div class="tool-card-footer"><span>Open Editor</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="color-palette-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+              <span class="tool-badge">Studio</span>
+            </div>
+            <h3 class="tool-card-title">Color Palette Generator</h3>
+            <p class="tool-card-desc">Generate harmonious color palettes, extract dominant image colors, and export CSS, JSON or PNG.</p>
+            <div class="tool-card-footer"><span>Create Palette</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="invoice-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+              <span class="tool-badge">GST Ready</span>
+            </div>
+            <h3 class="tool-card-title">Invoice Generator</h3>
+            <p class="tool-card-desc">Create GST-ready invoices (CGST/SGST/IGST) with logo, discounts, live preview, print &amp; PDF download.</p>
+            <div class="tool-card-footer"><span>Create Invoice</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
         </div>
 
         <div id="tools-pagination" class="tools-pagination">
           <div class="pagination-summary-row">
-            <div class="pagination-info" id="pagination-info">Showing 1–12 of 54 tools</div>
+            <div class="pagination-info" id="pagination-info">Showing 1–12 of 60 tools</div>
             <button type="button" id="toggle-show-all-btn" class="pagination-btn pagination-show-all-btn" aria-pressed="false">Show All</button>
           </div>
           <div id="pagination-controls" class="pagination-controls">
@@ -3205,7 +3297,6 @@
           </div>
 
           <div id="i2p-workspace" class="workspace-body hidden">
-
             <div id="i2p-progress-container" class="progress-container hidden">
               <div class="progress-header">
                 <span id="i2p-progress-text">Generating PDF...</span>
@@ -3215,330 +3306,109 @@
               </div>
             </div>
 
-            <div class="workspace-grid">
-
-              <div>
-
-                <div id="i2p-config-card" class="panel-card">
-                  <h3 class="panel-title">PDF Page Settings</h3>
-
-                  <div class="form-group">
-                    <label for="i2p-page-size" class="form-label">Page Size</label>
-                    <select id="i2p-page-size" class="form-control">
-                      <option value="a4" selected>A4 (210 × 297 mm)</option>
-                      <option value="a5">A5 (148 × 210 mm)</option>
-                      <option value="letter">US Letter (8.5 × 11 in)</option>
-                      <option value="legal">Legal (8.5 × 14 in)</option>
-                      <option value="original">Original Image Size</option>
-                      <option value="custom">Custom Dimensions</option>
-                    </select>
-                  </div>
-
-                  <div id="i2p-custom-size-row" class="form-group hidden">
-                    <label class="form-label">Custom Dimensions (pt)</label>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                      <input type="number" id="i2p-custom-width" class="form-control" placeholder="Width (pt)" value="595" min="20">
-                      <input type="number" id="i2p-custom-height" class="form-control" placeholder="Height (pt)" value="842" min="20">
-                    </div>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="i2p-orientation" class="form-label">Orientation (Apply to All)</label>
-                    <select id="i2p-orientation" class="form-control">
-                      <option value="auto" selected>Auto (Per-Image Aspect Ratio)</option>
-                      <option value="portrait">Portrait (All Pages)</option>
-                      <option value="landscape">Landscape (All Pages)</option>
-                    </select>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="i2p-margin" class="form-label">Margins</label>
-                    <select id="i2p-margin" class="form-control">
-                      <option value="0" selected>None (Full Bleed)</option>
-                      <option value="15">Small Margins (15 pt)</option>
-                      <option value="36">Medium Margins (36 pt)</option>
-                      <option value="54">Large Margins (54 pt)</option>
-                      <option value="custom">Custom Margin</option>
-                    </select>
-                  </div>
-
-                  <div id="i2p-custom-margin-row" class="form-group hidden">
-                    <label for="i2p-custom-margin" class="form-label">Custom Margin (pt)</label>
-                    <input type="number" id="i2p-custom-margin" class="form-control" placeholder="Margin (pt)" value="20" min="0" max="150">
-                  </div>
-
-                  <div class="form-group">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 4px;">
-                      <label for="i2p-image-placement" class="form-label" style="margin-bottom: 0;">Image Size / Print Layout</label>
-                      <div class="btn-group" style="display: flex; gap: 3px;">
-                        <button type="button" id="i2p-scope-page" class="btn btn-xs btn-primary" title="Apply layout only to the currently previewed page">Page <span id="i2p-active-page-num">1</span> Only</button>
-                        <button type="button" id="i2p-scope-all" class="btn btn-xs btn-secondary" title="Apply layout to all pages">All Pages</button>
-                      </div>
-                    </div>
-                    <select id="i2p-image-placement" class="form-control">
-                      <option value="front-back" selected>ID Card: Front &amp; Back (Vertical Top/Bottom on A4)</option>
-                      <option value="fit">Fit to Page (Full A4 — Marksheets, Documents, Photos)</option>
-                      <option value="id-card">Single ID Card (1 Card Centered on Page)</option>
-                      <option value="custom">Custom Physical Size (mm)</option>
-                      <option value="multi-card">Multiple Cards Grid (4 Cards on A4)</option>
-                      <option value="original">Original Physical Dimensions (DPI-Preserved)</option>
-                      <option value="fill">Fill Page (Cover Usable Area)</option>
-                    </select>
-                  </div>
-
-                  <div id="i2p-front-back-panel" class="form-group" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
-                    <div>
-                      <label for="i2p-fb-preset" class="form-label" style="font-size: 0.8rem; margin-bottom: 4px;">ID Card Preset</label>
-                      <select id="i2p-fb-preset" class="form-control" style="font-size: 0.84rem;">
-                        <option value="standard-id" selected>Standard ID-1 / CR80 (85.6 × 54.0 mm) — PAN, Voter ID, Aadhaar PVC, DL</option>
-                        <option value="aadhaar-slip">Aadhaar Paper Slip / Cut-out (86.0 × 54.0 mm)</option>
-                        <option value="passport-in">Passport Photo (35.0 × 45.0 mm)</option>
-                        <option value="stamp">Stamp Size Photo (25.0 × 30.0 mm)</option>
-                        <option value="business-card">Visiting / Business Card (89.0 × 51.0 mm)</option>
-                        <option value="custom">Custom Dimensions (mm)</option>
-                      </select>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; align-items: flex-end;">
-                      <div>
-                        <label for="i2p-fb-width" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Card W (mm)</label>
-                        <input type="number" id="i2p-fb-width" class="form-control" value="85.6" step="0.1" min="10" max="300" style="padding: 6px 8px; font-size: 0.84rem;">
-                      </div>
-                      <div>
-                        <label for="i2p-fb-height" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Card H (mm)</label>
-                        <input type="number" id="i2p-fb-height" class="form-control" value="54.0" step="0.1" min="10" max="300" style="padding: 6px 8px; font-size: 0.84rem;">
-                      </div>
-                      <div>
-                        <label for="i2p-fb-gap" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Gap (mm)</label>
-                        <input type="number" id="i2p-fb-gap" class="form-control" value="15" step="1" min="0" max="100" style="padding: 6px 8px; font-size: 0.84rem;">
-                      </div>
-                      <button type="button" id="i2p-fb-swap-wh" class="btn btn-secondary" title="Swap Width and Height (Landscape / Portrait)" style="height: 35px; padding: 0 10px; font-size: 0.82rem; font-weight: 600;">⇄ Swap</button>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-fb-lock-ratio" checked style="accent-color: var(--color-primary);">
-                        <span>Preserve aspect ratio (never stretch, squash, or distort)</span>
-                      </label>
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-fb-border" checked style="accent-color: var(--color-primary);">
-                        <span>Draw faint dashed cutting guide borders</span>
-                      </label>
-                    </div>
-                    <div id="i2p-fb-warning" class="hidden" style="font-size: 0.78rem; color: #f59e0b; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 8px 10px; border-radius: 6px; line-height: 1.4;">
-                      <strong>Warning:</strong> Configured dimensions exceed the printable page area! Cards will overflow. Please reduce height, gap, or margins.
-                    </div>
-                    <div style="font-size: 0.76rem; color: var(--color-info, #38bdf8); background: rgba(56, 189, 248, 0.08); padding: 6px 10px; border-radius: 4px; border-left: 3px solid #38bdf8;">
-                      <strong>Front &amp; Back Vertical Layout:</strong> First image (Front) is placed at top, second image (Back) is placed below. Both are centered horizontally on A4 Portrait with a clean, consistent gap.
-                    </div>
-                  </div>
-
-                  <div id="i2p-id-card-panel" class="form-group hidden" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
-                    <div>
-                      <label for="i2p-card-preset" class="form-label" style="font-size: 0.8rem; margin-bottom: 4px;">ID Card Preset</label>
-                      <select id="i2p-card-preset" class="form-control" style="font-size: 0.84rem;">
-                        <option value="standard-id" selected>Standard ID-1 / CR80 (85.6 × 54.0 mm) — PAN, Voter ID, Aadhaar PVC, DL</option>
-                        <option value="aadhaar-slip">Aadhaar Paper Slip / Cut-out (86.0 × 54.0 mm)</option>
-                        <option value="passport-in">Passport Photo (35.0 × 45.0 mm)</option>
-                        <option value="stamp">Stamp Size Photo (25.0 × 30.0 mm)</option>
-                        <option value="business-card">Visiting / Business Card (89.0 × 51.0 mm)</option>
-                        <option value="custom">Custom ID Dimensions (mm)</option>
-                      </select>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: flex-end;">
-                      <div>
-                        <label for="i2p-card-width" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Width (mm)</label>
-                        <input type="number" id="i2p-card-width" class="form-control" value="85.6" step="0.1" min="10" max="300" style="padding: 6px 10px; font-size: 0.85rem;">
-                      </div>
-                      <div>
-                        <label for="i2p-card-height" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Height (mm)</label>
-                        <input type="number" id="i2p-card-height" class="form-control" value="54.0" step="0.1" min="10" max="300" style="padding: 6px 10px; font-size: 0.85rem;">
-                      </div>
-                      <button type="button" id="i2p-card-swap-wh" class="btn btn-secondary" title="Swap Width and Height (Landscape / Portrait)" style="height: 35px; padding: 0 10px; font-size: 0.82rem; font-weight: 600;">⇄ Swap</button>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-card-lock-ratio" checked style="accent-color: var(--color-primary);">
-                        <span>Lock aspect ratio (prevents stretching or distortion)</span>
-                      </label>
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-card-border" checked style="accent-color: var(--color-primary);">
-                        <span>Draw faint cutting guide border</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div id="i2p-custom-dim-panel" class="form-group hidden" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                      <div>
-                        <label for="i2p-custom-mm-width" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Width (mm)</label>
-                        <input type="number" id="i2p-custom-mm-width" class="form-control" value="100.0" step="0.1" min="10" max="500" style="padding: 6px 10px; font-size: 0.85rem;">
-                      </div>
-                      <div>
-                        <label for="i2p-custom-mm-height" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Height (mm)</label>
-                        <input type="number" id="i2p-custom-mm-height" class="form-control" value="150.0" step="0.1" min="10" max="500" style="padding: 6px 10px; font-size: 0.85rem;">
-                      </div>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-secondary);">
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-custom-lock-ratio" checked style="accent-color: var(--color-primary);">
-                        <span>Lock aspect ratio</span>
-                      </label>
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-custom-border" style="accent-color: var(--color-primary);">
-                        <span>Draw faint cutting guide border</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div id="i2p-multi-card-panel" class="form-group hidden" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;">
-                    <div>
-                      <label for="i2p-multi-card-layout" class="form-label" style="font-size: 0.8rem; margin-bottom: 4px;">Cards per Page Layout</label>
-                      <select id="i2p-multi-card-layout" class="form-control" style="font-size: 0.84rem;">
-                        <option value="2-vertical" selected>2 Cards per Page (Front &amp; Back - Stacked Vertically)</option>
-                        <option value="2-horizontal">2 Cards per Page (Side by Side)</option>
-                        <option value="4-grid">4 Cards per Page (2 × 2 Grid)</option>
-                      </select>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
-                      <div>
-                        <label for="i2p-multi-card-width" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Card W (mm)</label>
-                        <input type="number" id="i2p-multi-card-width" class="form-control" value="85.6" step="0.1" min="10" max="300" style="padding: 6px 8px; font-size: 0.84rem;">
-                      </div>
-                      <div>
-                        <label for="i2p-multi-card-height" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Card H (mm)</label>
-                        <input type="number" id="i2p-multi-card-height" class="form-control" value="54.0" step="0.1" min="10" max="300" style="padding: 6px 8px; font-size: 0.84rem;">
-                      </div>
-                      <div>
-                        <label for="i2p-multi-card-gap" class="form-label" style="font-size: 0.78rem; margin-bottom: 2px;">Gap (mm)</label>
-                        <input type="number" id="i2p-multi-card-gap" class="form-control" value="15" step="1" min="2" max="100" style="padding: 6px 8px; font-size: 0.84rem;">
-                      </div>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-secondary);">
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-multi-lock-ratio" checked style="accent-color: var(--color-primary);">
-                        <span>Preserve aspect ratio for each card</span>
-                      </label>
-                      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                        <input type="checkbox" id="i2p-multi-border" checked style="accent-color: var(--color-primary);">
-                        <span>Draw faint cutting guide border</span>
-                      </label>
-                    </div>
-                    <div style="font-size: 0.76rem; color: var(--color-info, #38bdf8); background: rgba(56, 189, 248, 0.08); padding: 6px 10px; border-radius: 4px; border-left: 3px solid #38bdf8;">
-                      Arranges Front and Back ID cards on a single sheet of A4 paper for easy printing and cutting.
-                    </div>
-                  </div>
-
-                  <div id="i2p-original-dpi-panel" class="form-group hidden" style="background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px;">
-                    <div>
-                      <label for="i2p-print-dpi" class="form-label" style="font-size: 0.8rem; margin-bottom: 4px;">Print Resolution (DPI)</label>
-                      <select id="i2p-print-dpi" class="form-control" style="font-size: 0.84rem;">
-                        <option value="auto" selected>Auto-detect from image metadata (Fallback: 300 DPI)</option>
-                        <option value="300">300 DPI (Standard High-Quality Print)</option>
-                        <option value="200">200 DPI (Medium Quality Print)</option>
-                        <option value="150">150 DPI (Compact Print)</option>
-                        <option value="96">96 DPI (Screen Resolution)</option>
-                      </select>
-                    </div>
-                    <div id="i2p-original-dpi-info" style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4;">
-                      Physical dimensions will be calculated using image resolution instead of stretching across the page.
-                    </div>
-                  </div>
-
-                  <div class="button-group-row">
-                    <button id="i2p-generate-btn" type="button" class="btn btn-primary btn-lg">Create PDF Document</button>
-                    <button id="i2p-reset-btn" type="button" class="btn btn-ghost">Clear All</button>
-                  </div>
+            <div class="jk-wrap">
+              <!-- Essential PDF Settings (Compact Inline Bar) -->
+              <div id="i2p-config-card" class="jk-settings-bar">
+                <div class="jk-setting-item">
+                  <label for="i2p-page-size">Page Size</label>
+                  <select id="i2p-page-size" class="form-control">
+                    <option value="a4" selected>A4</option>
+                    <option value="a5">A5</option>
+                    <option value="letter">Letter</option>
+                    <option value="legal">Legal</option>
+                    <option value="original">Fit Image</option>
+                  </select>
                 </div>
-
-                <div id="i2p-pdf-ready-card" class="panel-card hidden" style="text-align: center; padding: 32px 20px;">
-                  <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
-                    <svg viewBox="0 0 20 20" fill="currentColor" style="width: 28px; height: 28px;">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                    </svg>
-                  </div>
-                  <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">PDF Ready!</h3>
-                  <p id="i2p-ready-meta" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Generated successfully</p>
-
-                  <div style="display: flex; flex-direction: column; gap: 10px;">
-                    <button id="i2p-download-btn" type="button" class="btn btn-success btn-lg" style="width: 100%;">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px; margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                      Download PDF
-                    </button>
-                    <button id="i2p-back-settings-btn" type="button" class="btn btn-secondary">Back to Tool</button>
-                    <button id="i2p-create-another-btn" type="button" class="btn btn-ghost">Create Another</button>
-                  </div>
+                <div class="jk-setting-item">
+                  <label for="i2p-orientation">Orientation</label>
+                  <select id="i2p-orientation" class="form-control">
+                    <option value="auto" selected>Auto</option>
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                  </select>
+                </div>
+                <div class="jk-setting-item">
+                  <label for="i2p-image-placement">Placement</label>
+                  <select id="i2p-image-placement" class="form-control">
+                    <option value="fit" selected>Fit Inside</option>
+                    <option value="fill">Fill Page</option>
+                  </select>
+                </div>
+                <div class="jk-setting-item">
+                  <label for="i2p-margin">Margins</label>
+                  <select id="i2p-margin" class="form-control">
+                    <option value="0" selected>None</option>
+                    <option value="15">Small</option>
+                    <option value="36">Medium</option>
+                    <option value="54">Large</option>
+                  </select>
+                </div>
+                <div class="jk-setting-item">
+                  <label for="i2p-print-dpi">Quality</label>
+                  <select id="i2p-print-dpi" class="form-control">
+                    <option value="auto" selected>Standard</option>
+                    <option value="300">High</option>
+                    <option value="150">Original</option>
+                  </select>
                 </div>
               </div>
 
-              <div style="display: flex; flex-direction: column; gap: 20px;">
-
-                <div class="panel-card">
-                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                      <h3 class="panel-title" style="margin-bottom: 0;">Images &amp; Page Order</h3>
-                      <span id="i2p-image-count-badge" class="badge badge-info">0 Pages</span>
-                    </div>
-                    <div>
-                      <button id="i2p-add-more-btn" type="button" class="btn btn-xs btn-primary">
-                        <svg viewBox="0 0 20 20" fill="currentColor" style="width: 14px; height: 14px; margin-right: 4px;"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
-                        Add More
-                      </button>
-                      <input type="file" id="i2p-add-more-input" class="hidden" multiple accept=".jpg,.jpeg,.png,.webp,image/*">
-                    </div>
+              <!-- Clean Thumbnail Grid -->
+              <div class="jk-pages-card">
+                <div class="jk-pages-head">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-weight: 700; font-size: 0.92rem;">Images</span>
+                    <span id="i2p-image-count-badge" class="badge badge-info">0 Pages</span>
                   </div>
-                  <div id="i2p-image-list" class="reorder-list-container"></div>
-                </div>
-
-                <div class="panel-card">
-                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                      <h3 class="panel-title" style="margin-bottom: 0;">PDF Page Preview</h3>
-                      <button type="button" id="i2p-add-signature-btn" class="btn btn-xs btn-secondary" title="Add Handwritten Signature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px; margin-right: 4px;"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
-                        Add Signature
-                      </button>
-                    </div>
-                    <div class="i2p-preview-nav" style="display: flex; align-items: center; gap: 6px;">
-                      <span id="i2p-preview-layout-badge" class="badge badge-primary" style="font-size: 0.73rem; padding: 3px 8px; font-weight: 600;">Front + Back</span>
-                      <button type="button" id="i2p-preview-prev-btn" class="btn-icon" title="Previous Page">&larr;</button>
-                      <span id="i2p-preview-page-num" style="font-weight: 700; font-size: 0.88rem;">Page 1</span>
-                      <span id="i2p-preview-total-pages" style="color: var(--text-muted); font-size: 0.88rem;">of 1</span>
-                      <button type="button" id="i2p-preview-next-btn" class="btn-icon" title="Next Page">&rarr;</button>
-                    </div>
-                  </div>
-
-                  <div id="i2p-sig-controls-row" class="i2p-sig-controls-row hidden" style="margin-bottom: 12px;">
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; background: var(--bg-tertiary); padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
-                      <div style="display: flex; align-items: center; gap: 6px;">
-                        <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">Position:</span>
-                        <div class="presets-row" style="margin: 0;">
-                          <button type="button" class="preset-btn i2p-sig-pos-btn" data-pos="tl" title="Top Left">TL</button>
-                          <button type="button" class="preset-btn i2p-sig-pos-btn" data-pos="tr" title="Top Right">TR</button>
-                          <button type="button" class="preset-btn i2p-sig-pos-btn" data-pos="center" title="Center">Center</button>
-                          <button type="button" class="preset-btn i2p-sig-pos-btn" data-pos="bl" title="Bottom Left">BL</button>
-                          <button type="button" class="preset-btn i2p-sig-pos-btn active" data-pos="br" title="Bottom Right">BR</button>
-                        </div>
-                      </div>
-                      <div style="display: flex; align-items: center; gap: 6px;">
-                        <label for="i2p-sig-scope-select" style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin: 0;">Apply to:</label>
-                        <select id="i2p-sig-scope-select" class="form-control" style="padding: 2px 8px; font-size: 0.78rem; height: 28px; width: auto;">
-                          <option value="current" selected>Current Page</option>
-                          <option value="all">All Pages</option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div id="i2p-preview-stage" class="i2p-preview-sheet-wrap">
-                    <div id="i2p-canvas-stage-inner" class="i2p-canvas-stage-inner" style="position: relative; display: inline-block; line-height: 0;">
-                      <canvas id="i2p-preview-canvas" class="i2p-preview-canvas" style="display: block;"></canvas>
-                      <div id="i2p-sig-overlay-box" class="i2p-sig-overlay-box hidden">
-                        <img id="i2p-sig-overlay-img" class="i2p-sig-overlay-img" alt="Signature" draggable="false">
-                        <button type="button" id="i2p-sig-delete-btn" class="i2p-sig-delete-btn" title="Remove Signature">&times;</button>
-                        <div id="i2p-sig-resize-handle" class="i2p-sig-handle i2p-sig-handle-se" title="Drag to Resize"></div>
-                      </div>
-                    </div>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <button id="i2p-add-more-btn" type="button" class="btn btn-xs btn-primary">+ Add</button>
+                    <button id="i2p-reset-btn" type="button" class="btn btn-xs btn-ghost">Clear</button>
+                    <input type="file" id="i2p-add-more-input" class="hidden" multiple accept=".jpg,.jpeg,.png,.webp,image/*">
                   </div>
                 </div>
+                <div id="i2p-image-list" class="reorder-list-container jk-thumb-grid"></div>
+              </div>
+
+              <!-- Single Primary Action -->
+              <div class="jk-cta-bar">
+                <button id="i2p-generate-btn" type="button" class="btn btn-primary btn-lg">Create PDF</button>
+              </div>
+
+              <!-- Simple Result Card (shown after generation) -->
+              <div id="i2p-pdf-ready-card" class="panel-card hidden" style="text-align: center; padding: 28px 20px;">
+                <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                  <svg viewBox="0 0 20 20" fill="currentColor" style="width: 26px; height: 26px;">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 4px;">PDF Ready</h3>
+                <p id="i2p-ready-meta" style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 18px;">Generated successfully</p>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                  <button id="i2p-download-btn" type="button" class="btn btn-success btn-lg">Download PDF</button>
+                  <button id="i2p-back-settings-btn" type="button" class="btn btn-secondary">Back</button>
+                  <button id="i2p-create-another-btn" type="button" class="btn btn-ghost">Create Another</button>
+                </div>
+              </div>
+
+              <!-- Legacy DOM anchors kept hidden so existing JS references stay safe -->
+              <div id="i2p-legacy-hidden-panels" class="hidden" aria-hidden="true">
+                <div id="i2p-custom-size-row"><input id="i2p-custom-width" value="595"><input id="i2p-custom-height" value="842"></div>
+                <div id="i2p-custom-margin-row"><input id="i2p-custom-margin" value="20"></div>
+                <button id="i2p-scope-page" type="button">Page <span id="i2p-active-page-num">1</span></button>
+                <button id="i2p-scope-all" type="button">All</button>
+                <span id="i2p-preview-layout-badge"></span>
+                <div id="i2p-front-back-panel"><select id="i2p-fb-preset"><option value="standard-id" selected>CR80</option></select><input id="i2p-fb-width" value="85.6"><input id="i2p-fb-height" value="54.0"><input id="i2p-fb-gap" value="15"><button id="i2p-fb-swap-wh" type="button"></button><input id="i2p-fb-lock-ratio" type="checkbox" checked><input id="i2p-fb-border" type="checkbox" checked><div id="i2p-fb-warning"></div></div>
+                <div id="i2p-id-card-panel"><select id="i2p-card-preset"><option value="standard-id" selected>CR80</option></select><input id="i2p-card-width" value="85.6"><input id="i2p-card-height" value="54.0"><button id="i2p-card-swap-wh" type="button"></button><input id="i2p-card-lock-ratio" type="checkbox" checked><input id="i2p-card-border" type="checkbox" checked></div>
+                <div id="i2p-custom-dim-panel"><input id="i2p-custom-mm-width" value="100"><input id="i2p-custom-mm-height" value="150"><input id="i2p-custom-lock-ratio" type="checkbox" checked><input id="i2p-custom-border" type="checkbox"></div>
+                <div id="i2p-multi-card-panel"><select id="i2p-multi-card-layout"><option value="2-vertical" selected>2</option></select><input id="i2p-multi-card-width" value="85.6"><input id="i2p-multi-card-height" value="54.0"><input id="i2p-multi-card-gap" value="15"><input id="i2p-multi-lock-ratio" type="checkbox" checked><input id="i2p-multi-border" type="checkbox" checked></div>
+                <div id="i2p-original-dpi-panel"><div id="i2p-original-dpi-info"></div></div>
+                <button id="i2p-add-signature-btn" type="button"></button>
+                <button id="i2p-preview-prev-btn" type="button"></button>
+                <span id="i2p-preview-page-num">1</span>
+                <span id="i2p-preview-total-pages">1</span>
+                <button id="i2p-preview-next-btn" type="button"></button>
+                <div id="i2p-sig-controls-row"><select id="i2p-sig-scope-select"><option value="current" selected>Current</option></select></div>
+                <div id="i2p-preview-stage"><div id="i2p-canvas-stage-inner"><canvas id="i2p-preview-canvas"></canvas><div id="i2p-sig-overlay-box"><img id="i2p-sig-overlay-img" alt=""><button id="i2p-sig-delete-btn" type="button"></button><div id="i2p-sig-resize-handle"></div></div></div></div>
               </div>
             </div>
           </div>
@@ -4395,6 +4265,570 @@
                 </p>
                 <div class="modal-callout callout-success">
                   <strong>Privacy Tip:</strong> Use "Clear All Fields" before sending documents to clients or publishing online to eliminate sensitive metadata footprints.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-ocr-scanner" class="tool-workspace-container hidden">
+          <div class="v2-tool-wrap">
+            <div class="v2-privacy-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>100% local OCR in your browser. Files are never uploaded to any server.</span>
+            </div>
+            <div id="ocr-empty-state" class="empty-drop-state">
+              <div id="ocr-dropzone" class="tool-dropzone">
+                <div class="dropzone-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div>
+                <h3 class="dropzone-title">Upload Images or Scanned PDFs</h3>
+                <p class="dropzone-desc">Supports JPG, PNG, WebP (multiple) and multi-page PDF documents</p>
+                <button id="ocr-browse-btn" type="button" class="btn btn-primary">Browse Files</button>
+                <input type="file" id="ocr-file-input" class="hidden" multiple accept="image/jpeg,image/png,image/webp,.pdf,application/pdf">
+              </div>
+            </div>
+            <div id="ocr-workspace" class="v2-stack hidden">
+              <div class="v2-bento-card">
+                <div class="v2-row-between" style="margin-bottom:8px;">
+                  <strong style="font-size:0.86rem;">Queued Files</strong>
+                  <div class="v2-row">
+                    <button id="ocr-add-more-btn" type="button" class="btn btn-secondary btn-sm">+ Add More</button>
+                    <button id="ocr-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+                  </div>
+                </div>
+                <div id="ocr-file-strip" class="ocr-file-strip"></div>
+              </div>
+              <div class="v2-grid-sidebar">
+                <div class="v2-bento-card">
+                  <h3 class="v2-bento-title">Preview &amp; OCR Settings</h3>
+                  <div class="ocr-preview-stage" style="margin-bottom:10px;">
+                    <img id="ocr-preview-img" alt="OCR preview">
+                  </div>
+                  <div class="v2-row" style="margin-bottom:10px;">
+                    <button id="ocr-rot-left" type="button" class="btn btn-secondary btn-sm">↺ Rotate Left</button>
+                    <button id="ocr-rot-right" type="button" class="btn btn-secondary btn-sm">↻ Rotate Right</button>
+                  </div>
+                  <div id="ocr-pdf-pages-wrap" class="v2-field hidden">
+                    <label class="v2-label" for="ocr-pdf-pages">PDF Pages (optional)</label>
+                    <input id="ocr-pdf-pages" type="text" class="form-control" placeholder="All pages (e.g. 1-3, 5)">
+                  </div>
+                  <div class="v2-field">
+                    <label class="v2-label" for="ocr-lang">OCR Language</label>
+                    <select id="ocr-lang" class="form-control">
+                      <option value="eng">English (eng)</option>
+                      <option value="ben">Bengali (ben)</option>
+                      <option value="hin">Hindi (hin)</option>
+                    </select>
+                    <span class="v2-hint">Models are hosted locally in Veltora and load only when you click Start OCR.</span>
+                  </div>
+                  <div class="v2-row" style="margin-top:12px;">
+                    <button id="ocr-start-btn" type="button" class="btn btn-primary" style="flex:1;">Start OCR</button>
+                    <button id="ocr-cancel-btn" type="button" class="btn btn-ghost hidden">Cancel</button>
+                  </div>
+                  <div id="ocr-progress-wrap" class="hidden" style="margin-top:12px;">
+                    <div class="v2-row-between" style="font-size:0.8rem;margin-bottom:5px;">
+                      <span id="ocr-progress-text">Running OCR...</span>
+                      <strong id="ocr-progress-pct">0%</strong>
+                    </div>
+                    <div class="ocr-progress-track"><div id="ocr-progress-fill" class="ocr-progress-fill"></div></div>
+                  </div>
+                </div>
+                <div class="v2-bento-card">
+                  <h3 class="v2-bento-title">Extracted Text Editor</h3>
+                  <div id="ocr-status" class="v2-status-box" style="margin-bottom:10px;">Upload images or a scanned PDF to extract editable text.</div>
+                  <textarea id="ocr-output" class="v2-code-area" placeholder="Recognized text will appear here..."></textarea>
+                  <div class="v2-row" style="margin-top:10px;">
+                    <button id="ocr-copy-btn" type="button" class="btn btn-primary">Copy Text</button>
+                    <button id="ocr-dl-txt" type="button" class="btn btn-success">Download .TXT</button>
+                    <button id="ocr-dl-docx" type="button" class="btn btn-secondary">Download .DOCX</button>
+                    <button id="ocr-clear-btn" type="button" class="btn btn-ghost">Clear</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-photo-signature-resizer" class="tool-workspace-container hidden">
+          <div class="v2-tool-wrap">
+            <div class="v2-privacy-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Photos and signatures are resized &amp; compressed locally in your browser. Zero uploads.</span>
+            </div>
+            <div id="psr-empty-state" class="empty-drop-state">
+              <div id="psr-dropzone" class="tool-dropzone">
+                <div class="dropzone-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+                <h3 class="dropzone-title">Upload Photo or Signature</h3>
+                <p class="dropzone-desc">Supports JPG, JPEG, PNG, and WebP with exact px/mm/in &amp; target KB optimization</p>
+                <button id="psr-browse-btn" type="button" class="btn btn-primary">Choose Image</button>
+                <input type="file" id="psr-file-input" class="hidden" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+              </div>
+            </div>
+            <div id="psr-workspace" class="hidden v2-grid-sidebar">
+              <div class="v2-bento-card">
+                <h3 class="v2-bento-title">Size &amp; KB Settings</h3>
+                <div class="v2-field">
+                  <label class="v2-label">Presets</label>
+                  <div class="v2-segmented">
+                    <button type="button" class="v2-seg-btn psr-preset-btn active" data-preset="passport">Passport</button>
+                    <button type="button" class="v2-seg-btn psr-preset-btn" data-preset="govt">Govt Photo</button>
+                    <button type="button" class="v2-seg-btn psr-preset-btn" data-preset="signature">Signature</button>
+                    <button type="button" class="v2-seg-btn psr-preset-btn" data-preset="custom">Custom</button>
+                  </div>
+                </div>
+                <div class="v2-grid-2" style="gap:8px;">
+                  <div class="v2-field"><label class="v2-label" for="psr-width">Width</label><input id="psr-width" type="number" class="form-control" value="35" step="any"></div>
+                  <div class="v2-field"><label class="v2-label" for="psr-height">Height</label><input id="psr-height" type="number" class="form-control" value="45" step="any"></div>
+                </div>
+                <div class="v2-grid-2" style="gap:8px;">
+                  <div class="v2-field"><label class="v2-label" for="psr-unit">Unit</label><select id="psr-unit" class="form-control"><option value="mm">mm</option><option value="px">px</option><option value="in">inch</option></select></div>
+                  <div class="v2-field"><label class="v2-label" for="psr-dpi">DPI</label><select id="psr-dpi" class="form-control"><option value="150">150 DPI</option><option value="200">200 DPI</option><option value="300" selected>300 DPI</option></select></div>
+                </div>
+                <div class="v2-field">
+                  <label class="v2-label" for="psr-fit-mode">Fit / Crop Mode</label>
+                  <select id="psr-fit-mode" class="form-control">
+                    <option value="cover">Cover (Crop to fill exact ratio)</option>
+                    <option value="contain">Contain (Fit with background)</option>
+                    <option value="stretch">Stretch exact dimensions</option>
+                  </select>
+                </div>
+                <label class="v2-row" style="font-size:0.82rem;margin-bottom:10px;cursor:pointer;"><input type="checkbox" id="psr-lock-ratio"> Lock original aspect ratio</label>
+                <div class="v2-grid-2" style="gap:8px;">
+                  <div class="v2-field"><label class="v2-label" for="psr-format">Format</label><select id="psr-format" class="form-control"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+                  <div class="v2-field"><label class="v2-label" for="psr-target-kb">Max Target (KB)</label><input id="psr-target-kb" type="number" class="form-control" value="50" min="0"></div>
+                </div>
+                <div class="v2-field">
+                  <label class="v2-label">Manual Quality (<span id="psr-quality-val">90%</span>) — used when Target KB is 0</label>
+                  <input id="psr-quality" type="range" class="form-range" min="15" max="100" value="90">
+                </div>
+                <div class="v2-row" style="margin-bottom:12px;">
+                  <label class="v2-label" for="psr-bg-color" style="margin:0;">Background:</label>
+                  <input id="psr-bg-color" type="color" value="#FFFFFF">
+                  <label style="font-size:0.78rem;display:flex;align-items:center;gap:5px;"><input id="psr-bg-transparent" type="checkbox"> Transparent (PNG)</label>
+                </div>
+                <button id="psr-process-btn" type="button" class="btn btn-primary" style="width:100%;margin-bottom:8px;">Apply Resize &amp; Optimize</button>
+                <div class="v2-row">
+                  <button id="psr-replace-btn" type="button" class="btn btn-secondary btn-sm" style="flex:1;">Replace</button>
+                  <button id="psr-reset-btn" type="button" class="btn btn-ghost btn-sm" style="flex:1;">Reset</button>
+                </div>
+              </div>
+              <div class="v2-bento-card">
+                <h3 class="v2-bento-title">Before &amp; After Preview</h3>
+                <div id="psr-status" class="v2-status-box" style="margin-bottom:12px;">Upload a photo or signature to begin.</div>
+                <div class="psr-compare">
+                  <div>
+                    <div class="v2-label" style="margin-bottom:6px;">Original</div>
+                    <div class="psr-preview-box"><img id="psr-orig-img" alt="Original image"></div>
+                    <div class="psr-metrics">
+                      <span id="psr-orig-dims" class="badge badge-neutral">-</span>
+                      <span id="psr-orig-size" class="badge badge-neutral">-</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="v2-label" style="margin-bottom:6px;">Processed Output</div>
+                    <div class="psr-preview-box"><img id="psr-out-img" alt="Resized output"></div>
+                    <div class="psr-metrics">
+                      <span id="psr-out-dims" class="badge badge-info">-</span>
+                      <span id="psr-out-size" class="badge badge-success">-</span>
+                      <span id="psr-out-fmt" class="badge badge-neutral">-</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="v2-row" style="margin-top:14px;">
+                  <button id="psr-download-btn" type="button" class="btn btn-primary btn-lg" disabled style="flex:1;">Download Processed Image</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-json-formatter" class="tool-workspace-container hidden">
+          <div class="v2-tool-wrap">
+            <div class="v2-bento-card">
+              <div class="v2-row-between" style="margin-bottom:10px;">
+                <div class="v2-row">
+                  <button id="jf-format-btn" type="button" class="btn btn-primary btn-sm">Format / Pretty Print</button>
+                  <button id="jf-minify-btn" type="button" class="btn btn-secondary btn-sm">Minify</button>
+                  <button id="jf-validate-btn" type="button" class="btn btn-secondary btn-sm">Validate</button>
+                  <button id="jf-sample-btn" type="button" class="btn btn-ghost btn-sm">Sample</button>
+                </div>
+                <div class="v2-row">
+                  <div class="v2-segmented">
+                    <button type="button" class="v2-seg-btn jf-indent-btn active" data-indent="2">2 Spaces</button>
+                    <button type="button" class="v2-seg-btn jf-indent-btn" data-indent="4">4 Spaces</button>
+                    <button type="button" class="v2-seg-btn jf-indent-btn" data-indent="tab">Tabs</button>
+                  </div>
+                  <button id="jf-upload-btn" type="button" class="btn btn-secondary btn-sm">Upload .JSON</button>
+                  <input type="file" id="jf-file-input" class="hidden" accept=".json,application/json,text/plain">
+                </div>
+              </div>
+              <div id="jf-status" class="v2-status-box" style="margin-bottom:10px;">Paste JSON or upload a .json file to validate and format.</div>
+              <div class="v2-grid-2">
+                <div class="v2-field">
+                  <label class="v2-label" for="jf-input">JSON Input</label>
+                  <textarea id="jf-input" class="v2-code-area" spellcheck="false" placeholder='{"hello": "বাংলা & English"}'></textarea>
+                </div>
+                <div class="v2-field">
+                  <label class="v2-label" for="jf-output">Formatted Output</label>
+                  <textarea id="jf-output" class="v2-code-area" spellcheck="false" readonly placeholder="Formatted output appears here..."></textarea>
+                </div>
+              </div>
+              <div class="v2-row-between" style="margin-top:10px;">
+                <div class="v2-row">
+                  <span id="jf-stat-in" class="badge badge-neutral">0 in</span>
+                  <span id="jf-stat-out" class="badge badge-neutral">0 out</span>
+                  <span id="jf-stat-keys" class="badge badge-info">0 keys</span>
+                  <span id="jf-stat-depth" class="badge badge-neutral">depth 0</span>
+                </div>
+                <div class="v2-row">
+                  <button id="jf-copy-btn" type="button" class="btn btn-primary btn-sm">Copy Output</button>
+                  <button id="jf-download-btn" type="button" class="btn btn-success btn-sm">Download .JSON</button>
+                  <button id="jf-clear-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+                  <button id="jf-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-color-palette-generator" class="tool-workspace-container hidden">
+          <div class="v2-tool-wrap">
+            <div class="v2-bento-card">
+              <div class="v2-row-between" style="margin-bottom:12px;">
+                <div class="v2-row">
+                  <input id="cpg-base-color" type="color" value="#A6331B" aria-label="Base color">
+                  <input id="cpg-base-hex" type="text" class="form-control" value="#A6331B" style="width:110px;font-family:var(--font-mono);">
+                  <select id="cpg-harmony" class="form-control" style="width:auto;">
+                    <option value="analogous">Analogous</option>
+                    <option value="monochromatic">Monochromatic</option>
+                    <option value="complementary">Complementary</option>
+                    <option value="triadic">Triadic</option>
+                    <option value="tetradic">Tetradic</option>
+                    <option value="random">Random</option>
+                  </select>
+                  <button id="cpg-generate-btn" type="button" class="btn btn-primary btn-sm">Generate</button>
+                  <button id="cpg-random-btn" type="button" class="btn btn-secondary btn-sm">Random</button>
+                  <button id="cpg-add-btn" type="button" class="btn btn-ghost btn-sm">+ Add Color</button>
+                </div>
+                <div class="v2-row">
+                  <button id="cpg-img-btn" type="button" class="btn btn-secondary btn-sm">Extract From Image</button>
+                  <input id="cpg-img-input" type="file" class="hidden" accept="image/*">
+                  <button id="cpg-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+                </div>
+              </div>
+              <div id="cpg-status" class="v2-status-box" style="margin-bottom:12px;">Pick a base color, choose a harmony rule, or upload an image to extract dominant colors.</div>
+              <div id="cpg-swatches" class="cpg-swatches"></div>
+              <div class="v2-row" style="margin-top:14px;">
+                <button id="cpg-copy-all-btn" type="button" class="btn btn-primary btn-sm">Copy All HEX</button>
+                <button id="cpg-export-css-btn" type="button" class="btn btn-secondary btn-sm">Export CSS</button>
+                <button id="cpg-export-json-btn" type="button" class="btn btn-secondary btn-sm">Export JSON</button>
+                <button id="cpg-export-png-btn" type="button" class="btn btn-success btn-sm">Export PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-invoice-generator" class="tool-workspace-container hidden">
+          <div class="v2-tool-wrap">
+            <div class="v2-privacy-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Invoices calculate &amp; export directly in your browser. Drafts save only on your device if you click Save Draft.</span>
+            </div>
+            <div class="v2-grid-2">
+              <div class="v2-bento-card" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="v2-row-between">
+                  <h3 class="v2-bento-title" style="margin:0;">Invoice Details</h3>
+                  <div class="v2-row">
+                    <button id="inv-save-draft-btn" type="button" class="btn btn-secondary btn-sm">Save Draft</button>
+                    <button id="inv-clear-draft-btn" type="button" class="btn btn-ghost btn-sm">Clear Draft</button>
+                    <button id="inv-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+                  </div>
+                </div>
+                <div class="v2-grid-2" style="gap:8px;">
+                  <div class="v2-field"><label class="v2-label">Business Name</label><input id="inv-biz-name" class="form-control" placeholder="Veltora Studio"></div>
+                  <div class="v2-field"><label class="v2-label">Business GSTIN (optional)</label><input id="inv-biz-gstin" class="form-control" placeholder="22AAAAA0000A1Z5"></div>
+                  <div class="v2-field"><label class="v2-label">Business Email</label><input id="inv-biz-email" class="form-control" placeholder="hello@example.com"></div>
+                  <div class="v2-field"><label class="v2-label">Business Phone</label><input id="inv-biz-phone" class="form-control" placeholder="+91 98765 43210"></div>
+                </div>
+                <div class="v2-field"><label class="v2-label">Business Address</label><textarea id="inv-biz-addr" class="form-control" rows="2" placeholder="Street, City, State, PIN"></textarea></div>
+                <div class="v2-row">
+                  <button id="inv-logo-btn" type="button" class="btn btn-secondary btn-sm">Upload Logo</button>
+                  <button id="inv-logo-clear" type="button" class="btn btn-ghost btn-sm">Remove Logo</button>
+                  <input id="inv-logo-input" type="file" class="hidden" accept="image/*">
+                </div>
+                <hr style="border:none;border-top:1px solid var(--border-color);margin:4px 0;">
+                <div class="v2-grid-2" style="gap:8px;">
+                  <div class="v2-field"><label class="v2-label">Customer Name</label><input id="inv-cust-name" class="form-control" placeholder="Client Name"></div>
+                  <div class="v2-field"><label class="v2-label">Customer GSTIN (optional)</label><input id="inv-cust-gstin" class="form-control" placeholder="Optional"></div>
+                  <div class="v2-field"><label class="v2-label">Customer Email</label><input id="inv-cust-email" class="form-control"></div>
+                  <div class="v2-field"><label class="v2-label">Customer Phone</label><input id="inv-cust-phone" class="form-control"></div>
+                </div>
+                <div class="v2-field"><label class="v2-label">Customer Address</label><textarea id="inv-cust-addr" class="form-control" rows="2"></textarea></div>
+                <div class="v2-grid-2" style="gap:8px;">
+                  <div class="v2-field"><label class="v2-label">Invoice #</label><input id="inv-number" class="form-control" value="INV-001"></div>
+                  <div class="v2-field"><label class="v2-label">Currency</label><select id="inv-currency" class="form-control"><option value="INR" selected>INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+                  <div class="v2-field"><label class="v2-label">Invoice Date</label><input id="inv-date" type="date" class="form-control"></div>
+                  <div class="v2-field"><label class="v2-label">Due Date</label><input id="inv-due-date" type="date" class="form-control"></div>
+                  <div class="v2-field"><label class="v2-label">GST Mode</label><select id="inv-gst-mode" class="form-control"><option value="cgst_sgst" selected>CGST + SGST (Split 50/50)</option><option value="igst">IGST</option><option value="none">No GST</option></select></div>
+                  <div class="v2-field"><label class="v2-label">Overall Discount (Amount)</label><input id="inv-overall-discount" type="number" class="form-control" value="0" min="0" step="0.01"></div>
+                </div>
+                <div>
+                  <div class="v2-row-between" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Line Items</strong><button id="inv-add-item-btn" type="button" class="btn btn-secondary btn-sm">+ Add Item</button></div>
+                  <div class="inv-table-scroll">
+                    <table class="inv-items-table">
+                      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Disc%</th><th>Tax%</th><th></th></tr></thead>
+                      <tbody id="inv-items-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="v2-field"><label class="v2-label">Payment Terms</label><input id="inv-terms" class="form-control" placeholder="Due within 14 days"></div>
+                <div class="v2-field"><label class="v2-label">Notes</label><textarea id="inv-notes" class="form-control" rows="2" placeholder="Thank you for your business!"></textarea></div>
+              </div>
+              <div class="v2-bento-card" style="display:flex;flex-direction:column;gap:12px;">
+                <h3 class="v2-bento-title" style="margin:0;">Live Invoice Preview</h3>
+                <div id="inv-live-paper" class="inv-paper"></div>
+                <div class="v2-row">
+                  <button id="inv-pdf-btn" type="button" class="btn btn-primary btn-lg" style="flex:1;">Download PDF</button>
+                  <button id="inv-print-btn" type="button" class="btn btn-secondary btn-lg">Print</button>
+                  <button id="inv-json-btn" type="button" class="btn btn-ghost">JSON</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-pdf-to-word" class="tool-workspace-container hidden">
+          <div class="p2w-privacy-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Your files are processed directly in your browser. No documents are uploaded to our servers.</span>
+          </div>
+
+          <div id="p2w-empty-state" class="empty-drop-state">
+            <div id="p2w-dropzone" class="tool-dropzone">
+              <div class="dropzone-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2l1.5 5 1.5-5 1.5 5 1.5-5"/></svg>
+              </div>
+              <h3 class="dropzone-title">Upload PDF to Convert to Word</h3>
+              <p class="dropzone-desc">Supports normal text PDFs, scanned image PDFs (local OCR), and mixed documents</p>
+              <button id="p2w-browse-btn" type="button" class="btn btn-primary">Browse PDF File</button>
+              <input type="file" id="p2w-file-input" class="hidden" accept=".pdf,application/pdf">
+            </div>
+          </div>
+
+          <div id="p2w-workspace" class="workspace-body hidden">
+            <div class="p2w-stepper" aria-label="Conversion workflow steps">
+              <div id="p2w-step-1" class="p2w-step done"><span class="p2w-step-num">1</span><span>Upload PDF</span></div>
+              <div id="p2w-step-2" class="p2w-step active"><span class="p2w-step-num">2</span><span>Detect &amp; Settings</span></div>
+              <div id="p2w-step-3" class="p2w-step"><span class="p2w-step-num">3</span><span>Extract / OCR</span></div>
+              <div id="p2w-step-4" class="p2w-step"><span class="p2w-step-num">4</span><span>Edit &amp; Download</span></div>
+            </div>
+
+            <div class="p2w-file-bar">
+              <div class="p2w-file-meta">
+                <div class="p2w-thumb-wrap" id="p2w-thumb-wrap">
+                  <img id="p2w-thumb-img" class="p2w-thumb-img hidden" alt="PDF page 1 preview">
+                  <div class="p2w-file-icon" id="p2w-file-icon-fallback" style="width:100%;height:100%;border-radius:0;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  </div>
+                </div>
+                <div class="p2w-file-text">
+                  <div id="p2w-filename" class="p2w-filename">document.pdf</div>
+                  <div class="p2w-file-pills">
+                    <span id="p2w-file-size" class="badge badge-neutral">0 KB</span>
+                    <span id="p2w-file-pages" class="badge badge-info">-</span>
+                  </div>
+                </div>
+              </div>
+              <div class="p2w-file-actions">
+                <button id="p2w-replace-btn" type="button" class="btn btn-secondary btn-sm">Replace PDF</button>
+                <button id="p2w-remove-btn" type="button" class="btn btn-ghost btn-sm">Remove</button>
+              </div>
+            </div>
+
+            <div id="p2w-error-banner" class="p2w-error-banner hidden" role="alert"></div>
+
+            <div class="p2w-modes-section">
+              <h3 class="p2w-modes-heading">Choose Conversion Mode</h3>
+              <div class="p2w-modes-grid" role="radiogroup" aria-label="Conversion mode">
+                <button type="button" id="p2w-cmode-editable" class="p2w-mode-card active" data-cmode="editable" role="radio" aria-checked="true">
+                  <div class="p2w-mode-top">
+                    <span class="p2w-mode-title">Editable Word</span>
+                    <span class="badge badge-success">Editable Text</span>
+                  </div>
+                  <p class="p2w-mode-desc">Extracts genuine Word paragraphs and headings using PDF text layer or local OCR.</p>
+                  <div class="p2w-mode-meta">
+                    <span><strong>Gets:</strong> Editable .docx &amp; .txt</span>
+                    <span><strong>Limit:</strong> Complex layout may shift</span>
+                  </div>
+                </button>
+
+                <button type="button" id="p2w-cmode-original" class="p2w-mode-card" data-cmode="original" role="radio" aria-checked="false">
+                  <div class="p2w-mode-top">
+                    <span class="p2w-mode-title">Original Layout</span>
+                    <span class="badge badge-info">Visual Match</span>
+                  </div>
+                  <p class="p2w-mode-desc">Renders every PDF page as a high-res image inside Word, keeping exact dimensions.</p>
+                  <div class="p2w-mode-meta">
+                    <span><strong>Gets:</strong> Exact visual appearance</span>
+                    <span><strong>Limit:</strong> Text inside image is not editable</span>
+                  </div>
+                </button>
+
+                <button type="button" id="p2w-cmode-hybrid" class="p2w-mode-card" data-cmode="hybrid" role="radio" aria-checked="false">
+                  <div class="p2w-mode-top">
+                    <span class="p2w-mode-title">Hybrid Word</span>
+                    <span class="badge badge-warning">Experimental</span>
+                  </div>
+                  <p class="p2w-mode-desc">Keeps original page image behind positioned OCR text, or companion editable page.</p>
+                  <div class="p2w-mode-meta">
+                    <span><strong>Gets:</strong> Visual look + editable OCR</span>
+                    <span><strong>Limit:</strong> Alignment varies on complex scans</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div id="p2w-progress-card" class="p2w-progress-card hidden" aria-live="polite">
+              <div class="p2w-progress-top">
+                <span id="p2w-progress-status" class="p2w-progress-status">Analyzing PDF...</span>
+                <span id="p2w-progress-pct" class="p2w-progress-pct">0%</span>
+              </div>
+              <div class="p2w-progress-track">
+                <div id="p2w-progress-fill" class="p2w-progress-fill"></div>
+              </div>
+              <div class="p2w-progress-sub">
+                <span id="p2w-progress-detail">Preparing local processing</span>
+                <button id="p2w-cancel-btn" type="button" class="btn btn-ghost btn-sm">Cancel</button>
+              </div>
+            </div>
+
+            <div class="p2w-grid">
+              <div class="panel-card">
+                <h3 class="panel-title">Conversion Settings</h3>
+
+                <div class="p2w-detect-box">
+                  <div class="p2w-detect-header">
+                    <span id="p2w-detect-title" class="p2w-detect-title">Upload a PDF to analyze</span>
+                    <span id="p2w-detect-badge" class="badge badge-neutral">Waiting</span>
+                  </div>
+                  <p id="p2w-detect-desc" class="p2w-detect-desc">Automatically detects normal text, scanned images, or mixed PDFs.</p>
+                </div>
+
+                <div class="p2w-settings-group" id="p2w-ocr-mode-group">
+                  <label class="p2w-label">Text Detection Mode</label>
+                  <div class="p2w-segmented">
+                    <button id="p2w-mode-auto" type="button" class="p2w-seg-btn active">Auto Detect</button>
+                    <button id="p2w-mode-ocr" type="button" class="p2w-seg-btn">Force OCR</button>
+                  </div>
+                </div>
+
+                <div class="p2w-settings-group" id="p2w-ocr-lang-group">
+                  <label class="p2w-label" for="p2w-ocr-lang">OCR Language</label>
+                  <select id="p2w-ocr-lang" class="form-control">
+                    <option value="eng">English (eng)</option>
+                    <option value="ben">Bengali (ben)</option>
+                    <option value="hin">Hindi (hin)</option>
+                  </select>
+                  <div id="p2w-ocr-lang-note" class="p2w-note">Text-based pages are extracted directly without running OCR.</div>
+                </div>
+
+                <div class="p2w-settings-group hidden" id="p2w-img-quality-group">
+                  <label class="p2w-label" for="p2w-img-quality">Page Image Quality</label>
+                  <select id="p2w-img-quality" class="form-control">
+                    <option value="1.5">Standard (~110 DPI — smaller file)</option>
+                    <option value="2.0" selected>High (~150 DPI — recommended)</option>
+                    <option value="2.6">Ultra (~190 DPI — crisp print)</option>
+                  </select>
+                </div>
+
+                <div class="p2w-settings-group">
+                  <div class="p2w-two-col-mini">
+                    <div>
+                      <label class="p2w-label" for="p2w-page-range">Page Range</label>
+                      <input type="text" id="p2w-page-range" class="form-control" placeholder="All (e.g. 1-3, 5)">
+                    </div>
+                    <div>
+                      <label class="p2w-label" for="p2w-orientation">Orientation</label>
+                      <select id="p2w-orientation" class="form-control">
+                        <option value="auto" selected>Original</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="landscape">Landscape</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p2w-settings-group" id="p2w-struct-group">
+                  <label class="p2w-label">Document Structure</label>
+                  <div class="p2w-checks">
+                    <label class="p2w-check-row"><input type="checkbox" id="p2w-opt-page-breaks" checked> Preserve page breaks</label>
+                    <label class="p2w-check-row"><input type="checkbox" id="p2w-opt-paragraphs" checked> Keep paragraphs separated</label>
+                    <label class="p2w-check-row"><input type="checkbox" id="p2w-opt-formatting" checked> Maintain basic heading formatting</label>
+                  </div>
+                </div>
+
+                <button id="p2w-convert-btn" type="button" class="btn btn-primary btn-lg" style="width: 100%;">Convert PDF to Word</button>
+
+                <div class="p2w-note warning" id="p2w-mode-caveat">
+                  Editable Word prioritizes genuine editable text over pixel-perfect layout cloning. Handwritten scans may produce imperfect OCR text.
+                </div>
+              </div>
+
+              <div class="panel-card p2w-editor-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <h3 class="panel-title" style="margin: 0;">Editable Text Preview</h3>
+                  <div class="p2w-stats">
+                    <span id="p2w-stat-pages" class="badge badge-neutral">0 pages</span>
+                    <span id="p2w-stat-words" class="badge badge-info">0 words</span>
+                    <span id="p2w-stat-chars" class="badge badge-neutral">0 chars</span>
+                  </div>
+                </div>
+
+                <div id="p2w-empty-preview" class="p2w-empty-preview">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                  <strong style="color: var(--text-primary); margin-bottom: 4px;">Ready to Extract</strong>
+                  <span style="font-size: 0.85rem; max-width: 340px;">Review your detected PDF type and click <strong>Extract Text for Word</strong> to generate editable text you can refine before downloading.</span>
+                </div>
+
+                <div id="p2w-editor-wrap" class="p2w-editor-wrap hidden">
+                  <div id="p2w-warnings-box" class="p2w-warning-box hidden" role="status"></div>
+
+                  <div class="p2w-page-nav">
+                    <div class="p2w-page-nav-left">
+                      <button id="p2w-view-all-btn" type="button" class="btn btn-secondary btn-sm active">All Pages</button>
+                      <button id="p2w-view-page-btn" type="button" class="btn btn-secondary btn-sm">Page View</button>
+                      <span id="p2w-page-source-badge" class="badge badge-neutral">Direct Text</span>
+                    </div>
+                    <div class="p2w-page-nav-right">
+                      <button id="p2w-prev-page-btn" type="button" class="btn btn-ghost btn-sm">&larr; Prev</button>
+                      <span id="p2w-page-indicator" class="p2w-page-indicator">Page 1 / 1</span>
+                      <button id="p2w-next-page-btn" type="button" class="btn btn-ghost btn-sm">Next &rarr;</button>
+                    </div>
+                  </div>
+
+                  <div id="p2w-visual-preview" class="p2w-visual-preview hidden">
+                    <img id="p2w-visual-img" class="p2w-visual-img" alt="Rendered PDF page preview">
+                    <span id="p2w-visual-caption" class="p2w-visual-caption">Page 1 visual image</span>
+                  </div>
+
+                  <div id="p2w-text-editor-section" style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="p2w-editor-toolbar">
+                      <div class="p2w-tool-btns">
+                        <button id="p2w-undo-btn" type="button" class="btn btn-ghost btn-sm" disabled>Undo</button>
+                        <button id="p2w-redo-btn" type="button" class="btn btn-ghost btn-sm" disabled>Redo</button>
+                        <button id="p2w-select-all-btn" type="button" class="btn btn-ghost btn-sm">Select All</button>
+                        <button id="p2w-clear-text-btn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+                        <button id="p2w-restore-btn" type="button" class="btn btn-ghost btn-sm">Restore Original</button>
+                      </div>
+                    </div>
+
+                    <textarea id="p2w-textarea" class="p2w-textarea" placeholder="Extracted text will appear here. You can fix typos or OCR mistakes before downloading..."></textarea>
+                  </div>
+
+                  <div class="p2w-export-bar">
+                    <button id="p2w-download-docx-btn" type="button" class="btn btn-primary btn-lg">Download Word (.docx)</button>
+                    <button id="p2w-download-txt-btn" type="button" class="btn btn-success btn-lg">Download .TXT</button>
+                    <button id="p2w-new-doc-btn" type="button" class="btn btn-ghost">New Document</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6563,27 +6997,12 @@
     </div>
   </footer>
 
-  <div id="i2p-editor-modal" class="modal-container i2p-modal-wide hidden" role="dialog" aria-modal="true">
+  <div id="i2p-editor-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="i2p-editor-filename">
     <div class="modal-backdrop"></div>
-    <div class="modal-card i2p-editor-card">
-      <div class="modal-header">
-        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <h3 class="modal-title" style="margin-bottom: 0;">
-            <svg style="width: 22px; height: 22px; color: var(--color-primary-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-            </svg>
-            <span>Edit Image</span>
-          </h3>
-          <span id="i2p-editor-filename" class="i2p-editor-file-badge">image.jpg</span>
-          <span id="i2p-editor-dims" class="badge badge-neutral">1920 × 1080 px</span>
-        </div>
-        <div class="i2p-editor-page-nav" style="display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 14px;">
-          <button type="button" id="i2p-editor-prev-btn" class="btn btn-xs btn-secondary" title="Previous Page">◀ Prev Page</button>
-          <span id="i2p-editor-page-info" class="badge badge-info" style="font-size: 0.82rem; font-weight: 700;">Page 1 of 1</span>
-          <button type="button" id="i2p-editor-next-btn" class="btn btn-xs btn-secondary" title="Next Page">Next Page ▶</button>
-        </div>
-        <button type="button" id="i2p-editor-close-btn" class="modal-close-btn" aria-label="Close modal" title="Close">
+    <div class="modal-card i2p-minimal-card">
+      <div class="modal-header i2p-minimal-head">
+        <span id="i2p-editor-filename" class="i2p-minimal-filename">image.jpg</span>
+        <button type="button" id="i2p-editor-close-btn" class="modal-close-btn" aria-label="Close" title="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -6591,73 +7010,528 @@
         </button>
       </div>
 
-      <div class="modal-body i2p-editor-body">
-
-        <div class="i2p-editor-stage" style="position: relative;">
-          <div class="i2p-canvas-container" style="position: relative;">
+      <div class="modal-body i2p-minimal-body">
+        <!-- Clean Image Preview with draggable/resizable signature overlay -->
+        <div class="i2p-minimal-stage">
+          <div id="i2p-ed-img-wrap" class="i2p-ed-img-wrap">
             <canvas id="i2p-editor-canvas" class="i2p-editor-canvas"></canvas>
-            <div id="i2p-editor-magnifier" class="crop-live-magnifier hidden">
-              <canvas id="i2p-editor-magnifier-canvas" width="140" height="140"></canvas>
-              <div class="magnifier-crosshair">
-                <div class="crosshair-h"></div>
-                <div class="crosshair-v"></div>
-                <div class="crosshair-center-dot"></div>
-              </div>
+            <div id="i2p-ed-sig-drag-box" class="i2p-ed-sig-drag-box hidden" title="Drag to move signature">
+              <img id="i2p-ed-sig-drag-img" alt="Signature" draggable="false">
+              <button type="button" id="i2p-ed-sig-x-btn" class="i2p-ed-sig-x-btn" title="Remove signature">&times;</button>
+              <div id="i2p-ed-sig-resize-handle" class="i2p-ed-sig-resize-handle" title="Drag to resize"></div>
             </div>
           </div>
         </div>
 
-        <div class="i2p-editor-sidebar">
+        <!-- Strictly Two Contextual Options: Filters | Add Signature -->
+        <div class="i2p-ed-tabs i2p-minimal-tabs" role="tablist">
+          <button type="button" class="i2p-ed-tab active" data-ed-tab="filters" role="tab" aria-selected="true">Filters</button>
+          <button type="button" class="i2p-ed-tab" data-ed-tab="signature" role="tab" aria-selected="false">Add Signature</button>
+        </div>
 
-          <div class="i2p-editor-section">
-            <h4 class="i2p-section-title">Transform &amp; Crop</h4>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-              <button type="button" id="i2p-crop-toggle-btn" class="btn btn-sm btn-secondary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; margin-right: 4px;"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg>
-                Crop Image
-              </button>
-              <button type="button" id="i2p-rotate-cw" class="btn-icon" title="Rotate 90° Clockwise">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
-              </button>
-              <button type="button" id="i2p-rotate-ccw" class="btn-icon" title="Rotate 90° Counter-Clockwise">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; transform: scaleX(-1);"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
-              </button>
-              <button type="button" id="i2p-flip-h" class="btn-icon" title="Flip Horizontal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><polyline points="8 6 3 12 8 18"></polyline><polyline points="16 6 21 12 16 18"></polyline><line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="2 2"></line></svg>
-              </button>
-              <button type="button" id="i2p-flip-v" class="btn-icon" title="Flip Vertical">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; transform: rotate(90deg);"><polyline points="8 6 3 12 8 18"></polyline><polyline points="16 6 21 12 16 18"></polyline><line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="2 2"></line></svg>
-              </button>
+        <!-- Panel 1: 5 Filter Presets Only -->
+        <div id="i2p-ed-panel-filters" class="i2p-ed-panel" role="tabpanel">
+          <div id="i2p-filter-cards-row" class="i2p-minimal-filter-row"></div>
+        </div>
+
+        <!-- Panel 2: Compact Signature Controls -->
+        <div id="i2p-ed-panel-signature" class="i2p-ed-panel hidden" role="tabpanel">
+          <div class="i2p-minimal-sig-top">
+            <div class="i2p-sig-subtabs" style="margin-bottom: 0;">
+              <button type="button" class="i2p-sig-subtab active" data-sig-mode="draw">Draw</button>
+              <button type="button" class="i2p-sig-subtab" data-sig-mode="upload">Upload</button>
             </div>
-
-            <div id="i2p-crop-controls-panel" class="i2p-crop-panel hidden">
-              <div class="form-label" style="font-size: 0.8rem; margin-bottom: 6px;">Crop Aspect Ratio:</div>
-              <div class="i2p-ratio-group">
-                <button type="button" class="i2p-crop-ratio-btn active" data-ratio="free">Free</button>
-                <button type="button" class="i2p-crop-ratio-btn" data-ratio="1:1">1:1</button>
-                <button type="button" class="i2p-crop-ratio-btn" data-ratio="4:3">4:3</button>
-                <button type="button" class="i2p-crop-ratio-btn" data-ratio="16:9">16:9</button>
-                <button type="button" class="i2p-crop-ratio-btn" data-ratio="a4">A4</button>
-              </div>
-              <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button type="button" id="i2p-reset-crop-btn" class="btn btn-xs btn-secondary">Reset Crop</button>
-                <button type="button" id="i2p-cancel-crop-btn" class="btn btn-xs btn-ghost">Close Crop Box</button>
-              </div>
+            <div id="i2p-ed-sig-draw-tools" style="display: inline-flex; align-items: center; gap: 6px;">
+              <button type="button" id="i2p-ed-sig-clear-btn" class="btn btn-xs btn-ghost">Clear</button>
             </div>
           </div>
 
-          <div class="i2p-editor-section" style="margin-bottom: 0;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-              <h4 class="i2p-section-title" style="margin-bottom: 0;">Filter Presets</h4>
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Non-destructive</span>
+          <div id="i2p-ed-sig-draw-box">
+            <div class="i2p-sig-pad-wrap">
+              <canvas id="i2p-ed-sig-canvas" class="i2p-sig-canvas" width="420" height="110"></canvas>
             </div>
-            <div id="i2p-filter-cards-row" class="i2p-filter-cards-row">
+          </div>
 
+          <div id="i2p-ed-sig-upload-box" class="i2p-sig-upload-box hidden">
+            <button type="button" id="i2p-ed-sig-browse-btn" class="btn btn-sm btn-secondary">Upload Signature (PNG / JPG)</button>
+            <input type="file" id="i2p-ed-sig-file-input" class="hidden" accept="image/png,image/jpeg,image/webp">
+            <label class="i2p-sig-check">
+              <input type="checkbox" id="i2p-ed-sig-remove-bg" checked>
+              <span>Remove white background</span>
+            </label>
+            <span id="i2p-ed-sig-upload-name" style="font-size: 0.74rem; color: var(--text-muted);">No file selected</span>
+          </div>
+
+          <div class="i2p-minimal-sig-actions">
+            <button type="button" id="i2p-ed-sig-apply-btn" class="btn btn-sm btn-primary">Place on Image</button>
+            <button type="button" id="i2p-ed-sig-remove-btn" class="btn btn-sm btn-ghost">Remove</button>
+          </div>
+          <p id="i2p-ed-sig-hint" class="i2p-minimal-sig-hint hidden">Drag the signature on the image to move, or pull the corner to resize.</p>
+        </div>
+
+        <!-- Hidden legacy anchor nodes inside modal -->
+        <div class="hidden" aria-hidden="true">
+          <span id="i2p-editor-dims"></span>
+          <button type="button" id="i2p-editor-prev-btn"></button>
+          <span id="i2p-editor-page-info"></span>
+          <button type="button" id="i2p-editor-next-btn"></button>
+          <div id="i2p-editor-magnifier"><canvas id="i2p-editor-magnifier-canvas" width="140" height="140"></canvas></div>
+          <span id="i2p-ed-sig-status"></span>
+          <button type="button" id="i2p-crop-toggle-btn"></button>
+          <button type="button" id="i2p-rotate-cw"></button>
+          <button type="button" id="i2p-rotate-ccw"></button>
+          <button type="button" id="i2p-flip-h"></button>
+          <button type="button" id="i2p-flip-v"></button>
+          <div id="i2p-crop-controls-panel"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer i2p-minimal-footer">
+        <button type="button" id="i2p-editor-cancel-btn" class="btn btn-sm btn-secondary">Cancel</button>
+        <button type="button" id="i2p-editor-save-btn" class="btn btn-sm btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="i2p-discard-confirm-modal" class="modal-container hidden" role="dialog" aria-modal="true" style="z-index: 99999;">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" style="max-width: 380px; text-align: center; padding: 24px 20px;">
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(239, 68, 68, 0.12); color: #ef4444; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </div>
+      <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Discard Changes?</h3>
+      <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 18px; line-height: 1.45;">Your crop changes haven't been saved.</p>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button type="button" id="i2p-discard-keep-btn" class="btn btn-secondary" style="flex: 1;">Keep Editing</button>
+        <button type="button" id="i2p-discard-confirm-btn" class="btn btn-danger" style="flex: 1;">Discard</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="i2p-signature-modal" class="modal-container i2p-modal-wide hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card i2p-signature-card">
+      <div class="modal-header">
+        <div class="i2p-modal-title-wrap" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg style="width: 20px; height: 20px; color: var(--color-primary-light); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+            <h3 class="modal-title" style="margin: 0; font-size: 1.15rem;">Signature Studio</h3>
+          </div>
+          <span class="badge badge-success" style="font-size: 0.72rem; padding: 2px 8px;">Auto Background Remover</span>
+        </div>
+        <button type="button" id="i2p-sig-close-btn" class="modal-close-btn" aria-label="Close modal" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body i2p-signature-body">
+
+        <div class="i2p-signature-stage">
+          <div id="i2p-sig-dropzone" class="tool-dropzone i2p-sig-dropzone">
+            <div class="dropzone-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
             </div>
+            <h4 class="dropzone-title" style="font-size: 1.05rem;">Upload Photo of Signature</h4>
+            <p class="dropzone-desc" style="font-size: 0.85rem;">Take a photo of your signature on white/light paper</p>
+            <button type="button" id="i2p-sig-browse-btn" class="btn btn-sm btn-primary">Select Photo</button>
+            <input type="file" id="i2p-sig-file-input" class="hidden" accept="image/*">
+          </div>
+
+          <div id="i2p-sig-preview-wrap" class="i2p-sig-preview-wrap hidden">
+            <div class="checkerboard-bg i2p-sig-canvas-container">
+              <canvas id="i2p-sig-preview-canvas" class="i2p-sig-preview-canvas"></canvas>
+            </div>
+            <button type="button" id="i2p-sig-change-btn" class="btn btn-xs btn-ghost" style="margin-top: 10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px; margin-right: 4px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+              Upload Different Photo
+            </button>
+          </div>
+        </div>
+
+        <div class="i2p-signature-sidebar">
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <div class="form-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-weight: 700; font-size: 0.86rem;">Paper Removal Sensitivity</span>
+              <span id="i2p-sig-sensitivity-val" class="range-val-badge">45%</span>
+            </div>
+            <input type="range" id="i2p-sig-sensitivity" class="range-slider" min="10" max="95" value="45">
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">
+              Slide right to remove faint shadows; slide left if ink fades.
+            </span>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="font-weight: 700; font-size: 0.86rem; margin-bottom: 6px;">Ink Color Option</label>
+            <div class="i2p-ink-options">
+              <button type="button" class="i2p-sig-color-chip active" data-color="original">
+                <span class="i2p-ink-dot" style="background: linear-gradient(135deg, #1e293b, #3b82f6);"></span>
+                <span>Original Ink</span>
+              </button>
+              <button type="button" class="i2p-sig-color-chip" data-color="black">
+                <span class="i2p-ink-dot" style="background: #111827;"></span>
+                <span>Pure Black</span>
+              </button>
+              <button type="button" class="i2p-sig-color-chip" data-color="blue">
+                <span class="i2p-ink-dot" style="background: #1d4ed8;"></span>
+                <span>Royal Blue</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer; color: var(--text-secondary);">
+              <input type="checkbox" id="i2p-sig-autocrop" checked style="accent-color: var(--color-primary); width: 16px; height: 16px;">
+              <span>Auto-trim empty paper borders</span>
+            </label>
+          </div>
+
+          <div class="signature-disclaimer-box" style="margin-top: 12px; padding: 10px 12px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-sm); font-size: 0.74rem; line-height: 1.45; color: var(--text-secondary);">
+            <strong style="color: var(--color-warning);">Disclaimer:</strong> Veltora's Signature feature only places a user-provided signature image onto a document. It does not create, verify, authenticate, or certify a legally valid digital signature or electronic signature. Users are solely responsible for using signatures only with proper authorization and for complying with applicable laws and requirements.
+            <div style="margin-top: 4px; color: var(--text-muted);">Use only your own signature or a signature you are authorized to use.</div>
           </div>
         </div>
       </div>
 
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <button type="button" id="i2p-sig-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="i2p-sig-use-btn" class="btn btn-primary btn-action-primary" disabled>Place Signature on PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="universal-modal" class="modal-container hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Select a Tool</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="universal-modal-title" style="margin-bottom: 16px; font-weight: 600;">Choose what you would like to do with this file:</p>
+        <div id="universal-modal-options"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close-btn-text">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="web-fb-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" style="max-width: 490px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="web-fb-modal-title">
+          <svg style="width: 22px; height: 22px; color: var(--color-primary-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Feedback &amp; Report an Issue</span>
+        </h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary);">
+        <div id="web-fb-form-step">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" style="margin-bottom: 6px;">Type</label>
+            <div class="web-fb-chips" id="web-fb-category-group">
+              <button type="button" class="web-fb-chip active" data-category="Bug Report">Bug Report</button>
+              <button type="button" class="web-fb-chip" data-category="Feedback">Feedback</button>
+              <button type="button" class="web-fb-chip" data-category="Feature Request">New Feature</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label for="web-fb-tool" class="form-label">Related Tool</label>
+            <select id="web-fb-tool" class="form-control">
+              <option value="General Website" selected>General Website / Navigation</option>
+              <option value="PVC Card Maker">PVC Card Maker</option>
+              <option value="Passport Photo Maker">Passport Photo Maker</option>
+              <option value="PDF Protect">PDF Protect</option>
+              <option value="PDF Compressor / Merger / Splitter">PDF Compressor / Merger / Splitter</option>
+              <option value="PDF to JPG / PNG">PDF to JPG / PNG</option>
+              <option value="Image to PDF">Image to PDF</option>
+              <option value="Image Tools">Image Tools (Resize / Crop / Convert)</option>
+              <option value="QR Code Generator">QR Code Generator</option>
+              <option value="ZIP & File Utilities">ZIP &amp; File Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px;">
+            <div class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="web-fb-message" style="margin: 0;">Message *</label>
+              <span id="web-fb-char-count" class="web-fb-counter">0 / 1500</span>
+            </div>
+            <textarea id="web-fb-message" class="form-control web-fb-textarea" rows="4" maxlength="1500" placeholder="Describe the issue or suggestion clearly..."></textarea>
+          </div>
+
+          <div id="web-fb-error" class="password-feedback-msg error hidden" style="margin-bottom: 12px;"></div>
+
+          <div class="web-fb-privacy-note">
+            <div id="web-fb-info-preview" style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">Includes: Veltora Web Browser</div>
+            <div>Only your message, category, and browser platform are sent directly (no email required, zero files uploaded).</div>
+          </div>
+
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+            <button type="button" class="btn btn-secondary modal-close-btn-text">Cancel</button>
+            <button type="button" id="web-fb-submit-btn" class="btn btn-primary">Submit Feedback</button>
+          </div>
+        </div>
+
+        <div id="web-fb-success-step" class="hidden" style="text-align: center; padding: 18px 8px;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(34, 197, 94, 0.14); color: var(--color-success, #22c55e); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 style="font-size: 1.08rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Thank You!</h4>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 18px;">
+            Your feedback/issue report has been submitted directly. Thank you for helping improve Veltora!
+          </p>
+          <button type="button" id="web-fb-done-btn" class="btn btn-primary" style="min-width: 140px;">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="apk-info-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="apk-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="apk-modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg style="width: 22px; height: 22px; color: var(--color-primary-light); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>Veltora Android App</span>
+        </h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 20px 16px;">
+        <div style="width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 50%; background: rgba(99, 102, 241, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <p id="apk-modal-message-1" style="font-size: 1.02rem; color: var(--text-primary); margin-bottom: 8px; font-weight: 700; line-height: 1.4;">
+          This APK is designed for Android mobile devices only.
+        </p>
+        <p id="apk-modal-message-2" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5;">
+          Please open this website on your Android phone to download and install the app.
+        </p>
+        <div id="apk-modal-device-tag" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;">
+          Android 5.0+ (APK) • 100% Client-Side Privacy
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: center; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+        <button type="button" class="btn btn-primary modal-close-btn-text" style="min-width: 130px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="save-file-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card save-file-modal-card" style="max-width: 500px;">
+
+      <div id="save-modal-step-form" class="save-modal-step">
+        <div class="modal-header">
+          <h3 class="modal-title" id="save-modal-title">
+            <svg style="width: 22px; height: 22px; color: var(--color-primary-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Save Your File</span>
+          </h3>
+          <button type="button" class="modal-close-btn" id="save-modal-close-btn" aria-label="Close modal" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" style="padding-top: 8px;">
+
+          <div class="form-group" style="margin-bottom: 18px;">
+            <label for="save-modal-filename-input" class="form-label" style="font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
+              <span>File Name</span>
+              <span id="save-modal-file-meta" style="font-size: var(--fs-xs); color: var(--text-muted); font-weight: 600;">0 KB</span>
+            </label>
+            <div class="save-filename-input-wrap">
+              <input type="text" id="save-modal-filename-input" class="form-control save-filename-input" autocomplete="off" spellcheck="false" placeholder="file-name">
+              <span id="save-modal-extension-badge" class="save-extension-badge">.pdf</span>
+            </div>
+            <div id="save-modal-filename-hint" style="font-size: var(--fs-xs); color: var(--text-muted); margin-top: 6px;">
+              Extension is preserved automatically.
+            </div>
+          </div>
+
+          <div class="save-location-box">
+            <div class="save-location-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Save Location</span>
+            </div>
+            <p id="save-modal-location-text" class="save-location-text">
+              Your browser will save this file using your device's default download location.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="button" id="save-modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="save-modal-picker-btn" class="btn btn-secondary hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span>Choose Folder</span>
+          </button>
+          <button type="button" id="save-modal-download-btn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="save-modal-step-saving" class="save-modal-step hidden" style="text-align: center; padding: 32px 16px;">
+        <div class="save-saving-spinner"></div>
+        <h4 style="font-size: var(--fs-lg); font-weight: 700; color: var(--text-primary); margin: 16px 0 6px;">Saving Your File...</h4>
+        <p style="font-size: var(--fs-sm); color: var(--text-secondary);" id="save-modal-saving-text">Preparing and exporting to local storage...</p>
+      </div>
+
+      <div id="save-modal-step-complete" class="save-modal-step hidden">
+        <div class="modal-header">
+          <h3 class="modal-title" style="color: var(--color-success);">
+            <svg style="width: 24px; height: 24px; color: var(--color-success);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Download Complete</span>
+          </h3>
+          <button type="button" class="modal-close-btn" id="save-modal-complete-close-btn" aria-label="Close modal" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" style="padding-top: 8px;">
+          <div class="save-complete-card">
+            <div class="save-complete-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <div class="save-complete-info">
+              <div id="save-modal-complete-filename" class="save-complete-name">file.pdf</div>
+              <div id="save-modal-complete-meta" class="save-complete-meta">0 KB &bull; Saved locally</div>
+            </div>
+          </div>
+
+          <p id="save-modal-complete-location" style="font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 14px; line-height: 1.5;">
+            Your file has been saved successfully using your browser's download settings.
+          </p>
+        </div>
+
+        <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="button" id="save-modal-save-again-btn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+            <span>Save Again</span>
+          </button>
+          <button type="button" id="save-modal-share-btn" class="btn btn-secondary hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>Share</span>
+          </button>
+          <button type="button" id="save-modal-done-btn" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="command-palette-modal" class="modal-container command-palette-modal hidden" role="dialog" aria-modal="true" aria-label="Search tools">
+    <div class="modal-backdrop"></div>
+    <div class="command-palette-card">
+      <div class="cp-search-bar">
+        <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 60 tools (e.g. ocr, invoice, json, palette, resizer, pdf to word)..." autocomplete="off" aria-label="Global tool search">
+        <button type="button" id="cp-clear-btn" class="cp-clear-btn hidden">Clear</button>
+        <kbd>Esc</kbd>
+      </div>
+      <div id="cp-results-list" class="cp-results-list" role="listbox"></div>
+      <div id="cp-empty-state" class="cp-empty hidden">
+        <p>No matching utilities found. Try "compress", "merge", "resize", "metadata", or "zip".</p>
+      </div>
+      <div class="cp-footer">
+        <div class="cp-hints">
+          <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+          <span><kbd>&crarr;</kbd> Open tool</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+        <span id="cp-result-count">60 tools</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="ff-pdf-password-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="ff-pdf-pwd-title" style="z-index: 1200;">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ff-pdf-pwd-title">
+          <svg style="width: 18px; height: 18px; color: var(--color-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Password-Protected PDF</span>
+        </h3>
+        <button type="button" id="ff-pdf-pwd-close" class="modal-close-btn" aria-label="Cancel password prompt" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="ff-pdf-pwd-filename" style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px; word-break: break-word;">document.pdf</p>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
+          This PDF is locked. Enter its open password to unlock and process it locally in your browser.
+        </p>
+        <div class="form-group" style="margin-bottom: 6px;">
+          <label for="ff-pdf-pwd-input" class="form-label">PDF Password</label>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <input type="password" id="ff-pdf-pwd-input" class="form-control" placeholder="Enter PDF password..." autocomplete="off" style="font-size: 16px;">
+            <button type="button" id="ff-pdf-pwd-toggle" class="btn btn-secondary btn-sm" style="flex-shrink: 0;">Show</button>
+          </div>
+        </div>
+        <div id="ff-pdf-pwd-error" class="password-feedback-msg error hidden" role="alert">Incorrect password. Please try again.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="ff-pdf-pwd-cancel" class="btn btn-secondary btn-sm">Cancel</button>
       <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px;">
         <button type="button" id="i2p-editor-cancel-btn" class="btn btn-secondary">Cancel</button>
         <button type="button" id="i2p-editor-save-btn" class="btn btn-primary">Save Changes</button>
@@ -7051,7 +7925,7 @@
     <div class="command-palette-card">
       <div class="cp-search-bar">
         <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 54 tools (e.g. compress pdf, passport photo, aadhaar, exif)..." autocomplete="off" aria-label="Global tool search">
+        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 60 tools (e.g. ocr, invoice, json, palette, resizer, pdf to word)..." autocomplete="off" aria-label="Global tool search">
         <button type="button" id="cp-clear-btn" class="cp-clear-btn hidden">Clear</button>
         <kbd>Esc</kbd>
       </div>
@@ -7065,7 +7939,7 @@
           <span><kbd>&crarr;</kbd> Open tool</span>
           <span><kbd>Esc</kbd> Close</span>
         </div>
-        <span id="cp-result-count">54 tools</span>
+        <span id="cp-result-count">60 tools</span>
       </div>
     </div>
   </div>
@@ -7127,6 +8001,12 @@
   <script src="js/pdf-page-number.js"></script>
   <script src="js/pdf-protect.js"></script>
   <script src="js/pdf-metadata-editor.js"></script>
+  <script src="js/ocr-scanner.js?v=1.0.0"></script>
+  <script src="js/photo-signature-resizer.js?v=1.0.0"></script>
+  <script src="js/json-formatter.js?v=1.0.0"></script>
+  <script src="js/color-palette-generator.js?v=1.0.0"></script>
+  <script src="js/invoice-generator.js?v=1.0.0"></script>
+  <script src="js/pdf-to-word.js?v=2.0.0"></script>
   <script src="js/pdf-to-text.js"></script>
   <script src="js/pdf-crop.js"></script>
   <script src="js/pdf-grayscale.js"></script>
@@ -7159,6 +8039,6 @@
   <script src="js/pvc-card-maker.js"></script>
   <script src="js/passport-photo-maker.js"></script>
   <script src="js/tool-guides.js"></script>
-  <script src="js/app.js?v=3.0.0"></script>
+  <script src="js/app.js?v=3.2.0"></script>
 </body>
 </html>

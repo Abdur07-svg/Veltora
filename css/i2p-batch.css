@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Veltora — Image to PDF (Compact, Clean Jellykit-Inspired UX)
+   Simple flow: Upload -> Arrange -> Settings -> Create PDF -> Download
+   ========================================================================== */
+
+#tool-image-to-pdf {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+#i2p-workspace .jk-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Compact inline 5-setting bar */
+.jk-settings-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 14px);
+}
+
+.jk-setting-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.jk-setting-item label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.jk-setting-item .form-control {
+  font-size: 0.84rem;
+  padding: 6px 8px;
+  height: 36px;
+}
+
+/* Clean thumbnails card */
+.jk-pages-card {
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 14px);
+}
+
+.jk-pages-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* Compact thumbnail grid — zero clutter */
+#i2p-image-list.jk-thumb-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important;
+  gap: 10px !important;
+}
+
+#i2p-image-list.jk-thumb-grid .i2p-item-card {
+  padding: 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-secondary) !important;
+  cursor: grab !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+#i2p-image-list.jk-thumb-grid .i2p-item-card:hover {
+  border-color: var(--color-primary-light, #C84B31) !important;
+}
+
+#i2p-image-list.jk-thumb-grid .i2p-item-card.dragging {
+  opacity: 0.45;
+}
+
+#i2p-image-list.jk-thumb-grid .i2p-item-main-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+#i2p-image-list.jk-thumb-grid .i2p-item-preview {
+  width: 100% !important;
+  height: 140px !important;
+  flex: 0 0 140px !important;
+  border-radius: 7px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background: var(--bg-surface) !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+#i2p-image-list.jk-thumb-grid .i2p-item-preview img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Hide all extra scanner/batch/per-card controls in compact Jellykit mode */
+#i2p-image-list.jk-thumb-grid .i2p-drag-handle,
+#i2p-image-list.jk-thumb-grid .i2p-item-info,
+#i2p-image-list.jk-thumb-grid .i2p-item-actions,
+#i2p-image-list.jk-thumb-grid .i2p-item-orient-row,
+#i2p-image-list.jk-thumb-grid .i2p-card-check-overlay,
+#i2p-image-list.jk-thumb-grid .i2p-edited-tag,
+#i2p-image-list.jk-thumb-grid .i2p-auto-badge {
+  display: none !important;
+}
+
+.i2p-simple-remove-x {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.i2p-simple-remove-x:hover {
+  background: #BA1A1A;
+}
+
+.jk-page-num {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  z-index: 4;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Primary CTA row */
+.jk-cta-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.jk-cta-bar .btn-primary {
+  min-width: 220px;
+  height: 46px;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+/* Keep legacy hidden controls out of sight cleanly */
+#i2p-legacy-hidden-panels {
+  display: none !important;
+}
+
+@media (max-width: 780px) {
+  .jk-settings-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jk-settings-bar .jk-setting-item:last-child {
+    grid-column: span 2;
+  }
+  #i2p-image-list.jk-thumb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .jk-cta-bar .btn-primary {
+    width: 100%;
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
+   Image Editor Modal — Clean 3-Tab UX (Filters | Signature | Adjust)
+   ========================================================================== */
+
+.i2p-ed-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.i2p-ed-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.i2p-ed-tab:hover {
+  color: var(--text-primary);
+}
+
+.i2p-ed-tab.active {
+  background: var(--bg-surface);
+  color: var(--color-primary-light, #C84B31);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.i2p-ed-panel.hidden {
+  display: none !important;
+}
+
+.i2p-ed-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.i2p-ed-actions-row .btn {
+  flex: 1;
+  min-width: 110px;
+}
+
+/* Signature sub-tabs (Draw / Upload) */
+.i2p-sig-subtabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.i2p-sig-subtab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.i2p-sig-subtab.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.i2p-sig-pad-wrap {
+  background: #ffffff;
+  border: 1px dashed var(--border-color-strong, #cbd5e1);
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: none;
+  position: relative;
+}
+
+.i2p-sig-canvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.i2p-sig-pad-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.i2p-sig-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.i2p-sig-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.i2p-sig-dot.active {
+  border-color: var(--color-primary-light, #C84B31);
+  transform: scale(1.1);
+}
+
+.i2p-sig-upload-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.i2p-sig-upload-box.hidden {
+  display: none !important;
+}
+
+.i2p-sig-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.i2p-sig-placement {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.i2p-sig-pos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.i2p-sig-pos-btn {
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.i2p-sig-pos-btn.active {
+  border-color: var(--color-primary-light, #C84B31);
+  background: rgba(200, 75, 49, 0.1);
+  color: var(--color-primary-light, #C84B31);
+}
+
+.i2p-sig-size-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.i2p-sig-size-row input[type="range"] {
+  flex: 1;
+}
+
+.i2p-sig-status {
+  font-size: 0.74rem;
+  color: var(--color-success, #16a34a);
+  font-weight: 600;
+}
+
+.i2p-sig-status.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Minimal Contextual Popup (ONLY Filters + Add Signature)
+   ========================================================================== */
+
+.i2p-minimal-card {
+  width: min(520px, 94vw) !important;
+  max-width: 520px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.i2p-minimal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.i2p-minimal-filename {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.i2p-minimal-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 76vh;
+  overflow-y: auto;
+}
+
+.i2p-minimal-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 180px;
+}
+
+.i2p-ed-img-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  max-width: 100%;
+  user-select: none;
+  touch-action: none;
+}
+
+.i2p-ed-img-wrap .i2p-editor-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 290px;
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Direct drag & proportional resize signature box */
+.i2p-ed-sig-drag-box {
+  position: absolute;
+  cursor: move;
+  border: 1.5px dashed var(--color-primary-light, #C84B31);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  touch-action: none;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.i2p-ed-sig-drag-box.hidden {
+  display: none !important;
+}
+
+.i2p-ed-sig-drag-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.i2p-ed-sig-x-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: #BA1A1A;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.i2p-ed-sig-resize-handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-primary-light, #C84B31);
+  border: 2px solid #fff;
+  cursor: nwse-resize;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.i2p-minimal-tabs {
+  grid-template-columns: 1fr 1fr !important;
+  margin-bottom: 0 !important;
+}
+
+.i2p-minimal-filter-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.i2p-minimal-filter-row .i2p-filter-card {
+  padding: 5px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.i2p-minimal-filter-row .i2p-filter-card.active {
+  border-color: var(--color-primary-light, #C84B31);
+  background: rgba(200, 75, 49, 0.08);
+}
+
+.i2p-minimal-filter-row .i2p-filter-card-thumb {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.i2p-minimal-filter-row .i2p-filter-card-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.i2p-minimal-sig-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.i2p-minimal-sig-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.i2p-minimal-sig-actions .btn-primary {
+  flex: 1;
+}
+
+.i2p-minimal-sig-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 6px 0 0;
+  text-align: center;
+}
+
+.i2p-minimal-sig-hint.hidden {
+  display: none !important;
+}
+
+.i2p-minimal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 520px) {
+  .i2p-minimal-filter-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .i2p-ed-img-wrap .i2p-editor-canvas {
+    max-height: 220px;
+  }
+}

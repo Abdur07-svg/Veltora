@@ -329,7 +329,7 @@
     function getInfoString() {
       const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Browser';
       const isMob = /Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'Mobile Browser' : 'Desktop Browser';
-      return `Veltora Web v1.14.6 · ${isMob} (${plat})`;
+      return `Veltora Web v2.1.0 · ${isMob} (${plat})`;
     }
 
     function setCategory(cat) {

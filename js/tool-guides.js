@@ -204,6 +204,62 @@ const ToolGuides = (() => {
         { label: 'Download', desc: 'Tap **Download PDF** to save your file.' }
       ]
     },
+    'ocr-scanner': {
+      title: 'How to use OCR Scanner',
+      steps: [
+        { label: 'Upload Files', desc: 'Drop or select JPG, PNG, WebP images or scanned PDF documents.' },
+        { label: 'Rotate & Select Pages', desc: 'Rotate crooked images and choose specific PDF page ranges if needed.' },
+        { label: 'Select Language', desc: 'Pick **English**, **Bengali**, or **Hindi** local OCR model.' },
+        { label: 'Run OCR', desc: 'Click **Start OCR** and monitor real page-by-page progress (cancel anytime).' },
+        { label: 'Edit & Export', desc: 'Fix any OCR typos, then **Copy**, **Download .TXT**, or **Download .DOCX**.' }
+      ]
+    },
+    'photo-signature-resizer': {
+      title: 'How to use Photo & Signature Resizer',
+      steps: [
+        { label: 'Upload Image', desc: 'Drop or select a JPG, PNG, or WebP photograph or signature.' },
+        { label: 'Pick Preset or Exact Size', desc: 'Choose Passport, Govt Form Photo, Signature, or enter custom px/mm/in + DPI.' },
+        { label: 'Target File Size', desc: 'Enter a target KB limit for automatic iterative JPG/WebP compression.' },
+        { label: 'Review & Download', desc: 'Verify output dimensions, format, and actual file size before saving.' }
+      ]
+    },
+    'json-formatter': {
+      title: 'How to use JSON Formatter & Validator',
+      steps: [
+        { label: 'Paste or Upload', desc: 'Paste raw JSON or upload a `.json` file.' },
+        { label: 'Validate & Format', desc: 'Choose **2 spaces**, **4 spaces**, or **Tabs** and click **Format** or **Minify**.' },
+        { label: 'Inspect Errors', desc: 'Invalid syntax shows exact line/column error details when provided by the browser parser.' },
+        { label: 'Copy or Download', desc: 'Copy formatted output or download as `formatted.json`.' }
+      ]
+    },
+    'color-palette-generator': {
+      title: 'How to use Color Palette Generator',
+      steps: [
+        { label: 'Pick Base & Harmony', desc: 'Choose a base color and **Monochromatic, Complementary, Analogous, Triadic, or Tetradic**.' },
+        { label: 'Extract From Image', desc: 'Upload any image to extract dominant colors locally via color quantization.' },
+        { label: 'Edit Swatches', desc: 'Click any swatch color to tweak it, add new colors, or remove unwanted ones.' },
+        { label: 'Copy & Export', desc: 'Copy HEX/RGB/HSL values or export **CSS variables**, **JSON**, or **PNG swatch sheet**.' }
+      ]
+    },
+    'invoice-generator': {
+      title: 'How to use Invoice Generator',
+      steps: [
+        { label: 'Business & Customer Info', desc: 'Enter business name, optional logo, contact info, GSTIN, and customer details.' },
+        { label: 'Add Line Items', desc: 'Add items with quantity, unit price, discount %, and tax rate %.' },
+        { label: 'Select Currency & GST', desc: 'Default is **INR (₹)**. Choose **No GST**, **CGST + SGST**, or **IGST**.' },
+        { label: 'Export or Print', desc: 'Review the live invoice preview, then **Download PDF**, **Print**, or **Download JSON**.' }
+      ]
+    },
+    'pdf-to-word': {
+      title: 'How to use PDF to Word',
+      steps: [
+        { label: 'Upload PDF', desc: 'Drop or browse a normal, scanned, or mixed PDF document.' },
+        { label: 'Choose Mode', desc: 'Select **Editable Word** (editable text), **Original Layout** (exact page image), or **Hybrid Word** (experimental image + OCR overlay).' },
+        { label: 'Configure Settings', desc: 'Pick **OCR Language** (English, Bengali, Hindi), **Auto Detect / Force OCR**, **Image Quality**, **Page Range**, and **Orientation**.' },
+        { label: 'Convert & Review', desc: 'Track real page-by-page progress, preview rendered pages, and fix OCR typos directly before exporting.' },
+        { label: 'Download DOCX / TXT', desc: 'Download a valid **Microsoft Word (.docx)** file or plain text **(.txt)** — 100% locally in your browser.' }
+      ]
+    },
     'pdf-to-text': {
       title: 'How to use PDF to Text',
       steps: [

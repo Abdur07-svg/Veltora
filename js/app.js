@@ -200,6 +200,15 @@ const App = (() => {
       accepts: ['.pdf', 'application/pdf']
     },
     {
+      id: 'pdf-to-word',
+      name: 'PDF to Word',
+      category: ['pdf', 'convert'],
+      desc: 'Convert normal and scanned PDF files into editable Microsoft Word (.docx) documents directly in your browser using local OCR.',
+      icon: 'pdf-to-img',
+      badge: 'OCR + DOCX',
+      accepts: ['.pdf', 'application/pdf']
+    },
+    {
       id: 'pdf-to-text',
       name: 'PDF to Text',
       category: ['pdf', 'convert'],
@@ -479,6 +488,51 @@ const App = (() => {
       accepts: ['*/*']
     },
     {
+      id: 'ocr-scanner',
+      name: 'OCR Scanner',
+      category: ['pdf', 'image', 'convert'],
+      desc: 'Extract editable text from images (JPG, PNG, WebP) and scanned PDFs locally using English, Bengali, and Hindi OCR.',
+      icon: 'pdf-to-img',
+      badge: 'Local OCR',
+      accepts: ['image/jpeg', 'image/png', 'image/webp', '.pdf', 'application/pdf']
+    },
+    {
+      id: 'photo-signature-resizer',
+      name: 'Photo & Signature Resizer',
+      category: ['image', 'edit', 'compress'],
+      desc: 'Resize & compress photos and signatures to exact pixels, mm/in, DPI, and target KB limits for application forms.',
+      icon: 'resize-img',
+      badge: 'Target KB',
+      accepts: ['image/jpeg', 'image/png', 'image/webp', '.jpg', '.jpeg', '.png', '.webp']
+    },
+    {
+      id: 'json-formatter',
+      name: 'JSON Formatter & Validator',
+      category: ['utility'],
+      desc: 'Format, minify, validate, and inspect JSON with line/column error details and full Unicode/Bengali support.',
+      icon: 'file-info',
+      badge: 'Offline',
+      accepts: ['.json', 'application/json', 'text/plain']
+    },
+    {
+      id: 'color-palette-generator',
+      name: 'Color Palette Generator',
+      category: ['image', 'utility'],
+      desc: 'Generate harmonious color palettes, extract dominant colors from images, and export CSS, JSON, or PNG swatches.',
+      icon: 'image-color-picker',
+      badge: 'Studio',
+      accepts: ['image/*']
+    },
+    {
+      id: 'invoice-generator',
+      name: 'Invoice Generator',
+      category: ['pdf', 'utility'],
+      desc: 'Create professional GST-ready invoices (CGST/SGST/IGST) with logo, discounts, live preview, print & PDF export.',
+      icon: 'img-to-pdf',
+      badge: 'GST Ready',
+      accepts: []
+    },
+    {
       id: 'image-to-pdf',
       name: 'Image to PDF',
       category: ['image', 'pdf', 'convert'],
@@ -512,6 +566,12 @@ const App = (() => {
     'pdf-page-number': 'footer header numbering pagination',
     'pdf-protect': 'password lock encrypt security',
     'pdf-metadata-editor': 'author title subject keywords strip tags',
+    'ocr-scanner': 'ocr scan extract text image pdf bengali bangla hindi english tesseract',
+    'photo-signature-resizer': 'photo signature resize kb target dpi govt form passport exam upload',
+    'json-formatter': 'json format pretty print minify validate lint syntax unicode',
+    'color-palette-generator': 'color palette generator hex rgb hsl harmony monochromatic complementary analogous triadic tetradic dominant',
+    'invoice-generator': 'invoice bill gst cgst sgst igst receipt pdf print business billing',
+    'pdf-to-word': 'word docx doc ocr scanned editable bangla bengali hindi english convert text',
     'pdf-to-text': 'extract copy plain txt words',
     'pdf-crop': 'trim margins bounding box',
     'pdf-grayscale': 'black and white monochrome ink saver',
@@ -596,6 +656,7 @@ const App = (() => {
     if (window.PDFPageNumber) PDFPageNumber.init();
     if (window.PDFProtect) PDFProtect.init();
     if (window.PDFMetadataEditor) PDFMetadataEditor.init();
+    if (window.PDFToWord) PDFToWord.init();
     if (window.PDFToText) PDFToText.init();
     if (window.PDFCrop) PDFCrop.init();
     if (window.PDFGrayscale) PDFGrayscale.init();
@@ -616,6 +677,11 @@ const App = (() => {
     if (window.FileRenamer) FileRenamer.init();
     if (window.BatchProcessor) BatchProcessor.init();
     if (window.PVCCardMaker) PVCCardMaker.init();
+    if (window.OCRScanner) OCRScanner.init();
+    if (window.PhotoSignatureResizer) PhotoSignatureResizer.init();
+    if (window.JSONFormatter) JSONFormatter.init();
+    if (window.ColorPaletteGenerator) ColorPaletteGenerator.init();
+    if (window.InvoiceGenerator) InvoiceGenerator.init();
     if (window.PassportPhotoMaker) PassportPhotoMaker.init();
   }
 
@@ -1691,6 +1757,7 @@ const App = (() => {
       suggestions = [
         { id: 'pvc-card-maker', name: 'PVC Card Maker', desc: 'Extract & print PAN, Aadhaar or Voter ID' },
         { id: 'pdf-compressor', name: 'Compress PDF', desc: 'Reduce PDF file size' },
+        { id: 'pdf-to-word', name: 'PDF to Word', desc: 'Convert normal & scanned PDFs to editable .docx' },
         { id: 'pdf-to-jpg', name: 'Convert to JPG', desc: 'Extract pages as JPG images' },
         { id: 'pdf-to-png', name: 'Convert to PNG', desc: 'Extract pages as PNG images' },
         { id: 'pdf-extractor', name: 'Extract Pages', desc: 'Select specific pages to extract' },
@@ -1940,7 +2007,7 @@ const App = (() => {
     function getWebInfoString() {
       const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Browser';
       const isMob = /Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'Mobile Browser' : 'Desktop Browser';
-      return `Veltora Web v1.14.6 · ${isMob} (${plat})`;
+      return `Veltora Web v2.1.0 · ${isMob} (${plat})`;
     }
 
     function setCategory(cat) {
@@ -2120,6 +2187,12 @@ const App = (() => {
     () => window.PDFPageNumber,
     () => window.PDFProtect,
     () => window.PDFMetadataEditor,
+    () => window.OCRScanner,
+    () => window.PhotoSignatureResizer,
+    () => window.JSONFormatter,
+    () => window.ColorPaletteGenerator,
+    () => window.InvoiceGenerator,
+    () => window.PDFToWord,
     () => window.PDFToText,
     () => window.PDFCrop,
     () => window.PDFGrayscale,
@@ -2390,6 +2463,9 @@ const App = (() => {
       handlerModule = window.PDFProtect;
     } else if (toolId === 'pdf-metadata-editor') {
       handlerModule = window.PDFMetadataEditor;
+    } else if (toolId === 'pdf-to-word') {
+      targetContainerId = 'tool-pdf-to-word';
+      handlerModule = window.PDFToWord;
     } else if (toolId === 'pdf-to-text') {
       handlerModule = window.PDFToText;
     } else if (toolId === 'pdf-crop') {
@@ -2445,6 +2521,21 @@ const App = (() => {
       if (handlerModule && typeof handlerModule.open === 'function') {
         handlerModule.open();
       }
+    } else if (toolId === 'ocr-scanner') {
+      targetContainerId = 'tool-ocr-scanner';
+      handlerModule = window.OCRScanner;
+    } else if (toolId === 'photo-signature-resizer') {
+      targetContainerId = 'tool-photo-signature-resizer';
+      handlerModule = window.PhotoSignatureResizer;
+    } else if (toolId === 'json-formatter') {
+      targetContainerId = 'tool-json-formatter';
+      handlerModule = window.JSONFormatter;
+    } else if (toolId === 'color-palette-generator') {
+      targetContainerId = 'tool-color-palette-generator';
+      handlerModule = window.ColorPaletteGenerator;
+    } else if (toolId === 'invoice-generator') {
+      targetContainerId = 'tool-invoice-generator';
+      handlerModule = window.InvoiceGenerator;
     } else if (toolId === 'passport-photo-maker') {
       targetContainerId = 'tool-passport-photo-maker';
       handlerModule = window.PassportPhotoMaker;
