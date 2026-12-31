@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Veltora — Passport Photo Maker (100% Client-Side, 300 DPI Export)
-   Upload -> Edit & Frame -> Background & Size Settings -> Print Grid -> Export
-   ========================================================================== */
+
 
 const PassportPhotoMaker = (() => {
   'use strict';
@@ -71,22 +68,20 @@ const PassportPhotoMaker = (() => {
     foregroundCanvas: null,
     alphaMaskCanvas: null,
     compositedCanvas: null,
-    segState: 'idle', // 'idle' | 'loading' | 'ready' | 'native-alpha' | 'unavailable'
+    segState: 'idle',
     segEngine: '',
     segProgressText: '',
     segError: '',
     edgeFeather: 0.5,
     matteTrim: 0,
 
-    // Transform inside target aspect ratio
     zoom: 1,
     offsetX: 0,
     offsetY: 0,
-    rotateQuarter: 0, // multiple of 90
+    rotateQuarter: 0,
     fineAngle: 0,
     showGuide: true,
 
-    // Step 2: Photo Settings
     photoPreset: 'indian-passport',
     customPhotoW: 35,
     customPhotoH: 45,
@@ -94,7 +89,6 @@ const PassportPhotoMaker = (() => {
     bgPreset: 'original',
     customBgColor: '#CBE6FF',
 
-    // Step 3: Print Sheet Config
     paperPreset: 'a4',
     customPaperW: 210,
     customPaperH: 297,
@@ -105,9 +99,8 @@ const PassportPhotoMaker = (() => {
     marginMm: 5,
     cutLines: true,
 
-    // Step 4: Preview & Export
     previewPageIndex: 0,
-    previewZoom: 'fit', // 'fit' or number (0.5..1.5)
+    previewZoom: 'fit',
     isExporting: false
   });
 
@@ -127,25 +120,16 @@ const PassportPhotoMaker = (() => {
 
   const $ = (id) => document.getElementById(id);
 
-  /**
-   * Convert length value from mm or inches into millimeters.
-   */
   function toMm(val, unit) {
     const n = Number(val);
     if (!Number.isFinite(n) || n <= 0) return 0;
     return unit === 'in' ? n * MM_PER_INCH : n;
   }
 
-  /**
-   * Convert millimeters to exact integer pixels at target DPI (default 300).
-   */
   function mmToPx(mm, dpi = DPI) {
     return Math.max(1, Math.round((mm / MM_PER_INCH) * dpi));
   }
 
-  /**
-   * Resolve active physical passport photo width/height in millimeters.
-   */
   function getPhotoDimensionsMm(cfg = state) {
     const preset = PHOTO_PRESETS[cfg.photoPreset] || PHOTO_PRESETS['indian-passport'];
     let wMm;
@@ -166,9 +150,6 @@ const PassportPhotoMaker = (() => {
     };
   }
 
-  /**
-   * Resolve active physical print paper width/height in millimeters with orientation applied.
-   */
   function getPaperDimensionsMm(cfg = state) {
     const preset = PAPER_PRESETS[cfg.paperPreset] || PAPER_PRESETS['a4'];
     let baseW = cfg.paperPreset === 'custom' ? Math.min(600, Math.max(40, Number(cfg.customPaperW) || 210)) : preset.w;
@@ -181,10 +162,6 @@ const PassportPhotoMaker = (() => {
     return { widthMm: Number(minSide.toFixed(2)), heightMm: Number(maxSide.toFixed(2)) };
   }
 
-  /**
-   * Compute multi-page grid geometry strictly enforcing <= 6 photos per row,
-   * starting from the left side of the page, equal spacing, and zero shrinking or paper overflow.
-   */
   function computeSheetLayout(options = {}) {
     const paperW = Math.max(10, Number(options.paperWidthMm) || 210);
     const paperH = Math.max(10, Number(options.paperHeightMm) || 297);
@@ -275,9 +252,6 @@ const PassportPhotoMaker = (() => {
     };
   }
 
-  /**
-   * Release current uploaded image resources and blob URLs cleanly.
-   */
   function releaseCurrentImage() {
     if (state.objectUrl) {
       if (window.Utils && typeof Utils.revokeUrl === 'function') {
@@ -299,9 +273,6 @@ const PassportPhotoMaker = (() => {
     state.segError = '';
   }
 
-  /**
-   * Detect whether a source canvas contains meaningful transparent background pixels.
-   */
   function detectAlphaChannel(canvas) {
     const w = Math.min(canvas.width, 160);
     const h = Math.min(canvas.height, 160);
@@ -319,9 +290,6 @@ const PassportPhotoMaker = (() => {
     return transparentCount > total * 0.015;
   }
 
-  /**
-   * Validate an uploaded file against supported image types and size guardrails.
-   */
   function validateImageFile(file) {
     if (!file) return 'No file selected.';
     const ext = (file.name.split('.').pop() || '').toLowerCase();
@@ -338,9 +306,6 @@ const PassportPhotoMaker = (() => {
     return null;
   }
 
-  /**
-   * Load an image File locally into working canvas memory without storing persistently.
-   */
   async function loadPhotoFile(file) {
     const validationErr = validateImageFile(file);
     if (validationErr) {
@@ -369,7 +334,6 @@ const PassportPhotoMaker = (() => {
         throw new Error('Image dimensions could not be read.');
       }
 
-      // Preserve high resolution while capping oversized camera images to keep browser responsive
       const scale = Math.min(1, WORKING_MAX_PX / Math.max(natW, natH));
       const workW = Math.max(1, Math.round(natW * scale));
       const workH = Math.max(1, Math.round(natH * scale));
@@ -382,7 +346,6 @@ const PassportPhotoMaker = (() => {
       wCtx.imageSmoothingQuality = 'high';
       wCtx.drawImage(img, 0, 0, workW, workH);
 
-      // Revoke immediately now that pixels are safely in canvas RAM
       if (window.Utils && typeof Utils.revokeUrl === 'function') {
         Utils.revokeUrl(url);
         if (prevUrl) Utils.revokeUrl(prevUrl);
@@ -409,14 +372,12 @@ const PassportPhotoMaker = (() => {
       state.segProgressText = '';
       state.segError = '';
 
-      // Reset geometric framing for new image
       state.zoom = 1;
       state.offsetX = 0;
       state.offsetY = 0;
       state.rotateQuarter = 0;
       state.fineAngle = 0;
 
-      // Re-run background segmentation automatically if user already selected a non-original bg
       if (state.bgPreset !== 'original') {
         triggerBackgroundSegmentation();
       } else {
@@ -439,9 +400,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Run high-precision browser ONNX portrait matting via pinned @imgly/background-removal.
-   */
   async function runImglyMatting(inputCanvas, onStatus) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error('Browser is offline.');
@@ -459,7 +417,7 @@ const PassportPhotoMaker = (() => {
     const pngBlob = await new Promise((resolve) => scaled.toBlob(resolve, 'image/png'));
     if (!pngBlob) throw new Error('Could not encode image for background removal.');
 
-    const mod = await import(/* webpackIgnore: true */ IMGLY_ESM_URL);
+    const mod = await import( IMGLY_ESM_URL);
     const removeBg = mod.removeBackground || (mod.default && (mod.default.removeBackground || mod.default));
     if (typeof removeBg !== 'function') {
       throw new Error('@imgly/background-removal module loaded without removeBackground().');
@@ -487,7 +445,7 @@ const PassportPhotoMaker = (() => {
         new Promise((_, rej) => setTimeout(() => rej(new Error('Studio AI model load timed out.')), 90000))
       ]);
     } catch (workerErr) {
-      // Retry on main thread if worker spawn is blocked on host CSP
+
       resultBlob = await Promise.race([
         removeBg(pngBlob, { ...runCfg, proxyToWorker: false }),
         new Promise((_, rej) => setTimeout(() => rej(new Error('Studio AI model timed out.')), 60000))
@@ -511,7 +469,6 @@ const PassportPhotoMaker = (() => {
       fCtx.imageSmoothingQuality = 'high';
       fCtx.drawImage(cutImg, 0, 0, fgCanvas.width, fgCanvas.height);
 
-      // Extract normalized alpha channel into alphaMaskCanvas for fast feather/trim edits
       const rawMaskCanvas = document.createElement('canvas');
       rawMaskCanvas.width = scaled.width;
       rawMaskCanvas.height = scaled.height;
@@ -534,9 +491,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Secondary portrait segmentation via pinned @mediapipe/tasks-vision ImageSegmenter.
-   */
   async function runTasksVisionSegmentation(inputCanvas) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error('Browser is offline.');
@@ -550,7 +504,7 @@ const PassportPhotoMaker = (() => {
 
     if (!mpVisionSegmenterPromise) {
       mpVisionSegmenterPromise = (async () => {
-        const mod = await import(/* webpackIgnore: true */ TASKS_VISION_ESM);
+        const mod = await import( TASKS_VISION_ESM);
         const { ImageSegmenter, FilesetResolver } = mod;
         if (!ImageSegmenter || !FilesetResolver) {
           throw new Error('@mediapipe/tasks-vision API unavailable.');
@@ -600,9 +554,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Dynamically load pinned @mediapipe/selfie_segmentation script once on demand.
-   */
   function loadMediaPipeScript() {
     if (window.SelfieSegmentation) {
       return Promise.resolve(window.SelfieSegmentation);
@@ -651,9 +602,6 @@ const PassportPhotoMaker = (() => {
     return segModelPromise;
   }
 
-  /**
-   * Tertiary portrait fallback using fixed dual-channel extraction on @mediapipe/selfie_segmentation.
-   */
   async function runLegacyMediaPipeSegmentation(inputCanvas) {
     const SelfieSeg = await loadMediaPipeScript();
     if (!segInstance) {
@@ -689,7 +637,6 @@ const PassportPhotoMaker = (() => {
     rCtx.clearRect(0, 0, segIn.width, segIn.height);
     rCtx.drawImage(maskResult, 0, 0, segIn.width, segIn.height);
 
-    // MediaPipe WebGL masks may populate EITHER alpha (0,0,0,m) OR red luminance (m,m,m,255)
     const imgData = rCtx.getImageData(0, 0, segIn.width, segIn.height);
     const d = imgData.data;
     let minR = 255, maxR = 0, minA = 255, maxA = 0;
@@ -712,9 +659,6 @@ const PassportPhotoMaker = (() => {
     return { foregroundCanvas: null, alphaMaskCanvas: rawMaskCanvas, engine: 'Selfie Segmentation' };
   }
 
-  /**
-   * Deep studio segmentation using briaai/RMBG-1.4 (1024x1024 quantized ONNX via Transformers.js).
-   */
   async function runRmbgSegmentation(inputCanvas, onStatus) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       throw new Error('Browser is offline.');
@@ -722,7 +666,7 @@ const PassportPhotoMaker = (() => {
 
     if (!rmbgPipelinePromise) {
       rmbgPipelinePromise = (async () => {
-        const { AutoModel, AutoProcessor, RawImage, env } = await import(/* webpackIgnore: true */ TRANSFORMERS_ESM);
+        const { AutoModel, AutoProcessor, RawImage, env } = await import( TRANSFORMERS_ESM);
         if (env) env.allowLocalModels = false;
 
         const model = await AutoModel.from_pretrained(RMBG_MODEL_ID, {
@@ -798,9 +742,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Separable O(N) box filter for Fast Guided Image Filtering.
-   */
   function boxFilterFloat(arr, w, h, r) {
     const out = new Float32Array(w * h);
     const tmp = new Float32Array(w * h);
@@ -825,9 +766,6 @@ const PassportPhotoMaker = (() => {
     return out;
   }
 
-  /**
-   * Snap low-resolution segmentation boundaries cleanly onto sharp RGB hair/cloth gradients.
-   */
   function guidedFilterMask(srcCanvas, maskFloat, w, h, radius = 5, eps = 0.008) {
     const n = w * h;
     const tmp = document.createElement('canvas');
@@ -865,9 +803,6 @@ const PassportPhotoMaker = (() => {
     return out;
   }
 
-  /**
-   * Refine soft grayscale segmentation mask preserving fine hair wisps with edge threshold control.
-   */
   function refineMaskCanvas(rawMaskImage, targetW, targetH, featherAmount = 0.5, trimOffset = 0, useGuided = true) {
     const maskCanvas = document.createElement('canvas');
     maskCanvas.width = targetW;
@@ -916,9 +851,6 @@ const PassportPhotoMaker = (() => {
     return maskCanvas;
   }
 
-  /**
-   * Suppress background color spill on semi-transparent boundary pixels using opaque neighbor colors.
-   */
   function applyForegroundEdgeClean(cutCanvas) {
     const w = cutCanvas.width;
     const h = cutCanvas.height;
@@ -958,9 +890,6 @@ const PassportPhotoMaker = (() => {
     return cutCanvas;
   }
 
-  /**
-   * Remove disconnected floating background islands so only the main portrait silhouette stays opaque.
-   */
   function removeSmallMaskIslands(prob, w, h) {
     const n = w * h;
     const visited = new Uint8Array(n);
@@ -1006,9 +935,6 @@ const PassportPhotoMaker = (() => {
     return prob;
   }
 
-  /**
-   * Fuse RMBG-1.4 high-resolution mask with MediaPipe portrait torso safety & island removal automatically.
-   */
   function fusePortraitMasks(rmbgMaskCanvas, mpMaskCanvas, srcCanvas) {
     const w = rmbgMaskCanvas.width;
     const h = rmbgMaskCanvas.height;
@@ -1031,7 +957,6 @@ const PassportPhotoMaker = (() => {
       for (let i = 0; i < n; i++) mpF[i] = mpD[i * 4] / 255;
       const mpGuided = srcCanvas ? guidedFilterMask(srcCanvas, mpF, w, h, 5, 0.008) : mpF;
 
-      // Guard against white-shirt loss against light walls in lower-center torso
       let rmTorso = 0, mpTorso = 0, cnt = 0;
       for (let y = Math.floor(h * 0.68); y < Math.floor(h * 0.96); y++) {
         for (let x = Math.floor(w * 0.24); x < Math.floor(w * 0.76); x++) {
@@ -1073,11 +998,6 @@ const PassportPhotoMaker = (() => {
     return fusedCanvas;
   }
 
-  /**
-   * Automatically run multi-stage AI background removal:
-   * 1) Immediate fast portrait preview (MediaPipe Vision + Guided Filter)
-   * 2) Automatic background upgrade to 1024px Deep Studio AI (RMBG-1.4) + White-Shirt Torso Guard + Island Clean
-   */
   async function triggerBackgroundSegmentation() {
     if (!state.hasImage || !state.sourceCanvas) return;
 
@@ -1115,7 +1035,6 @@ const PassportPhotoMaker = (() => {
       let fastOutput = null;
       let rmbgOutput = null;
 
-      // Stage 1: Get fast portrait segmentation first (fallback cleanly if blocked)
       try {
         fastOutput = await runTasksVisionSegmentation(state.sourceCanvas);
       } catch (errFast) {
@@ -1141,7 +1060,6 @@ const PassportPhotoMaker = (() => {
         if (state.step >= 3) renderPreviewCanvases();
       }
 
-      // Stage 2: Automatically upgrade to 1024px Studio AI (RMBG-1.4) + torso guard + island removal
       try {
         rmbgOutput = await runRmbgSegmentation(state.sourceCanvas, updateProgress);
       } catch (errRmbg) {
@@ -1199,18 +1117,12 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Resolve active hex color string or null when original photo background is chosen.
-   */
   function getActiveBgColor() {
     if (state.bgPreset === 'original') return null;
     if (state.bgPreset === 'custom') return state.customBgColor || '#FFFFFF';
     return (BG_PRESETS[state.bgPreset] && BG_PRESETS[state.bgPreset].color) || '#FFFFFF';
   }
 
-  /**
-   * Composite foreground subject + selected background color cleanly onto source-sized canvas.
-   */
   function rebuildCompositedCanvas() {
     if (!state.hasImage || !state.sourceCanvas) {
       state.compositedCanvas = null;
@@ -1260,13 +1172,9 @@ const PassportPhotoMaker = (() => {
       return;
     }
 
-    // Segmentation not ready yet — fall back to original unedited pixels cleanly
     state.compositedCanvas = src;
   }
 
-  /**
-   * Draw transformed subject (zoom, drag pan, rotate, aspect-ratio preserved cover fit) onto target canvas.
-   */
   function drawPhotoFrame(ctx, outW, outH) {
     const img = state.compositedCanvas || state.sourceCanvas;
     if (!img) return;
@@ -1285,7 +1193,6 @@ const PassportPhotoMaker = (() => {
     const rotBBoxW = img.width * cos + img.height * sin;
     const rotBBoxH = img.width * sin + img.height * cos;
 
-    // Cover scaling maintains exact original aspect ratio — zero stretching
     const baseCoverScale = Math.max(outW / rotBBoxW, outH / rotBBoxH);
     const drawScale = baseCoverScale * state.zoom;
 
@@ -1296,9 +1203,6 @@ const PassportPhotoMaker = (() => {
     ctx.restore();
   }
 
-  /**
-   * Render a clean cropped passport photo canvas at desired DPI (default 300 DPI).
-   */
   function renderSinglePhotoCanvas(dpi = DPI) {
     const dims = getPhotoDimensionsMm();
     const outW = mmToPx(dims.widthMm, dpi);
@@ -1311,9 +1215,6 @@ const PassportPhotoMaker = (() => {
     return canvas;
   }
 
-  /**
-   * Render a specific print sheet page at target DPI with optional thin cut lines.
-   */
   function renderSheetPageCanvas(layout, pageIndex, dpi = PREVIEW_DPI, preRenderedPhotoCanvas = null) {
     const page = layout.pages[pageIndex];
     const pxW = mmToPx(layout.paperW, dpi);
@@ -1354,9 +1255,6 @@ const PassportPhotoMaker = (() => {
     return canvas;
   }
 
-  /**
-   * Render live Step 1 & Step 2 interactive framed photo canvas with optional head/eye alignment guide.
-   */
   function renderEditCanvas() {
     const targets = [$('ppm-edit-canvas'), $('ppm-settings-preview-canvas')].filter(Boolean);
     if (!state.hasImage) return;
@@ -1381,7 +1279,6 @@ const PassportPhotoMaker = (() => {
       const ctx = canvas.getContext('2d');
       drawPhotoFrame(ctx, cw, ch);
 
-      // Interactive guide overlay stays on editor view only — excluded from print exports
       if (!isSettingsMirror && state.showGuide) {
         ctx.save();
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
@@ -1390,12 +1287,10 @@ const PassportPhotoMaker = (() => {
         ctx.lineWidth = 1.5;
         ctx.setLineDash([5, 4]);
 
-        // Head oval guide (~60% frame height centered gently above center)
         ctx.beginPath();
         ctx.ellipse(cw * 0.5, ch * 0.42, cw * 0.24, ch * 0.27, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Shoulder arc + eye line ticks
         ctx.setLineDash([3, 4]);
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
         ctx.beginPath();
@@ -1407,9 +1302,6 @@ const PassportPhotoMaker = (() => {
     });
   }
 
-  /**
-   * Build active sheet layout using current photo + paper state.
-   */
   function getCurrentSheetLayout() {
     const photo = getPhotoDimensionsMm();
     const paper = getPaperDimensionsMm();
@@ -1425,9 +1317,6 @@ const PassportPhotoMaker = (() => {
     });
   }
 
-  /**
-   * Render Step 3 mini grid preview and Step 4 full print preview + page indicator.
-   */
   function renderPreviewCanvases() {
     const layout = getCurrentSheetLayout();
     const miniCanvas = $('ppm-mini-sheet-canvas');
@@ -1514,9 +1403,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Apply selected zoom scale to Step 4 print sheet preview canvas cleanly without distortion.
-   */
   function applyPreviewZoom() {
     const canvas = $('ppm-final-sheet-canvas');
     const stage = $('ppm-final-stage');
@@ -1534,9 +1420,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Export multi-page print sheet PDF at exact millimeter coordinates and 300 DPI resolution.
-   */
   async function exportPdf() {
     if (!state.hasImage || state.isExporting) return;
     const layout = getCurrentSheetLayout();
@@ -1595,9 +1478,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Export 300 DPI JPG or PNG print sheet (downloads ZIP automatically if multi-page).
-   */
   async function exportRasterSheet(format = 'jpg') {
     if (!state.hasImage || state.isExporting) return;
     const layout = getCurrentSheetLayout();
@@ -1648,9 +1528,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Print exact physical paper sheets via temporary body print stage and @page sizing.
-   */
   function printSheets() {
     if (!state.hasImage) return;
     const layout = getCurrentSheetLayout();
@@ -1733,9 +1610,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Build crisp rotating SVG spinner arc element for background removal progress UI.
-   */
   function createSpinnerArcSvg() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'ppm-spinner-arc');
@@ -1758,9 +1632,6 @@ const PassportPhotoMaker = (() => {
     return svg;
   }
 
-  /**
-   * Update background segmentation status message inside Step 2 honestly.
-   */
   function renderStep2Status() {
     const statusBox = $('ppm-seg-status');
     const featherWrap = $('ppm-feather-group');
@@ -1820,9 +1691,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Determine whether background removal is finished/valid so Step 3 Print Layout can be opened.
-   */
   function canProceedPastSettings() {
     if (!state.hasImage) return false;
     if (state.bgPreset === 'original') {
@@ -1831,9 +1699,6 @@ const PassportPhotoMaker = (() => {
     return (state.segState === 'ready' && !state.segProgressText) || state.segState === 'native-alpha';
   }
 
-  /**
-   * Synchronize all HTML inputs, badges, and step buttons with state.
-   */
   function syncControlValues() {
     const dropWrap = $('ppm-upload-empty');
     const studioWrap = $('ppm-studio-shell');
@@ -1842,7 +1707,6 @@ const PassportPhotoMaker = (() => {
 
     const allowPrintSteps = canProceedPastSettings();
 
-    // Stepper & step panels
     document.querySelectorAll('#tool-passport-photo-maker .ppm-step-tab').forEach((btn) => {
       const s = Number(btn.dataset.step);
       btn.classList.toggle('is-active', s === state.step);
@@ -1859,13 +1723,11 @@ const PassportPhotoMaker = (() => {
       panel.classList.toggle('hidden', Number(panel.dataset.step) !== state.step);
     });
 
-    // File meta
     const metaEl = $('ppm-file-meta');
     if (metaEl && state.hasImage) {
       metaEl.textContent = `${state.fileName} · ${state.origWidth}×${state.origHeight} px · ${Utils.formatBytes(state.fileSize)}`;
     }
 
-    // Transform inputs
     const zoomInput = $('ppm-zoom-range');
     const zoomBadge = $('ppm-zoom-val');
     if (zoomInput) zoomInput.value = Math.round(state.zoom * 100);
@@ -1879,7 +1741,6 @@ const PassportPhotoMaker = (() => {
     const guideChk = $('ppm-guide-toggle');
     if (guideChk) guideChk.checked = state.showGuide;
 
-    // Step 2: Size presets & dimensions
     document.querySelectorAll('#tool-passport-photo-maker .ppm-size-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.preset === state.photoPreset);
     });
@@ -1897,7 +1758,6 @@ const PassportPhotoMaker = (() => {
       dimReadout.textContent = `${inStr} · ${pxW}×${pxH} px @ 300 DPI`;
     }
 
-    // Background swatches
     document.querySelectorAll('#tool-passport-photo-maker .ppm-bg-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.bg === state.bgPreset);
     });
@@ -1912,7 +1772,6 @@ const PassportPhotoMaker = (() => {
     if (trimRange) trimRange.value = state.matteTrim;
     if (trimVal) trimVal.textContent = `${state.matteTrim > 0 ? '+' : ''}${state.matteTrim}`;
 
-    // Step 3: Paper, orientation, copies, margins
     document.querySelectorAll('#tool-passport-photo-maker .ppm-paper-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.paper === state.paperPreset);
     });
@@ -1945,9 +1804,6 @@ const PassportPhotoMaker = (() => {
     });
   }
 
-  /**
-   * Re-render active UI controls and canvases for the current workflow step.
-   */
   function renderAll() {
     syncControlValues();
     renderStep2Status();
@@ -1969,9 +1825,6 @@ const PassportPhotoMaker = (() => {
     renderAll();
   }
 
-  /**
-   * Attach pointer pan and mouse wheel zoom handlers to the Step 1 crop canvas.
-   */
   function bindCropCanvasInteractions(canvas) {
     if (!canvas) return;
 
@@ -2015,9 +1868,6 @@ const PassportPhotoMaker = (() => {
     }, { passive: false });
   }
 
-  /**
-   * Initialize Passport Photo Maker DOM listeners once safely.
-   */
   function init() {
     if (initialized) return;
     const root = $('tool-passport-photo-maker');
@@ -2061,7 +1911,6 @@ const PassportPhotoMaker = (() => {
       });
     }
 
-    // Step tabs & Next/Back navigation
     root.querySelectorAll('.ppm-step-tab').forEach((btn) => {
       btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
     });
@@ -2078,7 +1927,6 @@ const PassportPhotoMaker = (() => {
     if (toStep4) toStep4.addEventListener('click', () => goToStep(4));
     if (backStep3) backStep3.addEventListener('click', () => goToStep(3));
 
-    // Step 1 transform controls
     bindCropCanvasInteractions($('ppm-edit-canvas'));
     const zoomRange = $('ppm-zoom-range');
     const zoomInBtn = $('ppm-zoom-in-btn');
@@ -2147,7 +1995,6 @@ const PassportPhotoMaker = (() => {
       });
     }
 
-    // Step 2: Size presets & custom size
     root.querySelectorAll('.ppm-size-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.photoPreset = btn.dataset.preset;
@@ -2178,7 +2025,6 @@ const PassportPhotoMaker = (() => {
       });
     });
 
-    // Step 2: Background swatches & custom picker
     root.querySelectorAll('.ppm-bg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextBg = btn.dataset.bg;
@@ -2234,7 +2080,6 @@ const PassportPhotoMaker = (() => {
       });
     }
 
-    // Step 3: Paper, orientation, copies, spacing
     root.querySelectorAll('.ppm-paper-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.paperPreset = btn.dataset.paper;
@@ -2320,7 +2165,6 @@ const PassportPhotoMaker = (() => {
       });
     }
 
-    // Step 4: Page navigation, preview zoom, exports & print
     const prevPageBtn = $('ppm-prev-page-btn');
     const nextPageBtn = $('ppm-next-page-btn');
     if (prevPageBtn) {
@@ -2362,9 +2206,6 @@ const PassportPhotoMaker = (() => {
     renderAll();
   }
 
-  /**
-   * Handle preloaded image files passed from the homepage Quick Drop Zone.
-   */
   function handleFiles(files) {
     init();
     if (files && files[0]) {
@@ -2372,9 +2213,6 @@ const PassportPhotoMaker = (() => {
     }
   }
 
-  /**
-   * Clear uploaded photo, release memory & object URLs, and restore defaults.
-   */
   function reset() {
     activeSegToken++;
     releaseCurrentImage();

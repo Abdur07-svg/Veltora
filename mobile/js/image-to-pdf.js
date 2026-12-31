@@ -384,7 +384,7 @@ const MobileImageToPdf = (() => {
             height: drawH
           });
 
-          // Cutting guide border
+
           const borderPdfY = pageH - (slot.y + slot.h);
           page.drawRectangle({
             x: slot.x,
@@ -455,7 +455,7 @@ const MobileImageToPdf = (() => {
           height: drawH
         });
 
-        // Cutting guide border
+
         const borderPdfY = pageH - (slotY + boxH);
         page.drawRectangle({
           x: slotX,
@@ -485,7 +485,7 @@ const MobileImageToPdf = (() => {
         }
       }
     } else {
-      // Standard Fit layout
+
       finalPageCount = imageItems.length;
 
       for (let i = 0; i < imageItems.length; i++) {

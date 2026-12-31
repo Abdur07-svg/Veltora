@@ -245,9 +245,7 @@ const MobileImageEngine = (() => {
     });
   }
 
-  /**
-   * Trace raster canvas into vector SVG <path> layers or wrap lossless PNG inside SVG.
-   */
+
   function canvasToSvgBlob(canvas, mode = 'embed') {
     const w = Math.max(1, canvas.width);
     const h = Math.max(1, canvas.height);
@@ -370,9 +368,7 @@ const MobileImageEngine = (() => {
     return new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
   }
 
-  /**
-   * Encode raster canvas as valid GIF89a image with adaptive 255-color palette, transparency & LZW compression.
-   */
+
   function canvasToGifBlob(canvas) {
     const w = Math.max(1, canvas.width);
     const h = Math.max(1, canvas.height);

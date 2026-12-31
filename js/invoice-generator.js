@@ -139,7 +139,6 @@ const InvoiceGenerator = (() => {
     if (dom.resetBtn) dom.resetBtn.addEventListener('click', reset);
   }
 
-  // Integer minor-unit (paise/cents) math to prevent floating-point rounding drift
   function toMinor(val) {
     const n = parseFloat(val);
     return Number.isFinite(n) ? Math.round(n * 100) : 0;
@@ -243,7 +242,6 @@ const InvoiceGenerator = (() => {
     const paper = dom.livePaper;
     paper.innerHTML = '';
 
-    // Header
     const head = el('div', { class: 'inv-paper-head' });
     const left = el('div');
     if (logoDataUrl) {
@@ -266,7 +264,6 @@ const InvoiceGenerator = (() => {
     head.appendChild(right);
     paper.appendChild(head);
 
-    // Bill To
     const meta = el('div', { class: 'inv-paper-meta-grid' });
     const billTo = el('div');
     billTo.appendChild(el('div', { style: 'font-size:0.72rem;text-transform:uppercase;color:#6E5650;font-weight:700;' }, 'Bill To'));
@@ -283,7 +280,6 @@ const InvoiceGenerator = (() => {
     meta.appendChild(termsBox);
     paper.appendChild(meta);
 
-    // Table
     const tbl = el('table', { class: 'inv-paper-table' });
     const thead = el('thead');
     const htr = el('tr');
@@ -307,7 +303,6 @@ const InvoiceGenerator = (() => {
     tbl.appendChild(tbody);
     paper.appendChild(tbl);
 
-    // Totals
     const tbox = el('div', { class: 'inv-totals-box' });
     const addTot = (label, val, grand) => {
       const r = el('div', { class: grand ? 'inv-total-row grand' : 'inv-total-row' });

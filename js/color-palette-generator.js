@@ -180,7 +180,6 @@ const ColorPaletteGenerator = (() => {
       const data = ctx.getImageData(0, 0, c.width, c.height).data;
       c.width = 0; c.height = 0;
 
-      // Simple quantized bucket histogram for dominant distinct colors
       const buckets = new Map();
       for (let i = 0; i < data.length; i += 4) {
         if (data[i + 3] < 180) continue;

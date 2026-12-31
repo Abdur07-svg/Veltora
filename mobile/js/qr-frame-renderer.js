@@ -1,18 +1,8 @@
-/**
- * Veltora — Unified QR Frame & Style Preset Renderer
- * 
- * Guarantees 100% mathematical and visual fidelity between:
- *  - Frame preset thumbnails
- *  - Live QR composite preview
- *  - High-resolution PNG, SVG, and PDF exports
- * 
- * Uses a single source of truth for all 52 Frame Presets across 7 themes.
- */
+
 
 (function(global) {
   'use strict';
 
-  // 1. Single Source of Truth: All 52 Frame Preset Templates
   const FRAME_TEMPLATES = {
   "none": {
     "type": "none",
@@ -640,7 +630,6 @@
   }
 };
 
-  // 2. Mini QR Code vector snippet for thumbnail previews
   function miniQr(x, y, s = 0.42, color = '#334155') {
     return `
       <g transform="translate(${x}, ${y}) scale(${s})">
@@ -667,13 +656,11 @@
     `;
   }
 
-  // 3. Fast SVG Generator for 45 Style Preset Thumbnails (Preserved Exactly)
   function generateStyleThumbnailSvg(preset) {
     const fg = preset.fgColor || '#121214';
     const bg = preset.bgColor || '#FFFFFF';
     const eye = preset.eyeColor || fg;
 
-    // Corner square path according to preset.cornerSq
     let sqPath = (cx, cy) => `<rect x="${cx - 6}" y="${cy - 6}" width="12" height="12" fill="none" stroke="${eye}" stroke-width="2.5"/>`;
     if (preset.cornerSq === 'dot') {
       sqPath = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="6.2" fill="none" stroke="${eye}" stroke-width="2.5"/>`;
@@ -681,13 +668,11 @@
       sqPath = (cx, cy) => `<rect x="${cx - 6}" y="${cy - 6}" width="12" height="12" rx="4" fill="none" stroke="${eye}" stroke-width="2.5"/>`;
     }
 
-    // Corner dot path
     let dotPath = (cx, cy) => `<rect x="${cx - 2.5}" y="${cy - 2.5}" width="5" height="5" fill="${eye}"/>`;
     if (preset.cornerDot === 'dot') {
       dotPath = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="2.8" fill="${eye}"/>`;
     }
 
-    // Body module path according to preset.pattern
     let mod = (x, y) => `<rect x="${x}" y="${y}" width="2.4" height="2.4" fill="${fg}"/>`;
     if (preset.pattern === 'dots') {
       mod = (x, y) => `<circle cx="${x + 1.2}" cy="${y + 1.2}" r="1.2" fill="${fg}"/>`;
@@ -725,7 +710,6 @@
     return svg.trim();
   }
 
-  // Check whether a frame design has CTA text support
   function isFrameCtaSupported(frameType) {
     if (!frameType || frameType === 'none') return false;
     const def = FRAME_TEMPLATES[frameType];
@@ -734,7 +718,6 @@
     return all.includes('<text');
   }
 
-  // 4. Fast SVG Generator for 52 Frame Preset Thumbnails
   function generateFrameThumbnailSvg(framePreset) {
     if (!framePreset) return '';
     const def = FRAME_TEMPLATES[framePreset.type] || FRAME_TEMPLATES['none'];
@@ -759,7 +742,6 @@
     `.trim();
   }
 
-  // Helper: Draw rounded rect
   function drawRoundRect(ctx, x, y, w, h, r) {
     if (typeof ctx.roundRect === 'function') {
       ctx.roundRect(x, y, w, h, r);
@@ -777,7 +759,6 @@
     ctx.arcTo(x, y, x + rad, y, rad);
   }
 
-  // 5. Deterministic Vector Element Drawing for Canvas
   function drawVectorSnippet(ctx, snippet, textValue, frameColor, bgColor, textColor) {
     if (!snippet) return;
 
@@ -812,7 +793,6 @@
 
       if (strokeDash) ctx.setLineDash(strokeDash);
 
-      // Custom color overrides if user explicitly customized colors
       if (frameColor && (fill === '#1E293B' || fill === '#0F172A' || fill === '#18181B')) {
         fill = frameColor;
       }
@@ -927,7 +907,6 @@
         const fontFamily = attrs['font-family'] || 'Inter, sans-serif';
         const anchor = attrs['text-anchor'] || 'start';
 
-        // Auto-scale font size if text is longer so it never clips or overflows
         const maxExpectedChars = 8;
         if (textContent.length > maxExpectedChars) {
           const scaleDown = maxExpectedChars / textContent.length;
@@ -958,7 +937,6 @@
     }
   }
 
-  // 6. Draw Label Text Customization
   function drawLabelText(ctx, labelConfig, canvasW, canvasH, pos, fontSize, pad) {
     if (!labelConfig || !labelConfig.text || !labelConfig.text.trim()) return;
 
@@ -1032,7 +1010,6 @@
     ctx.restore();
   }
 
-  // 7. Main Preview & Export Composite Canvas Renderer
   function renderComposite(baseQRCanvas, framePreset, frameOptions, labelConfig) {
     if (!baseQRCanvas) return null;
 
@@ -1089,20 +1066,16 @@
       ctx.translate(frameOffsetX, frameOffsetY);
       ctx.scale(S, S);
 
-      // 1. Draw frame elements behind the QR
       drawVectorSnippet(ctx, def.beforeSvg, opts.text, opts.color, opts.bgColor, opts.textColor);
 
-      // 2. Draw base QR code at exact normalized coordinates
       const box = def.qrBox;
       ctx.drawImage(baseQRCanvas, box.x, box.y, box.size, box.size);
 
-      // 3. Draw frame elements in front of the QR
       drawVectorSnippet(ctx, def.afterSvg, opts.text, opts.color, opts.bgColor, opts.textColor);
 
       ctx.restore();
     }
 
-    // 4. Draw label text if active
     if (hasLabel) {
       drawLabelText(ctx, labelConfig, totalW, totalH, labelPos, labelFontSize, labelPad);
     }
@@ -1110,7 +1083,6 @@
     return outCanvas;
   }
 
-  // 8. Vector SVG Export Generator
   function getCompositeSvg(baseQRCanvas, framePreset, frameOptions, labelConfig) {
     const preset = framePreset || { id: 'frame-none', type: 'none', defaultText: '' };
     const opts = Object.assign({
@@ -1151,7 +1123,6 @@
 </svg>`.trim();
   }
 
-  // 9. Exported Module Interface
   const QRFrameRenderer = {
     FRAME_TEMPLATES: FRAME_TEMPLATES,
     renderComposite: renderComposite,

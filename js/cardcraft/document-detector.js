@@ -1,13 +1,8 @@
-/**
- * CARDCRAFT Document Detector for Veltora PVC Card Maker
- * Intelligent in-browser detection of PAN, Aadhaar, and Voter ID cards.
- * Combines OpenCV edge-detection with fallback heuristic scanning.
- * 100% Client-side processing. Zero cloud calls.
- */
+
 window.CardCraftDetector = (function () {
   'use strict';
 
-  const CR80_ASPECT_RATIO = 85.60 / 53.98; // 1.58577
+  const CR80_ASPECT_RATIO = 85.60 / 53.98;
 
   function isOpenCVReady() {
     return typeof window.cv !== 'undefined' && typeof window.cv.Mat === 'function';
@@ -15,7 +10,7 @@ window.CardCraftDetector = (function () {
 
   function getExpectedRegion(docType, pageHeight) {
     if (docType === 'voter') {
-      // e-EPIC / Voter ID cards are located in the UPPER portion
+
       return {
         name: 'top',
         minY: Math.round(pageHeight * 0.02),
@@ -23,7 +18,7 @@ window.CardCraftDetector = (function () {
         idealCenterY: Math.round(pageHeight * 0.22)
       };
     } else if (docType === 'pan' || docType === 'aadhaar') {
-      // e-PAN and e-Aadhaar cards are located in the LOWER portion
+
       return {
         name: 'bottom',
         minY: Math.round(pageHeight * 0.48),
@@ -126,7 +121,6 @@ window.CardCraftDetector = (function () {
       };
     }
 
-    // Explicit single-card mode (used for Back Side uploads and single camera photos)
     if (docType === 'single') {
       const singlePhotoResult = runSinglePhysicalCardDetection(sourceCanvas);
       if (singlePhotoResult && singlePhotoResult.success) {
@@ -134,7 +128,6 @@ window.CardCraftDetector = (function () {
       }
     }
 
-    // For Ayushman Bharat / PM-JAY PDFs & card exports, trim white margins cleanly or detect A4 cutouts
     if (docType === 'ayushman') {
       const ayushmanResult = runHeuristicDetection(sourceCanvas, 'ayushman');
       if (ayushmanResult && ayushmanResult.success && ayushmanResult.boxes && ayushmanResult.boxes.length > 0) {
@@ -142,8 +135,6 @@ window.CardCraftDetector = (function () {
       }
     }
 
-    // For known Indian ID sheet formats (PAN, Voter e-EPIC, Aadhaar), check sheet layout first;
-    // if input is a camera photo of a single physical card, fall back cleanly to single-card detection
     if (docType === 'pan' || docType === 'voter' || docType === 'aadhaar') {
       const layoutResult = runHeuristicDetection(sourceCanvas, docType);
       if (layoutResult && layoutResult.success && layoutResult.boxes && layoutResult.boxes.length > 0) {
@@ -151,7 +142,6 @@ window.CardCraftDetector = (function () {
       }
     }
 
-    // Try OpenCV edge detection for generic / auto / tilted card scans
     if (isOpenCVReady()) {
       try {
         const cvResult = runOpenCVDetection(sourceCanvas, docType);
@@ -176,19 +166,16 @@ window.CardCraftDetector = (function () {
       }
     }
 
-    // Single physical card camera-photo fallback before generic center crop
     const singleFallback = runSinglePhysicalCardDetection(sourceCanvas);
     if (singleFallback && singleFallback.success) {
       return singleFallback;
     }
 
-    // Run heuristic border & region detection
     const heuristicResult = runHeuristicDetection(sourceCanvas, docType);
     if (heuristicResult && heuristicResult.success) {
       return heuristicResult;
     }
 
-    // Fallback: full page search if specific region had no result
     const fullPageResult = runHeuristicDetection(sourceCanvas, 'auto');
     if (fullPageResult && fullPageResult.boxes.length > 0) {
       return fullPageResult;
@@ -270,7 +257,6 @@ window.CardCraftDetector = (function () {
             }
           }
 
-          // Verify candidate actually has non-blank card content
           if (hasCardContent(tCtx, rect.x, rect.y, rect.width, rect.height)) {
             candidateBoxes.push({
               x: Math.round(rx),
@@ -358,7 +344,6 @@ window.CardCraftDetector = (function () {
       rowMeans[dy] = count / subW;
     }
 
-    // Group contiguous dense card rows (>= 30% coverage) & pick the tallest card cluster
     const segments = [];
     let inSeg = false;
     let segStart = 0;
@@ -406,7 +391,6 @@ window.CardCraftDetector = (function () {
     const subW = x1 - x0;
     if (subH < 20 || subW < 30) return null;
 
-    // Estimate local bright paper luminance (85th percentile on strided samples)
     const samples = [];
     for (let dy = 0; dy < subH; dy += 2) {
       const y = y0 + dy;
@@ -654,7 +638,6 @@ window.CardCraftDetector = (function () {
       }
     }
 
-    // +/- 1px tolerance band + prefix sums for O(1) perimeter coverage
     const W1 = W + 1;
     const pehb = new Float32Array(H * W1);
     const pevb = new Float32Array((H + 1) * W);
@@ -760,7 +743,7 @@ window.CardCraftDetector = (function () {
     const isWhiteSheet = isLikelyWhitePrintableSheet(fullData, W, H);
 
     if (docType === 'pan') {
-      // e-PAN sheet: Cyan Front & Back cards live side-by-side in the LOWER section (0.62*H .. 0.995*H)
+
       const y0 = Math.round(H * 0.62);
       const y1 = Math.round(H * 0.995);
       const detectedFront = fullData ? findPanColoredCard(fullData, W, H, y0, y1, Math.round(W * 0.02), Math.round(W * 0.50)) : null;
@@ -803,7 +786,6 @@ window.CardCraftDetector = (function () {
         };
       }
 
-      // Secondary check for rectangular blue/dark-framed PAN sheets (e.g. Sample PAN / bordered sheets)
       if (fullData && isWhiteSheet) {
         const recFront = findVoterRectCard(fullData, W, H, y0, y1, Math.round(W * 0.01), Math.round(W * 0.495));
         const recBack = findVoterRectCard(fullData, W, H, y0, y1, Math.round(W * 0.505), Math.round(W * 0.99));
@@ -821,14 +803,13 @@ window.CardCraftDetector = (function () {
         }
       }
 
-      // Check for single physical PAN card photo (e.g. phone camera photo on desk/keyboard)
       const singlePanPhoto = runSinglePhysicalCardDetection(canvas);
       if (singlePanPhoto && !isWhiteSheet) {
         return singlePanPhoto;
       }
 
       if (isWhiteSheet) {
-        // Calibrated fallback matching full e-PAN sheet layout (works for B&W scanned sheets)
+
         const cardW = Math.round(W * 0.422);
         const cardH = Math.round(cardW / CR80_ASPECT_RATIO);
         const cardY = Math.min(H - cardH - 4, Math.round(H * 0.785));
@@ -856,7 +837,7 @@ window.CardCraftDetector = (function () {
     }
 
     if (docType === 'voter') {
-      // e-EPIC Voter Card sheet: Closed rectangular Front & Back cards in UPPER portion (0.02*H .. 0.40*H)
+
       const y0 = Math.round(H * 0.02);
       const y1 = Math.round(H * 0.40);
       const detectedFront = fullData ? findVoterRectCard(fullData, W, H, y0, y1, Math.round(W * 0.01), Math.round(W * 0.495)) : null;
@@ -885,7 +866,6 @@ window.CardCraftDetector = (function () {
         };
       }
 
-      // Check for single physical Voter ID card photo (e.g. phone photo on desk)
       const singleVoterPhoto = runSinglePhysicalCardDetection(canvas);
       if (singleVoterPhoto && !isWhiteSheet) {
         return singleVoterPhoto;
@@ -918,7 +898,7 @@ window.CardCraftDetector = (function () {
     }
 
     if (docType === 'aadhaar') {
-      // Aadhaar: LOWER portion bounded by vertical outer/center frame lines & horizontal -✂- cut line
+
       if (fullData) {
         const vy0 = Math.round(H * 0.68);
         const vy1 = Math.round(H * 0.84);
@@ -926,7 +906,6 @@ window.CardCraftDetector = (function () {
         const midCol = findAadhaarDarkestCol(fullData, W, vy0, vy1, Math.round(W * 0.43), Math.round(W * 0.57));
         const rightCol = findAadhaarDarkestCol(fullData, W, vy0, vy1, Math.round(W * 0.86), Math.round(W * 0.98));
 
-        // Verify ALL THREE vertical borders (outer left, center fold, outer right) exist compared to interior
         const xInStart = Math.min(W - 1, leftCol.x + Math.max(8, Math.round(W * 0.02)));
         const xInEnd = Math.max(xInStart + 1, rightCol.x - Math.max(8, Math.round(W * 0.02)));
         const interiorSamples = [];
@@ -973,7 +952,6 @@ window.CardCraftDetector = (function () {
           };
         }
 
-        // Secondary Aadhaar detector for rectangular/bordered cards without full-page vertical borders (e.g. Sample Aadhaar)
         const recFront = findVoterRectCard(fullData, W, H, Math.round(H * 0.64), Math.round(H * 0.98), Math.round(W * 0.01), Math.round(W * 0.495));
         const recBack = findVoterRectCard(fullData, W, H, Math.round(H * 0.64), Math.round(H * 0.98), Math.round(W * 0.505), Math.round(W * 0.99));
         if (recFront && recBack) {
@@ -990,7 +968,6 @@ window.CardCraftDetector = (function () {
         }
       }
 
-      // Check for single physical Aadhaar card photo
       const singleAadhaarPhoto = runSinglePhysicalCardDetection(canvas);
       if (singleAadhaarPhoto && !isWhiteSheet) {
         return singleAadhaarPhoto;
@@ -1025,7 +1002,6 @@ window.CardCraftDetector = (function () {
     if (docType === 'ayushman') {
       const ratio = W / H;
 
-      // Case 1: Full-bleed or thinly margined landscape Ayushman Card page (e.g. 2-page PM-JAY / MMSBY PDF)
       if (ratio >= 1.25 && ratio <= 2.45) {
         let trimX0 = 0, trimY0 = 0, trimX1 = W - 1, trimY1 = H - 1;
         if (fullData) {
@@ -1084,7 +1060,6 @@ window.CardCraftDetector = (function () {
         }
       }
 
-      // Case 2: A4 / portrait sheet containing Front & Back cards (side-by-side or stacked)
       if (fullData && isWhiteSheet) {
         const leftCard = findPanColoredCard(fullData, W, H, Math.round(H * 0.04), Math.round(H * 0.96), Math.round(W * 0.02), Math.round(W * 0.50));
         const rightCard = findVoterRectCard(fullData, W, H, Math.round(H * 0.04), Math.round(H * 0.96), Math.round(W * 0.50), Math.round(W * 0.98)) ||
@@ -1134,14 +1109,12 @@ window.CardCraftDetector = (function () {
         }
       }
 
-      // Case 3: Physical PVC Ayushman card photo taken with camera
       const singleAyushmanPhoto = runSinglePhysicalCardDetection(canvas);
       if (singleAyushmanPhoto) {
         return singleAyushmanPhoto;
       }
     }
 
-    // Generic fallback for custom / auto / single card
     const singleGeneric = runSinglePhysicalCardDetection(canvas);
     if (singleGeneric) {
       return singleGeneric;

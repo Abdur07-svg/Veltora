@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Veltora Standalone Info Pages (About, Privacy Center, Terms of Use)
-   Built atop Stitch Papercraft tokens in style.css — Mobile-First Responsive
-   ========================================================================== */
+
 
 .info-main {
   padding: 24px 0 56px;
@@ -13,7 +10,6 @@
   gap: 20px;
 }
 
-/* Header navigation overrides for multi-page active highlight */
 .info-nav-active {
   color: var(--color-primary) !important;
   border-bottom: 2px solid var(--color-primary);
@@ -23,11 +19,37 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-md);
+  padding: 28px 28px 26px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.info-hero-card.info-hero-privacy {
+  background-color: var(--inverse-surface);
+  border-color: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+}
+
+.info-hero-card.info-hero-privacy .info-hero-title {
+  color: var(--inverse-on-surface);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.info-hero-card.info-hero-privacy .info-hero-subtitle,
+.info-hero-card.info-hero-privacy .info-hero-desc,
+.info-hero-card.info-hero-privacy p {
+  color: var(--inverse-on-surface) !important;
+  opacity: 0.88;
+}
+
+.info-hero-card.info-hero-privacy .info-eyebrow {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border-color: transparent;
 }
 
 .info-hero-top {
@@ -102,7 +124,6 @@
   padding-top: 4px;
 }
 
-/* Quick Jump Pills */
 .info-jump-bar {
   display: flex;
   flex-wrap: wrap;
@@ -128,7 +149,6 @@
   background: var(--bg-secondary);
 }
 
-/* Section Cards */
 .info-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -197,7 +217,6 @@
   font-weight: 400;
 }
 
-/* Privacy Center Storage & Browser Capabilities Widgets */
 .storage-widget {
   display: flex;
   flex-wrap: wrap;
@@ -289,7 +308,6 @@
   border-color: var(--color-warning);
 }
 
-/* Numbered Terms / Sections */
 .terms-section-list {
   display: flex;
   flex-direction: column;
@@ -340,7 +358,6 @@
   display: none;
 }
 
-/* In-Page Feedback Modal for Info Pages */
 .info-fb-backdrop {
   position: fixed;
   inset: 0;

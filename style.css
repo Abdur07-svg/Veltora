@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Veltora Design System — Stitch Papercraft (Desktop & Mobile Browser)
-   ========================================================================== */
+
 
 :root {
   --fs-xs: 0.75rem;
@@ -29,7 +27,6 @@
   --transition-surface: 240ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Light Theme — Warm Papercraft Ivory (Stitch Default) */
 :root[data-theme="light"], html:not([data-theme]) {
   --bg-app: #FDF9F1;
   --bg-secondary: #F7F3EB;
@@ -107,7 +104,6 @@
   --jk-ink: #111111;
 }
 
-/* Dark Theme — Stitch Charcoal Papercraft Ink */
 :root[data-theme="dark"] {
   --bg-app: #14130F;
   --bg-secondary: #1C1C17;
@@ -253,17 +249,12 @@ kbd {
   display: none !important;
 }
 
-/* Mobile-First Container (360px base -> Desktop 1152px max-w-6xl) */
 .container {
   width: 100%;
   max-width: 1152px;
   margin: 0 auto;
   padding: 0 16px;
 }
-
-/* ==========================================================================
-   Papercraft Top Navigation Header (Mobile & Desktop)
-   ========================================================================== */
 
 .site-header {
   position: sticky;
@@ -320,7 +311,6 @@ kbd {
   font-weight: 600;
 }
 
-/* Desktop nav hidden on mobile by default */
 .nav-menu-wrap {
   display: none;
 }
@@ -538,7 +528,6 @@ body.is-native-app #apk-download-btn {
   height: 16px;
 }
 
-/* Smooth Browser View Transitions & Color Fallback for Theme Switching */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -571,7 +560,6 @@ html.theme-transitioning .panel-card {
   height: 18px;
 }
 
-/* Mobile Drawer */
 .mobile-nav-backdrop {
   display: none;
   position: fixed;
@@ -666,10 +654,6 @@ html.theme-transitioning .panel-card {
   background-color: var(--bg-surface-hover);
 }
 
-/* ==========================================================================
-   Papercraft Hero + Layered Stack Dropzone + Search + Category Chips
-   ========================================================================== */
-
 .hero-section {
   padding: 20px 0 18px;
   background-color: var(--bg-app);
@@ -757,7 +741,6 @@ html.theme-transitioning .panel-card {
   flex-shrink: 0;
 }
 
-/* Layered 2-Sheet Papercraft Stack Dropzone */
 .qd-papercraft-stack {
   position: relative;
   padding: 6px 0 0 6px;
@@ -841,7 +824,6 @@ html.theme-transitioning .panel-card {
   gap: 14px;
 }
 
-/* Drag-Over State */
 .universal-dropzone.quick-drop-surface.drag-active .quick-drop-stage,
 .universal-dropzone.quick-drop-surface[data-state="drag-over"] .quick-drop-stage {
   background-color: var(--color-primary);
@@ -878,7 +860,6 @@ html.theme-transitioning .panel-card {
   color: var(--on-primary);
 }
 
-/* Processing State */
 .quick-drop-surface.qd-state-processing .quick-drop-stage {
   border-style: solid;
   border-color: var(--color-primary);
@@ -891,7 +872,6 @@ html.theme-transitioning .panel-card {
   color: var(--color-primary);
 }
 
-/* Success State */
 .quick-drop-surface.qd-state-success {
   border-color: var(--color-secondary);
 }
@@ -909,7 +889,6 @@ html.theme-transitioning .panel-card {
   color: var(--color-secondary);
 }
 
-/* Invalid & Error States */
 .quick-drop-surface.qd-state-invalid {
   border-color: var(--color-warning);
 }
@@ -942,7 +921,6 @@ html.theme-transitioning .panel-card {
   color: var(--color-danger);
 }
 
-/* Dropzone Copy Typography */
 .quick-drop-copy {
   max-width: 520px;
 }
@@ -1005,7 +983,6 @@ html.theme-transitioning .panel-card {
   color: var(--color-danger);
 }
 
-/* File Row Preview (Static) */
 .quick-drop-file-row {
   width: 100%;
   display: flex;
@@ -1088,7 +1065,6 @@ html.theme-transitioning .panel-card {
   height: 15px;
 }
 
-/* Action Button + Mono Format Hint */
 .quick-drop-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1126,7 +1102,6 @@ html.theme-transitioning .panel-card {
   color: var(--text-secondary);
 }
 
-/* Primary Search Bar + Category Navigation */
 .search-controls-section {
   padding: 6px 0 18px;
   background-color: var(--bg-app);
@@ -1161,7 +1136,7 @@ html.theme-transitioning .panel-card {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 0 42px 0 40px;
-  font-size: 16px; /* Prevents iOS auto-zoom */
+  font-size: 16px;
   color: var(--text-primary);
   box-shadow: var(--shadow-sm);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -1215,7 +1190,6 @@ html.theme-transitioning .panel-card {
   pointer-events: none;
 }
 
-/* Primary Category Chips (Papercraft Square-Rounded Tabs) */
 .category-nav-row {
   display: flex;
   flex-wrap: wrap;
@@ -1265,7 +1239,6 @@ html.theme-transitioning .panel-card {
   box-shadow: var(--shadow-xs);
 }
 
-/* Secondary Action Filter Select */
 .secondary-filter-select {
   flex: 0 0 auto;
   height: 34px;
@@ -1279,10 +1252,6 @@ html.theme-transitioning .panel-card {
   font-weight: 400;
   cursor: pointer;
 }
-
-/* ==========================================================================
-   Popular Tools (Papercraft Featured Cards — 1-Col Mobile -> 2-Col -> 3-Col Desktop)
-   ========================================================================== */
 
 .discovery-section {
   padding: 8px 0 18px;
@@ -1438,10 +1407,6 @@ html.theme-transitioning .panel-card {
   transform: translateX(2px);
 }
 
-/* ==========================================================================
-   All Tools Directory (Papercraft Cards Grid & Tactile Pagination)
-   ========================================================================== */
-
 .tools-section {
   padding: 8px 0 44px;
 }
@@ -1530,7 +1495,6 @@ html.theme-transitioning .panel-card {
   transform: rotate(-6deg);
 }
 
-/* JellyKit-style pastel category badges across all 53 tools & nav dropdown items */
 .tool-card[data-tool^="pdf-"] .tool-card-icon,
 .dropdown-item[data-tool^="pdf-"] .dropdown-item-icon {
   --jk-cat: var(--jk-coral);
@@ -1685,7 +1649,6 @@ html.theme-transitioning .panel-card {
   border-radius: var(--radius-md);
 }
 
-/* Pagination (Borderless Mobile-First Layout) */
 .tools-pagination {
   display: flex;
   flex-direction: column;
@@ -1820,10 +1783,6 @@ html.theme-transitioning .panel-card {
   }
 }
 
-/* ==========================================================================
-   Command Palette Modal (Ctrl + K)
-   ========================================================================== */
-
 .command-palette-modal .modal-backdrop {
   background-color: rgba(0, 0, 0, 0.55);
 }
@@ -1956,10 +1915,6 @@ html.theme-transitioning .panel-card {
   display: none;
   gap: 12px;
 }
-
-/* ==========================================================================
-   Individual Tool Workspace (Mobile-First Order & Compact Controls)
-   ========================================================================== */
 
 .active-tool-view {
   padding: 14px 0 48px;
@@ -2121,7 +2076,6 @@ html.theme-transitioning .panel-card {
   stroke-width: 2.25;
 }
 
-/* Match each workspace dropzone badge color to its tool card category */
 [id^="tool-pdf-"] .dropzone-icon-wrap {
   --jk-cat: var(--jk-coral);
 }
@@ -2202,7 +2156,6 @@ html.theme-transitioning .panel-card {
   transition: width 160ms ease;
 }
 
-/* Mobile-First Workspace Grid: 1-Col Stack -> 2-Col Desktop */
 .workspace-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -2268,7 +2221,7 @@ html.theme-transitioning .panel-card {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-size: 16px; /* prevents iOS zoom */
+  font-size: 16px;
 }
 
 textarea.form-control {
@@ -2342,10 +2295,6 @@ textarea.form-control {
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
-
-/* ==========================================================================
-   Touch-Friendly Buttons
-   ========================================================================== */
 
 .btn {
   display: inline-flex;
@@ -2446,10 +2395,6 @@ textarea.form-control {
 .button-group-row .btn {
   width: 100%;
 }
-
-/* ==========================================================================
-   Preview Stages, Metrics & File Lists
-   ========================================================================== */
 
 .preview-comparison-grid {
   display: grid;
@@ -2757,10 +2702,6 @@ textarea.form-control {
 .color-picker-wrap { display: flex; align-items: center; gap: 8px; }
 .color-input { width: 38px; height: 36px; border: 1px solid var(--border-color); border-radius: var(--radius-xs); background: var(--bg-input); padding: 2px; }
 
-/* ==========================================================================
-   Toast, Modals & Secondary Stack
-   ========================================================================== */
-
 .toast-container { position: fixed; bottom: 16px; left: 12px; right: 12px; z-index: 9999; display: flex; flex-direction: column; gap: 6px; pointer-events: none; align-items: center; }
 .toast-message {
   pointer-events: auto;
@@ -2862,10 +2803,6 @@ textarea.form-control {
 .related-tool-item:hover { border-color: var(--color-primary); }
 .related-tool-item strong { display: block; font-size: 0.92rem; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); }
 .related-tool-item span { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); }
-
-/* ==========================================================================
-   Footer — Papercraft Container-Low Shelf (Mobile & Desktop)
-   ========================================================================== */
 
 .site-footer {
   margin-top: auto;
@@ -3017,10 +2954,6 @@ body.is-native-app #footer-apk-link {
   color: var(--text-primary);
 }
 
-/* ==========================================================================
-   Remaining Tool Utilities (Thumbnails, Reorder, Color Picker, Previewer, Batch)
-   ========================================================================== */
-
 .pages-thumbnail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-height: 440px; overflow-y: auto; }
 .page-thumbnail-card { position: relative; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 6px; text-align: center; cursor: pointer; }
 .page-thumbnail-card.selected { border-color: var(--color-primary); background-color: var(--color-primary-bg); }
@@ -3089,11 +3022,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   }
 }
 
-/* ==========================================================================
-   Progressive Enhancement Breakpoints (Mobile -> Tablet -> Laptop -> Desktop)
-   ========================================================================== */
-
-/* >= 480px: Large Phones */
 @media (min-width: 480px) {
   .container { padding: 0 18px; }
   .hero-title { font-size: 1.7rem; }
@@ -3110,7 +3038,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   .renamer-arrow { display: inline; color: var(--color-primary); }
 }
 
-/* >= 640px: Small Tablets / Landscape Mobile */
 @media (min-width: 640px) {
   .apk-download-btn { display: inline-flex; }
   .universal-dropzone.quick-drop-surface { padding: 20px; }
@@ -3135,7 +3062,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   .toast-container { left: auto; right: 20px; bottom: 20px; align-items: flex-end; }
 }
 
-/* >= 768px: Tablet & Laptop Navigation (md) */
 @media (min-width: 768px) {
   .container { padding: 0 24px; }
   .nav-menu-wrap { display: flex; }
@@ -3227,7 +3153,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   }
 }
 
-/* >= 1024px: Laptop & Desktop (1024px - 1440px+) */
 @media (min-width: 1024px) {
   .nav-container { min-height: 62px; }
   .hero-section { padding: 44px 0 28px; }
@@ -3249,7 +3174,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   }
   .tool-header-info h1 { font-size: 2.75rem; line-height: 1.12; }
 }
-
 
 #i2p-image-list {
   display: flex;
@@ -4896,7 +4820,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
 }
 
-
 .qr-studio-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -5201,8 +5124,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   gap: 10px;
 }
 
-
-
 .qr-preview-card {
   position: -webkit-sticky;
   position: sticky;
@@ -5478,7 +5399,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
-
 .qr-customizer-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -5541,7 +5461,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   margin-bottom: 4px;
 }
 
-
 .qr-theme-nav {
   display: flex;
   gap: 6px;
@@ -5575,7 +5494,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   color: var(--on-primary);
   font-weight: 600;
 }
-
 
 .qr-gallery-grid {
   display: grid;
@@ -5684,7 +5602,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   font-weight: 600;
 }
 
-
 .qr-frame-settings-card {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
@@ -5702,7 +5619,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
     flex-direction: column;
   }
 }
-
 
 .qr-section-title-row {
   display: flex;
@@ -5787,8 +5703,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   border-color: var(--color-primary) !important;
   box-shadow: var(--shadow-xs);
 }
-
-
 
 .qr-type-section-header {
   margin-bottom: 8px;
@@ -5911,9 +5825,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   vertical-align: middle;
 }
 
-/* ==========================================================================
-   MOBILE WORKSPACE & FORM GRID SAFETY (NON-PVC TOOLS)
-   ========================================================================== */
 .workspace-body {
   display: flex;
   flex-direction: column;
@@ -5959,7 +5870,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   margin-bottom: 12px;
 }
 
-/* qr-controls-card sits directly inside .tool-workspace-container without a redundant double outer box */
 .panel-card.qr-controls-card,
 .qr-controls-card {
   background: transparent;
@@ -6267,10 +6177,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
     gap: 6px;
   }
 }
-
-/* ==========================================================================
-   Passport Photo Maker (#tool-passport-photo-maker)
-   ========================================================================== */
 
 #tool-passport-photo-maker .ppm-privacy-bar {
   display: flex;
@@ -6861,7 +6767,6 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   }
 }
 
-/* Browser Feedback & Issue Form Modal */
 .web-fb-chips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -6916,7 +6821,4 @@ pre, code { word-break: break-all; white-space: pre-wrap; max-width: 100%; }
   line-height: 1.45;
   color: var(--text-secondary);
 }
-
-
-
 

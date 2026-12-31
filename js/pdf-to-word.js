@@ -19,14 +19,14 @@ const PDFToWord = (() => {
       file: null,
       pdfDoc: null,
       pageCount: 0,
-      docType: null, // 'text' | 'scanned' | 'mixed'
+      docType: null,
       pageAnalysis: [],
-      conversionMode: 'editable', // 'editable' | 'original' | 'hybrid'
-      detectMode: 'auto', // 'auto' | 'ocr'
+      conversionMode: 'editable',
+      detectMode: 'auto',
       ocrLang: 'eng',
       imageQuality: 2.0,
       pageRangeText: '',
-      orientation: 'auto', // 'auto' | 'portrait' | 'landscape'
+      orientation: 'auto',
       preservePageBreaks: true,
       keepParagraphs: true,
       basicFormatting: true,
@@ -34,7 +34,7 @@ const PDFToWord = (() => {
       cancelRequested: false,
       ocrWorker: null,
       ocrWorkerLang: null,
-      pages: [], // [{ pageNum, source, originalText, text, headings, ptW, ptH, rotation, imageBytes, imageMime, previewUrl, canvasW, canvasH, overlayLines, avgConf, hybridFallback, fallbackReason }]
+      pages: [],
       warnings: [],
       viewMode: 'all',
       activePageIdx: 0,
@@ -159,7 +159,6 @@ const PDFToWord = (() => {
     if (dom.removeBtn) dom.removeBtn.addEventListener('click', () => reset());
     if (dom.newDocBtn) dom.newDocBtn.addEventListener('click', () => reset());
 
-    // 3 conversion mode cards
     [dom.cmodeEditable, dom.cmodeOriginal, dom.cmodeHybrid].forEach((btn) => {
       if (!btn) return;
       btn.addEventListener('click', () => {
@@ -381,7 +380,7 @@ const PDFToWord = (() => {
         if (dom.fileIconFallback) dom.fileIconFallback.classList.add('hidden');
       }
     } catch (_) {
-      // Keep fallback icon silently
+
     }
   }
 
@@ -833,7 +832,7 @@ const PDFToWord = (() => {
             }
           }
         } else {
-          // HYBRID MODE: high-res page image + positioned OCR/text bounding boxes (with honest companion fallback!)
+
           showProgress(pctBase + 4, `Hybrid processing page ${pageNum} (${idx + 1}/${total})...`, 'Rendering page image + bounding-box analysis');
           await yieldToUI();
           let rendered = null;
@@ -1236,7 +1235,7 @@ const PDFToWord = (() => {
           };
         });
       } else {
-        // HYBRID MODE
+
         for (const p of state.pages) {
           const { w, h } = resolvePageSizePt(p.ptW, p.ptH);
           const pageTwW = Math.round(w * PT_TO_TWIP);
@@ -1290,7 +1289,7 @@ const PDFToWord = (() => {
               children: [bgParagraph, ...frames]
             });
           } else {
-            // Honest companion fallback: Page image intact + separate editable OCR text section!
+
             sections.push({
               properties: {
                 page: {

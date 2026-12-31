@@ -173,7 +173,7 @@ const MobileApp = (() => {
         MobileUtils.showToast('Locked PDF selected. You can unlock it when processing.', 'info');
       }
     } catch (err) {
-      // Non-password issues will be reported cleanly when running the tool
+
     }
   }
 
@@ -594,7 +594,7 @@ const MobileApp = (() => {
             }
           }
           toRemove.forEach((k) => localStorage.removeItem(k));
-        } catch (_e) { /* ignore storage errors */ }
+        } catch (_e) {  }
 
         document.documentElement.setAttribute('data-theme', 'light');
         const themeToggle = document.getElementById('toggle-dark-mode');
@@ -957,7 +957,7 @@ const MobileApp = (() => {
 
     readingNativeIncoming = true;
     try {
-      // Keep base64 IPC chunks <= 128 KB raw (~350 KB UTF-16) so Android's 1 MB Binder cap never truncates.
+
       const CHUNK_SIZE = 131072;
       const reconstructedFiles = [];
 
@@ -1657,7 +1657,6 @@ const MobileApp = (() => {
       });
     }
 
-    // Two-finger pinch zoom with strict zoom-out limit at 1.0x (100% fit width)
     let isPinching = false;
     let pinchStartDist = 0;
     let pinchStartScale = 1.0;
@@ -2323,7 +2322,6 @@ const MobileApp = (() => {
 
       if (activePreviewPage >= totalPages) activePreviewPage = Math.max(0, totalPages - 1);
 
-      // Immediately clear stale overlay before loading/rendering
       if (sigOverlay) sigOverlay.classList.add('hidden');
       if (sigImgEl) sigImgEl.src = '';
 
@@ -2450,7 +2448,6 @@ const MobileApp = (() => {
         return;
       }
 
-      // Default Fit
       const curItem = imageItems[activePreviewPage];
       if (!curItem) return;
 

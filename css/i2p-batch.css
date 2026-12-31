@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Veltora — Image to PDF (Compact, Clean Jellykit-Inspired UX)
-   Simple flow: Upload -> Arrange -> Settings -> Create PDF -> Download
-   ========================================================================== */
+
 
 #tool-image-to-pdf {
   max-width: 960px;
@@ -14,7 +11,6 @@
   gap: 14px;
 }
 
-/* Compact inline 5-setting bar */
 .jk-settings-bar {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -45,7 +41,6 @@
   height: 36px;
 }
 
-/* Clean thumbnails card */
 .jk-pages-card {
   padding: 14px;
   background: var(--bg-surface);
@@ -62,7 +57,6 @@
   margin-bottom: 12px;
 }
 
-/* Compact thumbnail grid — zero clutter */
 #i2p-image-list.jk-thumb-grid {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important;
@@ -118,7 +112,6 @@
   object-fit: contain !important;
 }
 
-/* Hide all extra scanner/batch/per-card controls in compact Jellykit mode */
 #i2p-image-list.jk-thumb-grid .i2p-drag-handle,
 #i2p-image-list.jk-thumb-grid .i2p-item-info,
 #i2p-image-list.jk-thumb-grid .i2p-item-actions,
@@ -167,7 +160,6 @@
   border-radius: 999px;
 }
 
-/* Primary CTA row */
 .jk-cta-bar {
   display: flex;
   align-items: center;
@@ -182,7 +174,6 @@
   font-weight: 700;
 }
 
-/* Keep legacy hidden controls out of sight cleanly */
 #i2p-legacy-hidden-panels {
   display: none !important;
 }
@@ -203,10 +194,6 @@
     flex: 1;
   }
 }
-
-/* ==========================================================================
-   Image Editor Modal — Clean 3-Tab UX (Filters | Signature | Adjust)
-   ========================================================================== */
 
 .i2p-ed-tabs {
   display: grid;
@@ -263,7 +250,6 @@
   min-width: 110px;
 }
 
-/* Signature sub-tabs (Draw / Upload) */
 .i2p-sig-subtabs {
   display: inline-flex;
   gap: 4px;
@@ -421,10 +407,6 @@
   display: none !important;
 }
 
-/* ==========================================================================
-   Minimal Contextual Popup (ONLY Filters + Add Signature)
-   ========================================================================== */
-
 .i2p-minimal-card {
   width: min(520px, 94vw) !important;
   max-width: 520px !important;
@@ -490,7 +472,6 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
-/* Direct drag & proportional resize signature box */
 .i2p-ed-sig-drag-box {
   position: absolute;
   cursor: move;

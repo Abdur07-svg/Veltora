@@ -1,10 +1,4 @@
-/**
- * CARDCRAFT Print Engine for Veltora PVC Card Maker
- * Generates true-to-scale CR80 print layouts (85.60 × 53.98 mm),
- * single and two-page PDFs, A4 side-by-side print sheets, 300 DPI PNGs,
- * and direct browser PVC card printing.
- * 100% Client-side. Zero server uploads.
- */
+
 window.CardCraftPrint = (function () {
   'use strict';
 
@@ -12,7 +6,7 @@ window.CardCraftPrint = (function () {
     width: 85.60,
     height: 53.98,
     dpi: 300,
-    // 300 DPI dimensions: 85.6mm / 25.4 * 300 = 1011.02, 53.98mm / 25.4 * 300 = 637.56
+
     pixelWidth: 1011,
     pixelHeight: 638
   };

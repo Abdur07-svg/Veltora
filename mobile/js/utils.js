@@ -908,7 +908,6 @@ const MobileUtils = (() => {
   };
 })();
 
-// Explicitly attach to window so it is accessible via window.MobileUtils everywhere
 if (typeof window !== 'undefined') {
   window.MobileUtils = MobileUtils;
 }

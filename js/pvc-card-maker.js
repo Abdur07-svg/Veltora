@@ -252,7 +252,7 @@
     const highResCanvas = await CardCraftPDF.renderPageToCanvas(pdfDoc, 1, p1Info.scale);
     state.sourceCanvas = highResCanvas;
 
-    // Auto-load Page 2 as Back Side for 2-page card PDFs (like Ayushman Card Front + Back PDFs)
+
     if (pdfDoc.numPages >= 2) {
       const p2Info = await computeAdaptivePdfScale(pdfDoc, 2);
       const isTwoPageCardPdf =

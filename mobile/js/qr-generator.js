@@ -1,19 +1,4 @@
-/**
- * Veltora Mobile - Advanced Unified Multi-Purpose QR Code Generator Studio
- * Fully client-side, mobile touch-optimized QR generator controller
- * 
- * Features:
- *  - 6 QR Types: Website URL, UPI Payment, Wi-Fi Network, Plain Text, Email, Phone
- *  - Dynamic Input Forms with Real-time Validation (UPI VPA format, Wi-Fi security toggle)
- *  - Unified Customization Engine (Preserves styles & frames across all QR types)
- *  - 45 Style Presets across 9 Themes with visual QR thumbnails
- *  - 52 Frame Presets across 7 Themes with visual preview thumbnails
- *  - Fine-tune Design Studio with "Reset to Preset" option
- *  - Dedicated Label Text Customizer (position, typography, padding, colors)
- *  - Real-time Preview with contrast & quiet-zone warnings
- *  - Mobile QR Download Fix: Synchronous canvas-to-blob conversion to preserve user gesture token
- *  - Comprehensive Exports: High-res PNG, Vector SVG, Client-side A4 PDF (PDFLib), Print, Copy Image & Text
- */
+
 
 const MobileQRCodeGenerator = (() => {
   let qrInstance = null;
@@ -44,7 +29,6 @@ const MobileQRCodeGenerator = (() => {
       phone: { number: '' }
     },
 
-    // Style presets & fine-tune
     activePresetId: 'classic-pure',
     patternStyle: 'square',
     cornerSquareStyle: 'square',
@@ -58,7 +42,6 @@ const MobileQRCodeGenerator = (() => {
     bgTransparent: false,
     isFineTuneModified: false,
 
-    // Frames & CTA
     activeFrameId: 'frame-none',
     frameText: 'SCAN ME',
     userHasEditedCtaText: false,
@@ -66,12 +49,10 @@ const MobileQRCodeGenerator = (() => {
     frameTextColor: '#ffffff',
     frameBg: '#ffffff',
 
-    // Output Settings
     size: 280,
     margin: 8,
     errorCorrection: 'M',
 
-    // Label Typography
     labelText: '',
     labelPosition: 'bottom',
     labelFontSize: 16,
@@ -82,7 +63,6 @@ const MobileQRCodeGenerator = (() => {
     labelAlign: 'center',
     labelPadding: 12,
 
-    // Custom Image Art & Center Logo
     imageArt: {
       enabled: false,
       renderMode: 'visual',
@@ -137,9 +117,6 @@ const MobileQRCodeGenerator = (() => {
     return window.QR_PRESETS_DATA || (typeof QR_PRESETS_DATA !== 'undefined' ? QR_PRESETS_DATA : null);
   }
 
-  /**
-   * Generates effective string payload based on active QR Type
-   */
   function getEffectiveData() {
     const type = state.qrType || 'url';
     const td = state.typeData || {};
@@ -231,9 +208,6 @@ const MobileQRCodeGenerator = (() => {
     return 'https://abdur07-svg.github.io/Veltora/';
   }
 
-  /**
-   * Validate UPI VPA syntax (without claiming external bank check)
-   */
   function validateUpiId(pa) {
     if (!pa) return { valid: false, message: 'Format check' };
     const valid = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(pa);
@@ -259,9 +233,6 @@ const MobileQRCodeGenerator = (() => {
     badge.className = `qr-syntax-badge ${res.valid ? 'valid' : 'invalid'}`;
   }
 
-  /**
-   * Cache current inputs into typeData
-   */
   function cacheInputs() {
     if (!state.typeData) state.typeData = {};
     const type = state.qrType || 'url';
@@ -309,9 +280,6 @@ const MobileQRCodeGenerator = (() => {
     }
   }
 
-  /**
-   * Restore cached inputs into form fields
-   */
   function restoreInputs(type) {
     if (!state.typeData) return;
     const td = state.typeData;
@@ -363,16 +331,12 @@ const MobileQRCodeGenerator = (() => {
     }
   }
 
-  /**
-   * Switch active QR Type
-   */
   function switchQRType(type) {
     if (state.qrType === type) return;
 
     cacheInputs();
     state.qrType = type;
 
-    // Update active card highlight
     const grid = document.getElementById('mqr-type-selector');
     if (grid) {
       grid.querySelectorAll('.mqr-type-card').forEach(c => {
@@ -380,7 +344,6 @@ const MobileQRCodeGenerator = (() => {
       });
     }
 
-    // Toggle dynamic form display
     const types = ['url', 'upi', 'wifi', 'text', 'email', 'phone'];
     types.forEach(t => {
       const pane = document.getElementById(`mqr-pane-${t}`);
@@ -393,9 +356,6 @@ const MobileQRCodeGenerator = (() => {
     renderLiveQR();
   }
 
-  /**
-   * Build QRCodeStyling configuration
-   */
   function buildQRConfig(pixelSize) {
     const size = pixelSize || state.size || 280;
     const data = getEffectiveData();
@@ -449,9 +409,6 @@ const MobileQRCodeGenerator = (() => {
     return config;
   }
 
-  /**
-   * Re-composite preview using cached base QR
-   */
   function updateCompositePreview() {
     if (!cachedBaseQRCanvas) {
       renderLiveQR();
@@ -1065,9 +1022,6 @@ const MobileQRCodeGenerator = (() => {
     return renderCenterLogoQrCanvas(rawCanvas, size) || rawCanvas;
   }
 
-  /**
-   * Render Live QR code from scratch
-   */
   async function renderLiveQR() {
     const mount = document.getElementById('mobile-qr-preview-mount');
     if (!mount) return;
@@ -1128,9 +1082,6 @@ const MobileQRCodeGenerator = (() => {
     return Math.abs(l1 - l2) < 0.22;
   }
 
-  /**
-   * Fallback inline SVG generator for preset thumbnails
-   */
   function generatePresetThumbnailFallback(preset) {
     const fg = preset.fgColor || '#121214';
     const bg = preset.bgColor || '#ffffff';
@@ -1150,9 +1101,6 @@ const MobileQRCodeGenerator = (() => {
     </svg>`;
   }
 
-  /**
-   * Fallback inline SVG generator for frame thumbnails
-   */
   function generateFrameThumbnailFallback(frame) {
     const text = (frame.defaultText || 'SCAN').toUpperCase();
     return `<svg viewBox="0 0 48 48" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1171,9 +1119,6 @@ const MobileQRCodeGenerator = (() => {
     </svg>`;
   }
 
-  /**
-   * Render 45 Style Preset Cards
-   */
   function renderStylePresetsGallery(filterTheme = 'all') {
     const container = document.getElementById('mqr-style-presets-gallery');
     const presetsData = getPresetsData();
@@ -1216,9 +1161,6 @@ const MobileQRCodeGenerator = (() => {
     });
   }
 
-  /**
-   * Apply a Style Preset
-   */
   function applyStylePreset(preset) {
     state.activePresetId = preset.id;
     state.patternStyle = preset.pattern;
@@ -1244,9 +1186,6 @@ const MobileQRCodeGenerator = (() => {
     scheduleUpdate();
   }
 
-  /**
-   * Render 52 Frame Preset Cards
-   */
   function renderFramesGallery(filterTheme = 'all') {
     const container = document.getElementById('mqr-frames-gallery');
     const presetsData = getPresetsData();
@@ -1289,9 +1228,6 @@ const MobileQRCodeGenerator = (() => {
     });
   }
 
-  /**
-   * Apply a Frame Preset
-   */
   function applyFramePreset(frame) {
     state.activeFrameId = frame.id;
 
@@ -1340,9 +1276,6 @@ const MobileQRCodeGenerator = (() => {
     }
   }
 
-  /**
-   * Synchronize UI Controls with current State
-   */
   function syncUIWithState() {
     syncColorPair('mqr-color-fg', 'mqr-color-fg-hex', state.colorFg);
     syncColorPair('mqr-color-bg', 'mqr-color-bg-hex', state.colorBg);
@@ -1380,7 +1313,7 @@ const MobileQRCodeGenerator = (() => {
   }
 
   function bindEvents() {
-    // 1. Choose QR Type Selection
+
     const typeCards = document.querySelectorAll('#mqr-type-selector .mqr-type-card');
     typeCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -1389,7 +1322,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // Content inputs live sync
     const inputIds = [
       'mqr-url-input',
       'mqr-upi-pa', 'mqr-upi-pn', 'mqr-upi-am', 'mqr-upi-tn',
@@ -1433,7 +1365,6 @@ const MobileQRCodeGenerator = (() => {
       });
     }
 
-    // 2. Mobile Studio Section Tabs
     const studioTabs = document.querySelectorAll('#mobile-studio-tabs .mqr-tab-btn');
     studioTabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -1447,7 +1378,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // 3. Style Presets Theme Pills
     const styleThemePills = document.querySelectorAll('#mqr-style-theme-nav .mqr-theme-pill');
     styleThemePills.forEach(pill => {
       pill.addEventListener('click', () => {
@@ -1458,7 +1388,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // 4. Frame Presets Theme Pills
     const frameThemePills = document.querySelectorAll('#mqr-frame-theme-nav .mqr-theme-pill');
     frameThemePills.forEach(pill => {
       pill.addEventListener('click', () => {
@@ -1469,7 +1398,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // Frame CTA text & colors
     const frameTextInput = document.getElementById('mqr-frame-text-input');
     if (frameTextInput) {
       frameTextInput.addEventListener('input', () => {
@@ -1500,7 +1428,6 @@ const MobileQRCodeGenerator = (() => {
       updateCompositePreview();
     });
 
-    // 5. Label Text Controls
     const labelInput = document.getElementById('mqr-label-text-input');
     if (labelInput) {
       labelInput.addEventListener('input', () => {
@@ -1593,7 +1520,6 @@ const MobileQRCodeGenerator = (() => {
       });
     }
 
-    // 6. Fine-tune Design Controls
     const resetPresetBtn = document.getElementById('mqr-reset-preset-btn');
     if (resetPresetBtn) {
       resetPresetBtn.addEventListener('click', () => resetToPreset());
@@ -1679,7 +1605,6 @@ const MobileQRCodeGenerator = (() => {
       });
     }
 
-    // Pattern style selector
     const patternCards = document.querySelectorAll('#mqr-pattern-group [data-pattern]');
     patternCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -1691,7 +1616,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // Corner square selector
     const cornerSqCards = document.querySelectorAll('#mqr-corner-sq-group [data-corner-sq]');
     cornerSqCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -1703,7 +1627,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // Corner dot selector
     const cornerDotCards = document.querySelectorAll('#mqr-corner-dot-group [data-corner-dot]');
     cornerDotCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -1715,7 +1638,6 @@ const MobileQRCodeGenerator = (() => {
       });
     });
 
-    // 7. Settings Panel Controls
     const sizeBtns = document.querySelectorAll('#mqr-size-group .mqr-segmented-btn');
     sizeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1754,7 +1676,6 @@ const MobileQRCodeGenerator = (() => {
       });
     }
 
-    // 8. Downloads
     const dlPngBtn = document.getElementById('mqr-dl-png');
     if (dlPngBtn) {
       dlPngBtn.addEventListener('click', () => downloadExport('png'));
@@ -2045,9 +1966,6 @@ const MobileQRCodeGenerator = (() => {
     });
   }
 
-  /**
-   * Synchronous Canvas to Blob converter to preserve mobile gesture activation
-   */
   function canvasToBlobSync(canvas, mimeType = 'image/png') {
     try {
       const dataUrl = canvas.toDataURL(mimeType);
@@ -2066,9 +1984,6 @@ const MobileQRCodeGenerator = (() => {
     }
   }
 
-  /**
-   * Client-side PDF export using PDFLib
-   */
   async function exportToPDF(finalCanvas, filename = 'Veltora-QR-Code.pdf') {
     if (!finalCanvas) return;
     try {
@@ -2252,9 +2167,6 @@ const MobileQRCodeGenerator = (() => {
 </svg>`;
   }
 
-  /**
-   * Download export handler - preserves gesture activation for mobile saving
-   */
   async function downloadExport(format) {
     try {
       const exportDimension = state.size >= 480 ? state.size : 600;
@@ -2329,7 +2241,7 @@ const MobileQRCodeGenerator = (() => {
         const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
         saveExportBlob(blob, filename, 'image/svg+xml');
       } else {
-        // High-res synchronous PNG blob conversion without token expiration
+
         const syncBlob = canvasToBlobSync(finalCanvas, 'image/png');
         if (syncBlob) {
           saveExportBlob(syncBlob, filename, 'image/png');
@@ -2425,9 +2337,6 @@ const MobileQRCodeGenerator = (() => {
     }
   }
 
-  /**
-   * Reset QR Tool completely to fresh default state
-   */
   function reset() {
     if (updateDebounceTimer) {
       clearTimeout(updateDebounceTimer);

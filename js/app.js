@@ -1868,54 +1868,38 @@ const App = (() => {
     });
   }
 
-  // Centralized Veltora Mobile Android APK Release Asset Configuration
   const GITHUB_REPO_OWNER = 'Abdur07-svg';
   const GITHUB_REPO_NAME = 'Veltora';
   const GITHUB_APK_FILENAME = 'Veltora-Mobile.apk';
-  // Serve directly from latest GitHub Release so no APK binaries need to be committed in the repo
+
   const LATEST_RELEASE_APK_URL = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/releases/latest/download/${GITHUB_APK_FILENAME}`;
   const GITHUB_RELEASES_PAGE_URL = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/releases`;
 
   let isTriggeringApkDownload = false;
 
-  /**
-   * Device Detection Utility
-   * Accurately differentiates Android, iOS (iPhone/iPad), and Desktop/Laptop browsers
-   * Avoids relying solely on screen width so desktop resized windows are correctly identified as desktop.
-   */
   function detectDeviceType() {
     const ua = navigator.userAgent || '';
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     const maxTouchPoints = navigator.maxTouchPoints || 0;
 
-    // 1. Android Detection (phones, tablets, Android Chrome, Samsung Internet, Firefox Mobile)
     if (/Android/i.test(ua) || /Android/i.test(platform)) {
       return 'android';
     }
 
-    // 2. iOS / iPadOS Detection (iPhone, iPod, iPad, and iPadOS reporting MacIntel with multi-touch)
     if (/iPad|iPhone|iPod/.test(ua) || (/MacIntel/i.test(platform) && maxTouchPoints > 1)) {
       return 'ios';
     }
 
-    // 3. Desktop / Laptop (Windows, macOS, Linux, ChromeOS)
     return 'desktop';
   }
 
-  /**
-   * Smart Get APK Handler
-   * - Mobile Android: Directly triggers latest GitHub Release Veltora-Mobile.apk download without popups
-   * - Mobile iOS: Informs user that APK is for Android only (no broken download)
-   * - Desktop: Displays clean, responsive popup informing user APK is designed for Android phones
-   */
   function handleGetApkClick(e) {
     if (e) e.preventDefault();
 
     const device = detectDeviceType();
 
     if (device === 'android') {
-      // ANDROID MOBILE BROWSER:
-      // Prevent multiple rapid clicks from triggering duplicate downloads
+
       if (isTriggeringApkDownload) return;
       isTriggeringApkDownload = true;
       setTimeout(() => { isTriggeringApkDownload = false; }, 3000);
@@ -1931,7 +1915,6 @@ const App = (() => {
         window.Utils.showToast('Starting Veltora-Mobile.apk download...', 'info', 3500);
       }
 
-      // Directly trigger download for the latest published GitHub Release APK
       const link = document.createElement('a');
       link.href = LATEST_RELEASE_APK_URL;
       link.setAttribute('download', GITHUB_APK_FILENAME);
@@ -1943,8 +1926,7 @@ const App = (() => {
       }, 1500);
 
     } else if (device === 'ios') {
-      // iOS / iPadOS:
-      // Show Android-only compatibility message
+
       const msg1 = document.getElementById('apk-modal-message-1');
       const msg2 = document.getElementById('apk-modal-message-2');
       const tag = document.getElementById('apk-modal-device-tag');
@@ -1961,8 +1943,7 @@ const App = (() => {
       openModal('apk-info-modal');
 
     } else {
-      // DESKTOP / LAPTOP BROWSER:
-      // Do NOT start downloading the APK. Show custom desktop popup.
+
       const msg1 = document.getElementById('apk-modal-message-1');
       const msg2 = document.getElementById('apk-modal-message-2');
       const tag = document.getElementById('apk-modal-device-tag');
@@ -2561,7 +2542,8 @@ const App = (() => {
     handleUniversalFiles,
     setQuickDropState,
     resetAllToolStates,
-    resetToolState
+    resetToolState,
+    getTools: () => TOOLS_DATA
   };
 })();
 

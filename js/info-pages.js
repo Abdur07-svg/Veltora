@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Veltora Standalone Info Pages Behavior (About, Privacy Center, Terms)
-   Theme sync, mobile drawer toggle, live browser capability audit & storage reset
-   ========================================================================== */
+
 (function () {
   'use strict';
 
@@ -9,7 +6,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     try {
       localStorage.setItem('fileforge_theme', theme);
-    } catch (_e) { /* ignore storage errors */ }
+    } catch (_e) {  }
 
     const sun = document.getElementById('theme-icon-sun');
     const moon = document.getElementById('theme-icon-moon');
@@ -98,7 +95,7 @@
     let saved = 'light';
     try {
       saved = localStorage.getItem('fileforge_theme') || 'light';
-    } catch (_e) { /* fallback light */ }
+    } catch (_e) {  }
     applyTheme(saved);
 
     const themeBtn = document.getElementById('theme-toggle-btn');
@@ -147,7 +144,6 @@
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
 
-    // Local Storage Usage Summary
     const storageDetail = document.getElementById('local-storage-summary');
     const clearBtn = document.getElementById('clear-local-data-btn');
 
@@ -192,7 +188,6 @@
       });
     }
 
-    // Live Browser Capabilities Audit
     const capMap = {
       'cap-workers': () => typeof Worker !== 'undefined',
       'cap-offscreen': () => typeof OffscreenCanvas !== 'undefined',

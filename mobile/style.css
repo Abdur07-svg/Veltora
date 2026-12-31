@@ -3128,7 +3128,7 @@ body.in-subview #mobile-top-header,
 }
 
 
-/* Visual QR Customizer Studio (Mobile) */
+
 .mqr-sticky-stage {
   position: -webkit-sticky;
   position: sticky;
@@ -4031,7 +4031,7 @@ body.in-subview #mobile-top-header,
   font-weight: 700;
 }
 
-/* Mobile PDF Reader Screen (only for native Android PDF open) */
+
 #tool-view-pdf-viewer:not(.hidden) {
   position: fixed;
   inset: 0;
@@ -4269,7 +4269,7 @@ body.in-subview #mobile-top-header,
   gap: 10px;
 }
 
-/* PDF Protect (Security & Privacy) */
+
 .mobile-pwd-input-wrap {
   position: relative;
   display: flex;
@@ -4374,7 +4374,7 @@ body.in-subview #mobile-top-header,
   color: var(--text-secondary);
 }
 
-/* In-App Feedback & Issue Modal */
+
 .mobile-fb-chips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

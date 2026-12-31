@@ -245,10 +245,6 @@ const ImageConverter = (() => {
     renderGrid();
   }
 
-  /**
-   * Trace raster canvas into grouped vector SVG <path> layers for logos/icons,
-   * or wrap lossless PNG inside a standard SVG container for exact photos.
-   */
   function canvasToSvgBlob(canvas, mode = 'embed') {
     const w = Math.max(1, canvas.width);
     const h = Math.max(1, canvas.height);
@@ -263,7 +259,6 @@ const ImageConverter = (() => {
       return new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     }
 
-    // Vector trace mode: quantize top colors at bounded trace grid and merge horizontal scan runs
     const maxDim = 220;
     const scale = Math.min(1, maxDim / Math.max(w, h));
     const tw = Math.max(1, Math.round(w * scale));
@@ -278,7 +273,6 @@ const ImageConverter = (() => {
     tCtx.drawImage(canvas, 0, 0, tw, th);
     const data = tCtx.getImageData(0, 0, tw, th).data;
 
-    // 4-bit quantized palette histogram (skip mostly transparent pixels)
     const buckets = new Map();
     const pixKeys = new Int32Array(tw * th);
     pixKeys.fill(-1);
@@ -306,7 +300,6 @@ const ImageConverter = (() => {
       .sort((a, b) => b[1].count - a[1].count)
       .slice(0, 18);
 
-    // Map every non-transparent pixel to nearest palette color
     const paletteInfo = palette.map(([key, e]) => ({
       key,
       r: Math.round(e.sr / e.count),
@@ -378,9 +371,6 @@ const ImageConverter = (() => {
     return new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
   }
 
-  /**
-   * Encode raster canvas as standard uncompressed 24-bit Windows BMP binary (image/bmp).
-   */
   function canvasToBmpBlob(canvas) {
     const w = Math.max(1, canvas.width);
     const h = Math.max(1, canvas.height);
@@ -394,17 +384,15 @@ const ImageConverter = (() => {
     const dv = new DataView(buf);
     const out = new Uint8Array(buf);
 
-    // BITMAPFILEHEADER (14 bytes)
-    dv.setUint8(0, 0x42); // 'B'
-    dv.setUint8(1, 0x4D); // 'M'
+    dv.setUint8(0, 0x42);
+    dv.setUint8(1, 0x4D);
     dv.setUint32(2, fileSize, true);
     dv.setUint32(6, 0, true);
     dv.setUint32(10, 54, true);
 
-    // BITMAPINFOHEADER (40 bytes)
     dv.setUint32(14, 40, true);
     dv.setInt32(18, w, true);
-    dv.setInt32(22, h, true); // bottom-up rows
+    dv.setInt32(22, h, true);
     dv.setUint16(26, 1, true);
     dv.setUint16(28, 24, true);
     dv.setUint32(30, 0, true);
@@ -418,18 +406,15 @@ const ImageConverter = (() => {
       for (let x = 0; x < w; x++) {
         const s = (srcY * w + x) * 4;
         const d = dstRow + x * 3;
-        out[d] = rgba[s + 2];     // B
-        out[d + 1] = rgba[s + 1]; // G
-        out[d + 2] = rgba[s];     // R
+        out[d] = rgba[s + 2];
+        out[d + 1] = rgba[s + 1];
+        out[d + 2] = rgba[s];
       }
     }
 
     return new Blob([buf], { type: 'image/bmp' });
   }
 
-  /**
-   * Encode raster canvas as valid GIF89a image with adaptive 255-color palette, transparency & LZW compression.
-   */
   function canvasToGifBlob(canvas) {
     const w = Math.max(1, canvas.width);
     const h = Math.max(1, canvas.height);
@@ -437,7 +422,6 @@ const ImageConverter = (() => {
     const rgba = ctx.getImageData(0, 0, w, h).data;
     const totalPixels = w * h;
 
-    // Build 5-bit quantized color frequency histogram
     const buckets = new Map();
     let hasTransparency = false;
     for (let i = 0; i < totalPixels; i++) {
@@ -477,7 +461,6 @@ const ImageConverter = (() => {
     }
     const transIndex = 255;
 
-    // Fast nearest-color cache keyed by 5-bit RGB (32768 entries max)
     const lut = new Int16Array(32768);
     lut.fill(-1);
     const indices = new Uint8Array(totalPixels);
@@ -507,19 +490,16 @@ const ImageConverter = (() => {
     const pushStr = (s) => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); };
     const pushU16 = (v) => { bytes.push(v & 0xFF, (v >> 8) & 0xFF); };
 
-    // Header + Logical Screen Descriptor (256 colors: 0xF7)
     pushStr('GIF89a');
     pushU16(w);
     pushU16(h);
     bytes.push(0xF7, 0x00, 0x00);
     for (let i = 0; i < palette.length; i++) bytes.push(palette[i]);
 
-    // Graphic Control Extension for transparency if needed
     if (hasTransparency) {
       bytes.push(0x21, 0xF9, 0x04, 0x01, 0x00, 0x00, transIndex, 0x00);
     }
 
-    // Image Descriptor
     bytes.push(0x2C);
     pushU16(0);
     pushU16(0);
@@ -527,7 +507,6 @@ const ImageConverter = (() => {
     pushU16(h);
     bytes.push(0x00);
 
-    // LZW encoder (minCodeSize = 8)
     const minCodeSize = 8;
     bytes.push(minCodeSize);
     const lzwData = [];
@@ -576,7 +555,6 @@ const ImageConverter = (() => {
     writeBits(eoiCode, codeSize);
     if (bitCount > 0) lzwData.push(bitBuf & 0xFF);
 
-    // Write LZW sub-blocks (max 255 bytes each) + block terminator + GIF trailer ';'
     for (let pos = 0; pos < lzwData.length; pos += 255) {
       const chunkLen = Math.min(255, lzwData.length - pos);
       bytes.push(chunkLen);

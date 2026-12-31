@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Veltora — PDF to Word Converter (Client-Side Extraction + OCR + DOCX)
-   Uses Veltora Stitch Papercraft design tokens (light & dark themes).
-   ========================================================================== */
+
 
 #tool-pdf-to-word {
   width: 100%;
@@ -30,7 +27,6 @@
   flex-shrink: 0;
 }
 
-/* File Summary Card */
 .p2w-file-bar {
   display: flex;
   flex-wrap: wrap;
@@ -97,7 +93,6 @@
   flex-wrap: wrap;
 }
 
-/* Workflow Stepper */
 .p2w-stepper {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -155,7 +150,6 @@
   color: #fff;
 }
 
-/* Detection Summary Card */
 .p2w-detect-box {
   padding: 14px 16px;
   border-radius: var(--radius-md, 10px);
@@ -186,7 +180,6 @@
   margin: 0;
 }
 
-/* Settings Grid */
 .p2w-grid {
   display: grid;
   grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
@@ -278,7 +271,6 @@
   border-style: solid;
 }
 
-/* Progress Card */
 .p2w-progress-card {
   padding: 16px;
   border-radius: var(--radius-lg, 14px);
@@ -336,7 +328,6 @@
   flex-wrap: wrap;
 }
 
-/* Editable Preview Panel */
 .p2w-editor-card {
   display: flex;
   flex-direction: column;
@@ -463,14 +454,12 @@
   opacity: 0.6;
 }
 
-/* Dark theme contrast tune */
 :root[data-theme="dark"] .p2w-privacy-banner {
   color: #a7f3d0;
   background: rgba(44, 105, 78, 0.28);
   border-color: rgba(110, 231, 183, 0.45);
 }
 
-/* File bar thumbnail */
 .p2w-thumb-wrap {
   width: 46px;
   height: 58px;
@@ -491,7 +480,6 @@
   display: block;
 }
 
-/* 3-Mode Selection Cards */
 .p2w-modes-section {
   margin-bottom: 16px;
 }
@@ -578,7 +566,6 @@
   color: var(--text-primary);
 }
 
-/* Warning / Info banner inside preview */
 .p2w-warning-box {
   padding: 10px 12px;
   border-radius: var(--radius-md, 10px);
@@ -589,7 +576,6 @@
   line-height: 1.45;
 }
 
-/* Visual Page Preview (Original Layout & Hybrid) */
 .p2w-visual-preview {
   display: flex;
   flex-direction: column;
@@ -644,7 +630,6 @@
   border-color: rgba(252, 211, 77, 0.45);
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .p2w-grid {
     grid-template-columns: 1fr;

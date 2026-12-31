@@ -90,7 +90,6 @@
           </button>
         </section>
 
-
         <section id="ff-screen-dashboard" class="ff-screen hidden">
 
           <div class="ff-segmented-nav" role="tablist" aria-label="Tools Navigation">
@@ -1723,8 +1722,6 @@
             <h2 class="mobile-tool-header-title">QR Code Generator</h2>
           </div>
 
-          
-          <!-- Sticky Compact Live QR Preview Header -->
           <div class="mqr-sticky-stage">
             <div class="mqr-sticky-inner">
               <div class="mqr-sticky-mount-wrap">
@@ -1754,7 +1751,6 @@
             </div>
           </div>
 
-          <!-- Choose QR Type (6 Options) -->
           <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
             <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px;">
               Choose QR Type
@@ -1787,24 +1783,22 @@
               </div>
             </div>
 
-            <!-- Mobile Form 1: URL -->
             <div id="mqr-pane-url" class="mqr-tab-pane" style="margin-top: 10px;">
               <label for="mqr-url-input" class="mobile-form-label">Destination Web Address (URL) *</label>
               <input type="url" id="mqr-url-input" class="mobile-input" placeholder="https://example.com" value="https://abdur07-svg.github.io/FileForge/">
               <div class="mobile-field-hint">Scans instantly with any phone camera or Google Lens.</div>
             </div>
 
-            <!-- Mobile Form 2: UPI Payment -->
             <div id="mqr-pane-upi" class="mqr-tab-pane hidden" style="margin-top: 10px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <label for="mqr-upi-pa" class="mobile-form-label" style="margin-bottom: 0;">UPI ID (VPA) *</label>
                 <span id="mqr-upi-validation-badge" class="qr-syntax-badge">Format check</span>
               </div>
               <input type="text" id="mqr-upi-pa" class="mobile-input" placeholder="e.g. merchant@upi or user@okaxis" autocomplete="off" spellcheck="false" style="margin-bottom: 8px;">
-              
+
               <label for="mqr-upi-pn" class="mobile-form-label" style="margin-bottom: 4px;">Payee Name (Optional)</label>
               <input type="text" id="mqr-upi-pn" class="mobile-input" placeholder="e.g. Veltora Store" style="margin-bottom: 8px;">
-              
+
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                 <div>
                   <label for="mqr-upi-am" class="mobile-form-label" style="margin-bottom: 4px;">Amount (INR ₹)</label>
@@ -1817,7 +1811,6 @@
               </div>
             </div>
 
-            <!-- Mobile Form 3: Wi-Fi -->
             <div id="mqr-pane-wifi" class="mqr-tab-pane hidden" style="margin-top: 10px;">
               <label for="mqr-wifi-ssid" class="mobile-form-label">Network Name (SSID) *</label>
               <input type="text" id="mqr-wifi-ssid" class="mobile-input" placeholder="e.g. MyHome_WiFi" autocomplete="off" style="margin-bottom: 8px;">
@@ -1840,7 +1833,6 @@
               </label>
             </div>
 
-            <!-- Mobile Form 4: Text -->
             <div id="mqr-pane-text" class="mqr-tab-pane hidden" style="margin-top: 10px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <label for="mqr-text-input" class="mobile-form-label" style="margin-bottom: 0;">Plain Text or Message *</label>
@@ -1850,7 +1842,6 @@
               <div class="mobile-field-hint">Supports full Unicode, international &amp; Bengali characters.</div>
             </div>
 
-            <!-- Mobile Form 5: Email -->
             <div id="mqr-pane-email" class="mqr-tab-pane hidden" style="margin-top: 10px;">
               <label for="mqr-email-addr" class="mobile-form-label">Email Address *</label>
               <input type="email" id="mqr-email-addr" class="mobile-input" placeholder="e.g. contact@example.com" style="margin-bottom: 8px;">
@@ -1862,7 +1853,6 @@
               <textarea id="mqr-email-body" class="mobile-input" rows="2" placeholder="Pre-filled email message..."></textarea>
             </div>
 
-            <!-- Mobile Form 6: Phone -->
             <div id="mqr-pane-phone" class="mqr-tab-pane hidden" style="margin-top: 10px;">
               <label for="mqr-phone-number" class="mobile-form-label">Phone Number *</label>
               <input type="tel" id="mqr-phone-number" class="mobile-input" placeholder="e.g. +91 98765 43210">
@@ -1870,7 +1860,6 @@
             </div>
           </div>
 
-          <!-- Mobile QR Customizer Navigation Tabs -->
           <div class="mobile-card" style="padding: 6px; margin-bottom: 12px;">
             <div class="mqr-tab-bar" id="mobile-studio-tabs">
               <button type="button" class="mqr-tab-btn active" data-tab="presets">🎨 Presets (45)</button>
@@ -1883,13 +1872,13 @@
           </div>
 
           <div class="mqr-mobile-panels">
-            <!-- Mobile Panel 1: Presets (45) -->
+
             <div class="mqr-mobile-panel" id="mqr-panel-presets">
               <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
                 <div class="mqr-card-head" style="margin-bottom: 8px;">
                   <span class="mqr-card-title">45 Style Presets across 9 Themes</span>
                 </div>
-                <!-- Theme Pills Row -->
+
                 <div class="mqr-theme-scroll" id="mqr-style-theme-nav" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;">
                   <button type="button" class="mqr-theme-pill active" data-style-theme="all">All (45)</button>
                   <button type="button" class="mqr-theme-pill" data-style-theme="classic">Classic (5)</button>
@@ -1902,19 +1891,17 @@
                   <button type="button" class="mqr-theme-pill" data-style-theme="pastel">Pastel (5)</button>
                   <button type="button" class="mqr-theme-pill" data-style-theme="geometric">Geo (5)</button>
                 </div>
-                <!-- Presets Grid -->
+
                 <div class="mqr-gallery-grid" id="mqr-style-presets-gallery"></div>
               </div>
             </div>
 
-            <!-- Mobile Panel 2: Frames (52) -->
             <div class="mqr-mobile-panel hidden" id="mqr-panel-frames">
               <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
                 <div class="mqr-card-head" style="margin-bottom: 8px;">
                   <span class="mqr-card-title">52 Frames across 7 Themes</span>
                 </div>
 
-                <!-- Frame Text & Colors -->
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 12px;">
                   <label for="mqr-frame-text-input" class="mobile-form-label" style="font-size: 0.78rem; margin-bottom: 4px;">Frame CTA Text</label>
                   <input type="text" id="mqr-frame-text-input" class="mobile-input" style="height: 34px; font-size: 0.82rem; margin-bottom: 8px;" placeholder="e.g. SCAN ME, ORDER HERE" value="SCAN ME">
@@ -1947,7 +1934,6 @@
                   </div>
                 </div>
 
-                <!-- Frame Themes Nav -->
                 <div class="mqr-theme-scroll" id="mqr-frame-theme-nav" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;">
                   <button type="button" class="mqr-theme-pill active" data-frame-theme="all">All (52)</button>
                   <button type="button" class="mqr-theme-pill" data-frame-theme="standard">Clean (8)</button>
@@ -1958,12 +1944,11 @@
                   <button type="button" class="mqr-theme-pill" data-frame-theme="events">Events (7)</button>
                   <button type="button" class="mqr-theme-pill" data-frame-theme="borders">Cards (7)</button>
                 </div>
-                <!-- Frames Grid -->
+
                 <div class="mqr-gallery-grid mqr-frames-grid" id="mqr-frames-gallery"></div>
               </div>
             </div>
 
-            <!-- Mobile Panel 3: Label Text -->
             <div class="mqr-mobile-panel hidden" id="mqr-panel-label">
               <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
                 <div class="mqr-card-head" style="margin-bottom: 8px;">
@@ -2060,13 +2045,12 @@
               </div>
             </div>
 
-            <!-- Mobile Panel 4: Custom / Fine-tune -->
             <div class="mqr-mobile-panel hidden" id="mqr-panel-custom">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <span class="mqr-card-title" style="margin-bottom: 0;">Fine-tune Preset Design</span>
                 <button type="button" id="mqr-reset-preset-btn" class="btn btn-ghost btn-sm" style="font-size: 0.72rem; padding: 4px 8px;">↺ Reset to Preset</button>
               </div>
-              <!-- Style (Body Pattern) -->
+
               <div class="mobile-card" style="padding: 14px; margin-bottom: 12px;">
                 <div class="qr-section-title-row">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -2101,7 +2085,6 @@
                 </div>
               </div>
 
-              <!-- Inner eye style -->
               <div class="mobile-card" style="padding: 14px; margin-bottom: 12px;">
                 <div class="qr-section-title-row">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -2137,7 +2120,6 @@
                 </div>
               </div>
 
-              <!-- Outer eye style -->
               <div class="mobile-card" style="padding: 14px; margin-bottom: 12px;">
                 <div class="qr-section-title-row">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -2170,7 +2152,6 @@
                 </div>
               </div>
 
-              <!-- Color Customization -->
               <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
                 <span class="mqr-card-title" style="margin-bottom: 8px;">Colors &amp; Theme</span>
                 <div class="mqr-palette-row">
@@ -2241,7 +2222,6 @@
               </div>
             </div>
 
-            <!-- Mobile Panel 5: Settings -->
             <div class="mqr-mobile-panel hidden" id="mqr-panel-settings">
               <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
                 <span class="mqr-card-title" style="margin-bottom: 10px;">Output Settings</span>
@@ -2273,13 +2253,11 @@
                 </div>
               </div>
 
-              <!-- Reset Button -->
               <div style="margin-bottom: 24px; text-align: center;">
                 <button type="button" id="mqr-reset-btn" class="btn btn-secondary btn-block btn-sm">↺ Reset Settings to Defaults</button>
               </div>
             </div>
 
-            <!-- Mobile Panel 6: Image Art -->
             <div class="mqr-mobile-panel hidden" id="mqr-panel-image">
               <div class="mobile-card" style="padding: 12px 14px; margin-bottom: 12px;">
                 <div class="mqr-card-head" style="margin-bottom: 6px;">

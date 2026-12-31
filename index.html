@@ -34,13 +34,103 @@
   <link rel="stylesheet" href="css/pdf-to-word.css?v=2.0.0">
   <link rel="stylesheet" href="css/veltora-tools-v2.css?v=1.0.0">
   <link rel="stylesheet" href="css/i2p-batch.css?v=1.0.0">
+  <link rel="stylesheet" href="css/nordic-forest.css?v=2.6.0">
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/pdf.min.js"></script>
   <script src="vendor/jszip.min.js"></script>
   <script src="vendor/qr-code-styling.js"></script>
 </head>
-<body>
+<body class="nf-shell-active nf-home-browse">
+
+  <div id="nf-mobile-bar" class="nf-mobile-bar">
+    <button type="button" id="nf-mobile-menu-btn" class="nf-mobile-menu-btn" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="#" class="nf-sb-brand" aria-label="Veltora Home">
+      <img src="assets/icons/Fileforge Logo.png" alt="Veltora" class="nf-sb-logo">
+      <span class="nf-sb-brand-name">Veltora</span>
+    </a>
+    <button type="button" id="nf-mobile-theme-btn" class="nf-mobile-theme-btn" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+  <div id="nf-mobile-backdrop" class="nf-mobile-backdrop"></div>
+
+  <aside id="nf-sidebar" class="nf-sidebar" aria-label="Veltora Navigation">
+    <div class="nf-sb-head">
+      <a href="#" id="nf-sb-brand" class="nf-sb-brand" aria-label="Veltora Home">
+        <img src="assets/icons/Fileforge Logo.png" alt="Veltora Logo" class="nf-sb-logo">
+        <span class="nf-sb-brand-name">Veltora</span>
+      </a>
+      <button type="button" id="nf-sb-collapse-btn" class="nf-sb-collapse-btn" aria-label="Toggle sidebar" title="Toggle sidebar">
+        <svg class="nf-icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+        <svg class="nf-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
+      </button>
+    </div>
+
+    <div class="nf-sb-scroll">
+      <div class="nf-sb-search-wrap">
+        <svg class="nf-sb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="nf-sb-search" class="nf-sb-search-input" placeholder="Search tools..." autocomplete="off" aria-label="Search tools">
+        <button type="button" id="nf-sb-search-clear" class="nf-sb-search-clear hidden" aria-label="Clear search">&times;</button>
+      </div>
+      <button type="button" id="nf-sb-search-collapsed-btn" class="nf-sb-item nf-sb-search-collapsed-btn" title="Search tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+
+      <div class="nf-sb-group">
+        <button type="button" id="nf-nav-home" class="nf-sb-item active" title="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span class="nf-sb-label">Home</span>
+        </button>
+        <button type="button" id="nf-nav-all" class="nf-sb-item" title="All Tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="nf-sb-label">All Tools</span>
+          <span class="nf-sb-count">60</span>
+        </button>
+        <button type="button" id="nf-nav-recent" class="nf-sb-item" title="Recent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="nf-sb-label">Recent</span>
+        </button>
+        <button type="button" id="nf-nav-favorites" class="nf-sb-item" title="Favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="nf-sb-label">Favorites</span>
+        </button>
+      </div>
+
+      <div class="nf-sb-group">
+        <div class="nf-sb-group-label">Tools</div>
+        <div id="nf-sb-categories" class="nf-sb-group"></div>
+      </div>
+    </div>
+
+    <div class="nf-sb-foot">
+      <nav class="nf-sb-sublinks" aria-label="Quick links">
+        <a href="mobile-app.html" title="Mobile App">App</a>
+        <a href="about.html" title="About Veltora">About</a>
+        <a href="privacy.html" title="Privacy">Privacy</a>
+        <a href="terms.html" title="Terms">Terms</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div id="nf-global-header" class="nf-global-header">
+    <div class="nf-gh-left">
+      <span>Veltora Workspace</span>
+      <span class="nf-gh-tag">60 Local Tools</span>
+    </div>
+    <div class="nf-gh-right">
+      <a href="privacy.html" class="nf-gh-local-pill" title="100% local browser processing — zero uploads">
+        <span class="nf-live-dot" aria-hidden="true"></span>
+        <span>Local</span>
+      </a>
+      <button type="button" id="nf-gh-theme-btn" class="nf-gh-theme-btn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="nf-gh-theme-label">Dark</span>
+      </button>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container nav-container">
@@ -378,9 +468,13 @@
         <div class="hero-compact-wrap">
           <div class="hero-header-row">
             <div class="hero-title-group">
-              <h1 class="hero-title">Everything your files need.</h1>
+              <div class="nf-hero-eyebrow-row">
+                <span class="nf-hero-trust-pill"><span class="nf-live-dot" aria-hidden="true"></span>Runs in your browser</span>
+                <span class="nf-hero-trust-pill nf-pill-neutral">60 free tools &middot; Zero uploads</span>
+              </div>
+              <h1 class="hero-title">Craft, convert &amp; organize.<br>Zero cloud <span class="nf-hero-highlight">uploads.</span></h1>
               <p class="hero-subtitle">
-                Free browser-based tools to compress, convert, edit and organize your files.
+                Powerful tools for your everyday files. Compress, convert, edit and organize — <span class="nf-strong-lead">privately, directly on your device.</span>
               </p>
               <div class="hero-stat-pills" aria-label="Tool suite summary">
                 <span class="hero-stat-pill hero-stat-pill-strong">60 Tools</span>
@@ -1518,6 +1612,152 @@
       </div>
     </section>
 
+    <section id="nf-workspace-shelf" class="nf-shelf-section">
+      <div class="container">
+        <div class="nf-ws-grid">
+
+          <div id="nf-recent-section" class="nf-ws-col">
+            <div class="nf-shelf-head">
+              <h2 class="nf-shelf-title">Recent tools</h2>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <button type="button" id="nf-recent-view-all" class="nf-cat-view-all hidden">View all</button>
+                <button type="button" id="nf-recent-clear" class="nf-shelf-clear hidden">Clear</button>
+              </div>
+            </div>
+            <div id="nf-recent-empty" class="nf-ws-empty nf-ws-hatched">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div>
+                <strong>No recent tools yet</strong>
+                <span>Open any tool and it will appear here automatically.</span>
+              </div>
+            </div>
+            <div id="nf-recent-grid" class="nf-ws-rows hidden"></div>
+          </div>
+
+          <div id="nf-favorites-section" class="nf-ws-col">
+            <div class="nf-shelf-head">
+              <h2 class="nf-shelf-title">Favorites</h2>
+              <button type="button" id="nf-favorites-view-all" class="nf-cat-view-all hidden">View all</button>
+            </div>
+            <div id="nf-favorites-empty" class="nf-ws-empty">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <div>
+                <strong>Pin your favorites</strong>
+                <span>Tap the star icon on any tool to keep it right here.</span>
+              </div>
+            </div>
+            <div id="nf-favorites-grid" class="nf-ws-rows hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="nf-numbered-categories" class="container nf-categories-wrap"></div>
+
+    <section id="nf-category-view" class="nf-category-view hidden" aria-label="Category Tools View">
+      <div class="container">
+        <div class="nf-cv-topbar">
+          <button type="button" id="nf-cv-back-btn" class="nf-cv-back-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back to Home</span>
+          </button>
+          <span id="nf-cv-crumb" class="nf-cv-crumb">Home / PDF Tools</span>
+        </div>
+
+        <div class="nf-cv-hero">
+          <div class="nf-cv-hero-left">
+            <div id="nf-cv-eyebrow" class="nf-cat-eyebrow">01 &mdash; PDF TOOLS</div>
+            <h1 id="nf-cv-title" class="nf-cv-title">PDF Tools</h1>
+            <p id="nf-cv-desc" class="nf-cv-desc">Compress, merge, split, protect, convert, and organize PDF documents directly in your browser.</p>
+          </div>
+          <div class="nf-cv-hero-right">
+            <span id="nf-cv-count" class="nf-cv-count-pill">23 tools</span>
+            <div class="nf-cv-search-wrap">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="nf-cv-search" class="nf-cv-search-input" placeholder="Filter in this category..." autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div id="nf-cv-featured-wrap" class="nf-cv-block hidden">
+          <div class="nf-also-label">Featured</div>
+          <div id="nf-cv-featured-grid" class="nf-featured-grid"></div>
+        </div>
+
+        <div class="nf-cv-block">
+          <div id="nf-cv-grid-label" class="nf-also-label">All tools</div>
+          <div id="nf-cv-grid" class="nf-cat-grid"></div>
+          <p id="nf-cv-empty" class="nf-cv-empty hidden">No matching tools in this category.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nf-how-section" class="nf-info-strip">
+      <div class="container">
+        <div class="nf-cat-header">
+          <div>
+            <div class="nf-cat-eyebrow">Privacy First</div>
+            <h2 class="nf-cat-title">How Veltora works</h2>
+            <p class="nf-cat-desc">Client-side processing keeps your documents on your own device.</p>
+          </div>
+        </div>
+        <div class="nf-how-grid">
+          <div class="nf-how-card">
+            <div class="nf-how-num">STEP 01</div>
+            <h3>Drop or select files</h3>
+            <p>Choose a PDF, image, or archive directly from your device. No account or login is required.</p>
+          </div>
+          <div class="nf-how-card">
+            <div class="nf-how-num">STEP 02</div>
+            <h3>Process inside your browser</h3>
+            <p>Supported tools run locally inside browser memory using JavaScript and WebAssembly.</p>
+          </div>
+          <div class="nf-how-card">
+            <div class="nf-how-num">STEP 03</div>
+            <h3>Download immediately</h3>
+            <p>Save the finished result straight to your device. Closing the tab clears temporary working data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nf-faq-section" class="nf-info-strip" style="padding-bottom: 48px;">
+      <div class="container">
+        <div class="nf-cat-header">
+          <div>
+            <div class="nf-cat-eyebrow">FAQ</div>
+            <h2 class="nf-cat-title">Frequently asked questions</h2>
+          </div>
+        </div>
+        <div class="nf-faq-list nf-faq-flat">
+          <details class="nf-faq-item">
+            <summary>What is Veltora?</summary>
+            <p>Veltora is a free collection of 60 browser-based file tools for PDFs, images, archives, QR codes, ID cards, and passport photos — built to run directly inside your browser.</p>
+          </details>
+          <details class="nf-faq-item">
+            <summary>Is Veltora completely free to use?</summary>
+            <p>Yes. Every tool on Veltora is free to use without accounts, sign-ups, subscriptions, or watermarks.</p>
+          </details>
+          <details class="nf-faq-item">
+            <summary>Are my files uploaded to a server?</summary>
+            <p>No. Supported Veltora tools process your files locally inside your browser memory using JavaScript and WebAssembly. Closing the tab clears temporary working data.</p>
+          </details>
+          <details class="nf-faq-item">
+            <summary>What makes PVC Card Maker and Passport Photo Maker special?</summary>
+            <p>They let you crop PAN, Aadhaar, Voter ID, or Ayushman cards and arrange 300 DPI passport photo print sheets locally — ready for clean A4 printing with no cloud uploads.</p>
+          </details>
+          <details class="nf-faq-item">
+            <summary>Can I use Veltora on my phone or offline?</summary>
+            <p>Yes. The web workspace adapts into a clean mobile drawer on phones, and a dedicated Veltora Android APK is available from the App link in the sidebar for offline access.</p>
+          </details>
+          <details class="nf-faq-item">
+            <summary>Is my recent or favorite tools list stored online?</summary>
+            <p>No. Your theme preference, favorite stars, and recently opened tool shortcuts are saved only in your own browser's local storage — never sent to any external server.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="active-tool-view" class="active-tool-view hidden">
       <div class="container">
 
@@ -2427,7 +2667,6 @@
 
   <div id="pvc-print-stage" aria-hidden="true"></div>
 
-
         </div>
 
         <div id="tool-passport-photo-maker" class="tool-workspace-container hidden">
@@ -3307,7 +3546,7 @@
             </div>
 
             <div class="jk-wrap">
-              <!-- Essential PDF Settings (Compact Inline Bar) -->
+
               <div id="i2p-config-card" class="jk-settings-bar">
                 <div class="jk-setting-item">
                   <label for="i2p-page-size">Page Size</label>
@@ -3353,7 +3592,6 @@
                 </div>
               </div>
 
-              <!-- Clean Thumbnail Grid -->
               <div class="jk-pages-card">
                 <div class="jk-pages-head">
                   <div style="display: flex; align-items: center; gap: 8px;">
@@ -3369,12 +3607,10 @@
                 <div id="i2p-image-list" class="reorder-list-container jk-thumb-grid"></div>
               </div>
 
-              <!-- Single Primary Action -->
               <div class="jk-cta-bar">
                 <button id="i2p-generate-btn" type="button" class="btn btn-primary btn-lg">Create PDF</button>
               </div>
 
-              <!-- Simple Result Card (shown after generation) -->
               <div id="i2p-pdf-ready-card" class="panel-card hidden" style="text-align: center; padding: 28px 20px;">
                 <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
                   <svg viewBox="0 0 20 20" fill="currentColor" style="width: 26px; height: 26px;">
@@ -3390,7 +3626,6 @@
                 </div>
               </div>
 
-              <!-- Legacy DOM anchors kept hidden so existing JS references stay safe -->
               <div id="i2p-legacy-hidden-panels" class="hidden" aria-hidden="true">
                 <div id="i2p-custom-size-row"><input id="i2p-custom-width" value="595"><input id="i2p-custom-height" value="842"></div>
                 <div id="i2p-custom-margin-row"><input id="i2p-custom-margin" value="20"></div>
@@ -6176,7 +6411,6 @@
                   </div>
                 </div>
 
-
                 <div class="qr-customizer-tabs" id="qr-studio-tabs">
                   <button type="button" class="qr-customizer-tab active" data-tab="presets">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0 0 14 7 7 0 0 0 0-14z"/></svg>
@@ -6216,7 +6450,6 @@
                       </span>
                     </div>
 
-
                     <div class="qr-theme-nav" id="qr-style-theme-nav">
                       <button type="button" class="qr-theme-pill active" data-style-theme="all">All (45)</button>
                       <button type="button" class="qr-theme-pill" data-style-theme="classic">Classic &amp; Minimal (5)</button>
@@ -6230,10 +6463,8 @@
                       <button type="button" class="qr-theme-pill" data-style-theme="geometric">Geometric &amp; Bold (5)</button>
                     </div>
 
-
                     <div class="qr-gallery-grid" id="qr-style-presets-gallery"></div>
                   </div>
-
 
                   <div class="qr-customizer-panel hidden" id="qr-panel-frames">
                     <div class="qr-panel-intro">
@@ -6242,7 +6473,6 @@
                         Select a frame and customize banner text and colors.
                       </span>
                     </div>
-
 
                     <div class="qr-frame-settings-card">
                       <div class="form-group" style="margin-bottom: 10px;">
@@ -6277,7 +6507,6 @@
                       </div>
                     </div>
 
-
                     <div class="qr-theme-nav" id="qr-frame-theme-nav">
                       <button type="button" class="qr-theme-pill active" data-frame-theme="all">All (52)</button>
                       <button type="button" class="qr-theme-pill" data-frame-theme="standard">Standard &amp; Clean (8)</button>
@@ -6289,10 +6518,8 @@
                       <button type="button" class="qr-theme-pill" data-frame-theme="borders">Borders &amp; Cards (7)</button>
                     </div>
 
-
                     <div class="qr-gallery-grid qr-frames-gallery-grid" id="qr-frames-gallery"></div>
                   </div>
-
 
                   <div class="qr-customizer-panel hidden" id="qr-panel-label">
                     <div class="qr-panel-intro">
@@ -6391,7 +6618,6 @@
                     </div>
                   </div>
 
-
                   <div class="qr-customizer-panel hidden" id="qr-panel-custom">
 
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle);">
@@ -6435,7 +6661,6 @@
                         </button>
                       </div>
                     </div>
-
 
                     <div class="qr-control-section">
                       <div class="qr-section-title-row">
@@ -6573,7 +6798,6 @@
                       </div>
                     </div>
                   </div>
-
 
                   <div class="qr-customizer-panel hidden" id="qr-panel-settings">
                     <div class="qr-panel-intro">
@@ -7011,7 +7235,7 @@
       </div>
 
       <div class="modal-body i2p-minimal-body">
-        <!-- Clean Image Preview with draggable/resizable signature overlay -->
+
         <div class="i2p-minimal-stage">
           <div id="i2p-ed-img-wrap" class="i2p-ed-img-wrap">
             <canvas id="i2p-editor-canvas" class="i2p-editor-canvas"></canvas>
@@ -7023,18 +7247,15 @@
           </div>
         </div>
 
-        <!-- Strictly Two Contextual Options: Filters | Add Signature -->
         <div class="i2p-ed-tabs i2p-minimal-tabs" role="tablist">
           <button type="button" class="i2p-ed-tab active" data-ed-tab="filters" role="tab" aria-selected="true">Filters</button>
           <button type="button" class="i2p-ed-tab" data-ed-tab="signature" role="tab" aria-selected="false">Add Signature</button>
         </div>
 
-        <!-- Panel 1: 5 Filter Presets Only -->
         <div id="i2p-ed-panel-filters" class="i2p-ed-panel" role="tabpanel">
           <div id="i2p-filter-cards-row" class="i2p-minimal-filter-row"></div>
         </div>
 
-        <!-- Panel 2: Compact Signature Controls -->
         <div id="i2p-ed-panel-signature" class="i2p-ed-panel hidden" role="tabpanel">
           <div class="i2p-minimal-sig-top">
             <div class="i2p-sig-subtabs" style="margin-bottom: 0;">
@@ -7069,7 +7290,6 @@
           <p id="i2p-ed-sig-hint" class="i2p-minimal-sig-hint hidden">Drag the signature on the image to move, or pull the corner to resize.</p>
         </div>
 
-        <!-- Hidden legacy anchor nodes inside modal -->
         <div class="hidden" aria-hidden="true">
           <span id="i2p-editor-dims"></span>
           <button type="button" id="i2p-editor-prev-btn"></button>
@@ -7298,23 +7518,6 @@
 
         <div id="web-fb-success-step" class="hidden" style="text-align: center; padding: 18px 8px;">
           <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(34, 197, 94, 0.14); color: var(--color-success, #22c55e); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <h4 style="font-size: 1.08rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Thank You!</h4>
-          <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 18px;">
-            Your feedback/issue report has been submitted directly. Thank you for helping improve Veltora!
-          </p>
-          <button type="button" id="web-fb-done-btn" class="btn btn-primary" style="min-width: 140px;">Done</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="apk-info-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="apk-modal-title">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card" style="max-width: 440px;">
-      <div class="modal-header">
-        <h3 class="modal-title" id="apk-modal-title" style="display: flex; align-items: center; gap: 8px;">
           <svg style="width: 22px; height: 22px; color: var(--color-primary-light); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
             <line x1="12" y1="18" x2="12.01" y2="18"></line>
@@ -7390,148 +7593,6 @@
 
           <div class="save-location-box">
             <div class="save-location-header">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-              </svg>
-              <span>Save Location</span>
-            </div>
-            <p id="save-modal-location-text" class="save-location-text">
-              Your browser will save this file using your device's default download location.
-            </p>
-          </div>
-        </div>
-
-        <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-          <button type="button" id="save-modal-cancel-btn" class="btn btn-secondary">Cancel</button>
-          <button type="button" id="save-modal-picker-btn" class="btn btn-secondary hidden">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span>Choose Folder</span>
-          </button>
-          <button type="button" id="save-modal-download-btn" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Download</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="save-modal-step-saving" class="save-modal-step hidden" style="text-align: center; padding: 32px 16px;">
-        <div class="save-saving-spinner"></div>
-        <h4 style="font-size: var(--fs-lg); font-weight: 700; color: var(--text-primary); margin: 16px 0 6px;">Saving Your File...</h4>
-        <p style="font-size: var(--fs-sm); color: var(--text-secondary);" id="save-modal-saving-text">Preparing and exporting to local storage...</p>
-      </div>
-
-      <div id="save-modal-step-complete" class="save-modal-step hidden">
-        <div class="modal-header">
-          <h3 class="modal-title" style="color: var(--color-success);">
-            <svg style="width: 24px; height: 24px; color: var(--color-success);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
-            <span>Download Complete</span>
-          </h3>
-          <button type="button" class="modal-close-btn" id="save-modal-complete-close-btn" aria-label="Close modal" title="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <div class="modal-body" style="padding-top: 8px;">
-          <div class="save-complete-card">
-            <div class="save-complete-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-            </div>
-            <div class="save-complete-info">
-              <div id="save-modal-complete-filename" class="save-complete-name">file.pdf</div>
-              <div id="save-modal-complete-meta" class="save-complete-meta">0 KB &bull; Saved locally</div>
-            </div>
-          </div>
-
-          <p id="save-modal-complete-location" style="font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 14px; line-height: 1.5;">
-            Your file has been saved successfully using your browser's download settings.
-          </p>
-        </div>
-
-        <div class="modal-footer" style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-          <button type="button" id="save-modal-save-again-btn" class="btn btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
-            <span>Save Again</span>
-          </button>
-          <button type="button" id="save-modal-share-btn" class="btn btn-secondary hidden">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-            <span>Share</span>
-          </button>
-          <button type="button" id="save-modal-done-btn" class="btn btn-primary">Done</button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div id="command-palette-modal" class="modal-container command-palette-modal hidden" role="dialog" aria-modal="true" aria-label="Search tools">
-    <div class="modal-backdrop"></div>
-    <div class="command-palette-card">
-      <div class="cp-search-bar">
-        <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 60 tools (e.g. ocr, invoice, json, palette, resizer, pdf to word)..." autocomplete="off" aria-label="Global tool search">
-        <button type="button" id="cp-clear-btn" class="cp-clear-btn hidden">Clear</button>
-        <kbd>Esc</kbd>
-      </div>
-      <div id="cp-results-list" class="cp-results-list" role="listbox"></div>
-      <div id="cp-empty-state" class="cp-empty hidden">
-        <p>No matching utilities found. Try "compress", "merge", "resize", "metadata", or "zip".</p>
-      </div>
-      <div class="cp-footer">
-        <div class="cp-hints">
-          <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
-          <span><kbd>&crarr;</kbd> Open tool</span>
-          <span><kbd>Esc</kbd> Close</span>
-        </div>
-        <span id="cp-result-count">60 tools</span>
-      </div>
-    </div>
-  </div>
-
-  <div id="ff-pdf-password-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="ff-pdf-pwd-title" style="z-index: 1200;">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card" style="max-width: 420px;">
-      <div class="modal-header">
-        <h3 class="modal-title" id="ff-pdf-pwd-title">
-          <svg style="width: 18px; height: 18px; color: var(--color-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          <span>Password-Protected PDF</span>
-        </h3>
-        <button type="button" id="ff-pdf-pwd-close" class="modal-close-btn" aria-label="Cancel password prompt" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p id="ff-pdf-pwd-filename" style="font-weight: 600; color: var(--text-primary); margin-bottom: 4px; word-break: break-word;">document.pdf</p>
-        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
-          This PDF is locked. Enter its open password to unlock and process it locally in your browser.
-        </p>
-        <div class="form-group" style="margin-bottom: 6px;">
-          <label for="ff-pdf-pwd-input" class="form-label">PDF Password</label>
-          <div style="display: flex; gap: 6px; align-items: center;">
-            <input type="password" id="ff-pdf-pwd-input" class="form-control" placeholder="Enter PDF password..." autocomplete="off" style="font-size: 16px;">
-            <button type="button" id="ff-pdf-pwd-toggle" class="btn btn-secondary btn-sm" style="flex-shrink: 0;">Show</button>
-          </div>
-        </div>
-        <div id="ff-pdf-pwd-error" class="password-feedback-msg error hidden" role="alert">Incorrect password. Please try again.</div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="ff-pdf-pwd-cancel" class="btn btn-secondary btn-sm">Cancel</button>
       <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px;">
         <button type="button" id="i2p-editor-cancel-btn" class="btn btn-secondary">Cancel</button>
         <button type="button" id="i2p-editor-save-btn" class="btn btn-primary">Save Changes</button>
@@ -8040,5 +8101,6 @@
   <script src="js/passport-photo-maker.js"></script>
   <script src="js/tool-guides.js"></script>
   <script src="js/app.js?v=3.2.0"></script>
+  <script src="js/nordic-shell.js?v=2.2.0"></script>
 </body>
 </html>

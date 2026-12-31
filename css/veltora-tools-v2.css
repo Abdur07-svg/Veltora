@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Veltora 2.0 — New Tools Shared Styles
-   Premium Minimal + Modern Bento + Subtle Glass (Light & Dark Themes)
-   ========================================================================== */
+
 
 .v2-tool-wrap {
   width: 100%;
@@ -201,7 +198,6 @@
   border-color: var(--color-primary);
 }
 
-/* Color Palette Generator */
 .cpg-swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -281,7 +277,6 @@
   cursor: pointer;
 }
 
-/* Photo & Signature Resizer */
 .psr-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -315,7 +310,6 @@
   margin-top: 8px;
 }
 
-/* OCR Scanner */
 .v2-stack {
   display: flex;
   flex-direction: column;
@@ -392,7 +386,6 @@
   transition: width 160ms ease;
 }
 
-/* Invoice Generator */
 .inv-items-table {
   width: 100%;
   border-collapse: collapse;

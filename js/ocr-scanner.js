@@ -2,7 +2,7 @@ const OCRScanner = (() => {
   'use strict';
 
   let dom = {};
-  let items = []; // [{ id, name, type: 'image'|'pdf', file, url, pageNum, rotation, pdfDoc }]
+  let items = [];
   let activeIdx = 0;
   let ocrWorker = null;
   let ocrWorkerLang = null;

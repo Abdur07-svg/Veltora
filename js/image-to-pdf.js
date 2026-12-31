@@ -42,13 +42,13 @@ const ImageToPDF = (() => {
   let isResizingSig = false;
   let sigDragStart = { mouseX: 0, mouseY: 0, origX: 0, origY: 0, origW: 0 };
 
-  let layoutScope = 'page'; // 'page' (per-page override) or 'all' (all pages)
+  let layoutScope = 'page';
   let isUpdatingFormFromPage = false;
   let globalLayoutSettings = null;
 
   let dom = {};
 
-  const MM_TO_PT = 72 / 25.4; 
+  const MM_TO_PT = 72 / 25.4;
 
   const CARD_PRESETS = {
     'standard-id': { width: 85.6, height: 54.0 },
@@ -70,7 +70,7 @@ const ImageToPDF = (() => {
           continue;
         }
         const marker = bytes[offset + 1];
-        if (marker === 0xDA || marker === 0xD9) break; 
+        if (marker === 0xDA || marker === 0xD9) break;
 
         const length = view.getUint16(offset + 2);
         if (length <= 0 || offset + 2 + length > bytes.length) break;
@@ -78,7 +78,7 @@ const ImageToPDF = (() => {
         if (marker === 0xE0 && length >= 14) {
           const id = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7]);
           if (id === 'JFIF') {
-            const units = bytes[offset + 11]; 
+            const units = bytes[offset + 11];
             const xDensity = view.getUint16(offset + 12);
             const yDensity = view.getUint16(offset + 14);
             if (units === 1 && xDensity > 0) {
@@ -98,7 +98,7 @@ const ImageToPDF = (() => {
               const isLittle = bytes[tiffStart] === 0x49 && bytes[tiffStart + 1] === 0x49;
               const ifdOffset = view.getUint32(tiffStart + 4, isLittle);
               const numEntries = view.getUint16(tiffStart + ifdOffset, isLittle);
-              let resUnit = 2; 
+              let resUnit = 2;
               let xRes = null, yRes = null;
 
               for (let i = 0; i < numEntries; i++) {
@@ -131,7 +131,7 @@ const ImageToPDF = (() => {
                 return { dpiX: Math.round(dpi), dpiY: Math.round(yRes ? (resUnit === 3 ? yRes * 2.54 : yRes) : dpi), source: 'EXIF' };
               }
             } catch (e) {
-              
+
             }
           }
         }
@@ -148,7 +148,7 @@ const ImageToPDF = (() => {
         if (chunkType === 'pHYs' && length >= 9) {
           const ppmX = view.getUint32(offset + 8);
           const ppmY = view.getUint32(offset + 12);
-          const unit = bytes[offset + 16]; 
+          const unit = bytes[offset + 16];
           if (unit === 1 && ppmX > 0) {
             const dpiX = Math.round(ppmX * 0.0254);
             const dpiY = Math.round(ppmY * 0.0254);
@@ -559,7 +559,6 @@ const ImageToPDF = (() => {
       });
     }
 
-    // Front & Back vertical controls
     if (dom.fbPresetSelect) {
       dom.fbPresetSelect.addEventListener('change', () => {
         const val = dom.fbPresetSelect.value;
@@ -599,7 +598,6 @@ const ImageToPDF = (() => {
     if (dom.fbLockRatioCheck) dom.fbLockRatioCheck.addEventListener('change', onLayoutInputChange);
     if (dom.fbBorderCheck) dom.fbBorderCheck.addEventListener('change', onLayoutInputChange);
 
-    // Single ID Card controls
     if (dom.cardPresetSelect) {
       dom.cardPresetSelect.addEventListener('change', () => {
         const val = dom.cardPresetSelect.value;
@@ -638,13 +636,11 @@ const ImageToPDF = (() => {
     if (dom.cardLockRatioCheck) dom.cardLockRatioCheck.addEventListener('change', onLayoutInputChange);
     if (dom.cardBorderCheck) dom.cardBorderCheck.addEventListener('change', onLayoutInputChange);
 
-    // Custom dimensions controls
     if (dom.customMmWidthInput) dom.customMmWidthInput.addEventListener('input', onLayoutInputChange);
     if (dom.customMmHeightInput) dom.customMmHeightInput.addEventListener('input', onLayoutInputChange);
     if (dom.customLockRatioCheck) dom.customLockRatioCheck.addEventListener('change', onLayoutInputChange);
     if (dom.customBorderCheck) dom.customBorderCheck.addEventListener('change', onLayoutInputChange);
 
-    // Multi-card controls
     if (dom.multiCardLayoutSelect) dom.multiCardLayoutSelect.addEventListener('change', onLayoutInputChange);
     if (dom.multiCardWidthInput) dom.multiCardWidthInput.addEventListener('input', onLayoutInputChange);
     if (dom.multiCardHeightInput) dom.multiCardHeightInput.addEventListener('input', onLayoutInputChange);
@@ -738,11 +734,11 @@ const ImageToPDF = (() => {
           const headerSlice = await file.slice(0, 65536).arrayBuffer();
           dpiInfo = extractImageDPI(new Uint8Array(headerSlice));
         } catch (e) {
-          // ignore error reading header
+
         }
         const dataUrl = await Utils.readFileAsDataURL(file);
         const img = await Utils.loadImage(dataUrl);
-        const autoCrop = null; // Simple Jellykit mode: keep original images untouched
+        const autoCrop = null;
 
         const item = {
           id: 'i2p_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
@@ -880,7 +876,6 @@ const ImageToPDF = (() => {
       return;
     }
 
-    // Build map from item to page info
     const itemPageMap = new Map();
     pages.forEach((pDef) => {
       pDef.items.forEach((item, slotIdx) => {
@@ -2989,7 +2984,6 @@ const ImageToPDF = (() => {
     const totalPixels = Math.floor(d.length / 4);
     const inkMode = signatureSettings.inkColor;
 
-    // Detect if the uploaded image already has a transparent background (e.g., PNG cutout)
     const sampleStep = Math.max(1, Math.floor(totalPixels / 4000));
     let transparentSamples = 0;
     let totalSamples = 0;
@@ -3012,7 +3006,7 @@ const ImageToPDF = (() => {
       lumSamples.sort((a, b) => a - b);
       const paperLum = Math.max(120, Math.min(255, lumSamples[Math.floor(lumSamples.length * 0.80)] || 245));
       const sens = Math.min(95, Math.max(10, Number(signatureSettings.sensitivity) || 45)) / 100;
-      // Higher sensitivity removes darker paper grain & faint shadows
+
       cutoff = paperLum * (0.98 - sens * 0.44);
       feather = Math.max(15, cutoff * 0.22);
     }
@@ -3554,7 +3548,6 @@ const ImageToPDF = (() => {
       return;
     }
 
-    // Immediately clear stale overlay and reset before redrawing
     if (dom.sigOverlayBox) dom.sigOverlayBox.classList.add('hidden');
     if (dom.sigControlsRow) dom.sigControlsRow.classList.add('hidden');
     if (dom.sigOverlayImg) dom.sigOverlayImg.src = '';
@@ -3567,7 +3560,6 @@ const ImageToPDF = (() => {
     const pageDef = pages[previewPageIndex];
     const settings = (pageDef && pageDef.settings) ? pageDef.settings : getLayoutSettings();
 
-    // Synchronize form settings with this preview page
     loadSettingsIntoForm(settings);
     updateScopeUI();
     updatePreviewBadge(settings);
@@ -3580,7 +3572,6 @@ const ImageToPDF = (() => {
     const pageDim = getPageDimensions(previewPageIndex);
     const margin = getMarginPoints();
 
-    // Warn if configured dimensions exceed available printable area
     checkPrintableAreaWarning(settings, pageDim, margin);
 
     const stageEl = dom.previewStage || (dom.previewCanvas ? dom.previewCanvas.parentElement : null);
@@ -3664,7 +3655,6 @@ const ImageToPDF = (() => {
       offscreen.height = 1;
     }
 
-    // Render empty back slot placeholder for 1-image front-back page
     if (layoutResults.length > 0 && layoutResults[0].emptyBackSlot) {
       const backSlot = layoutResults[0].emptyBackSlot;
       const bSlotX = backSlot.x * previewScale;
@@ -3797,7 +3787,6 @@ const ImageToPDF = (() => {
             height: card.draw.h
           });
 
-          // Draw cutting guide border
           if (card.drawBorder) {
             const borderPdfY = pageHeight - (card.slot.y + card.slot.h);
             page.drawRectangle({
@@ -3815,7 +3804,6 @@ const ImageToPDF = (() => {
           renderCanvas.height = 1;
         }
 
-        // Draw page-specific signature if assigned to this page
         const primaryItem = pageDef.leadItem;
         if (primaryItem && primaryItem.signature && primaryItem.signature.active && primaryItem.signature.dataUrl) {
           const sig = primaryItem.signature;
@@ -3951,7 +3939,7 @@ const ImageToPDF = (() => {
   }
 
   function updateBatchSelectionUI() {
-    // Drop IDs for removed images
+
     const validIds = new Set(imageList.map((it) => it.id));
     selectedIds.forEach((id) => { if (!validIds.has(id)) selectedIds.delete(id); });
     const count = selectedIds.size;
