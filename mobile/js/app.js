@@ -2219,11 +2219,13 @@ const MobileApp = (() => {
         </div>
       `).join('');
 
-      imageListEl.querySelectorAll('.btn-edit-page').forEach(b => {
+      imageListEl.querySelectorAll('.btn-edit-page, .reorder-thumb').forEach(b => {
+        b.style.cursor = 'pointer';
         b.addEventListener('click', () => {
           MobileUtils.triggerHaptic('light');
-          const idx = parseInt(b.dataset.idx, 10);
-          openEditorModal(idx);
+          const host = b.closest('.mobile-reorder-item');
+          const idx = parseInt(b.dataset.idx !== undefined ? b.dataset.idx : (host && host.dataset.idx), 10);
+          if (!Number.isNaN(idx)) openEditorModal(idx);
         });
       });
 
@@ -3459,9 +3461,109 @@ const MobileApp = (() => {
       ctx.drawImage(signatureExtracted.canvas, 0, 0, sigCanvas.width, sigCanvas.height);
     }
 
+    let mobSigMode = 'draw';
+    const mobSigTabDraw = document.getElementById('mob-sig-tab-draw');
+    const mobSigTabUpload = document.getElementById('mob-sig-tab-upload');
+    const mobSigDrawPane = document.getElementById('mob-sig-draw-pane');
+    const mobSigUploadPane = document.getElementById('mob-sig-upload-pane');
+    const mobSigDrawCanvas = document.getElementById('mobile-i2p-sig-draw-canvas');
+    const mobSigUndoBtn = document.getElementById('mob-sig-draw-undo');
+    const mobSigClearBtn = document.getElementById('mob-sig-draw-clear');
+    let mobSigColor = '#111827';
+    let mobSigStrokes = [];
+    let mobActiveStroke = null;
+
+    function redrawMobSig() {
+      if (!mobSigDrawCanvas) return;
+      const ctx = mobSigDrawCanvas.getContext('2d');
+      ctx.clearRect(0, 0, mobSigDrawCanvas.width, mobSigDrawCanvas.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const s of mobSigStrokes) {
+        if (!s.pts.length) continue;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        ctx.stroke();
+      }
+      if (mobSigMode === 'draw' && sigApplyBtn) {
+        sigApplyBtn.disabled = mobSigStrokes.length === 0;
+      }
+    }
+
+    function setMobSigMode(mode) {
+      mobSigMode = mode;
+      const isDraw = mode === 'draw';
+      if (mobSigTabDraw) {
+        mobSigTabDraw.classList.toggle('btn-primary', isDraw);
+        mobSigTabDraw.classList.toggle('btn-ghost', !isDraw);
+      }
+      if (mobSigTabUpload) {
+        mobSigTabUpload.classList.toggle('btn-primary', !isDraw);
+        mobSigTabUpload.classList.toggle('btn-ghost', isDraw);
+      }
+      if (mobSigDrawPane) mobSigDrawPane.classList.toggle('hidden', !isDraw);
+      if (mobSigUploadPane) mobSigUploadPane.classList.toggle('hidden', isDraw);
+      if (sigApplyBtn) {
+        sigApplyBtn.disabled = isDraw ? mobSigStrokes.length === 0 : !(signatureExtracted && signatureExtracted.dataUrl);
+      }
+    }
+
+    if (mobSigTabDraw) mobSigTabDraw.addEventListener('click', () => setMobSigMode('draw'));
+    if (mobSigTabUpload) mobSigTabUpload.addEventListener('click', () => setMobSigMode('upload'));
+
+    document.querySelectorAll('.mob-sig-color-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        mobSigColor = dot.dataset.ink || '#111827';
+        document.querySelectorAll('.mob-sig-color-dot').forEach((d) => {
+          d.style.borderColor = d === dot ? 'var(--color-primary)' : 'transparent';
+        });
+      });
+    });
+
+    if (mobSigDrawCanvas) {
+      const getPt = (e) => {
+        const r = mobSigDrawCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - r.left) / (r.width || 1)) * mobSigDrawCanvas.width,
+          y: ((e.clientY - r.top) / (r.height || 1)) * mobSigDrawCanvas.height
+        };
+      };
+      mobSigDrawCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        try { mobSigDrawCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        mobActiveStroke = { color: mobSigColor, pts: [getPt(e)] };
+        mobSigStrokes.push(mobActiveStroke);
+        redrawMobSig();
+      });
+      mobSigDrawCanvas.addEventListener('pointermove', (e) => {
+        if (!mobActiveStroke) return;
+        e.preventDefault();
+        mobActiveStroke.pts.push(getPt(e));
+        redrawMobSig();
+      });
+      const endStroke = () => { mobActiveStroke = null; };
+      mobSigDrawCanvas.addEventListener('pointerup', endStroke);
+      mobSigDrawCanvas.addEventListener('pointercancel', endStroke);
+    }
+    if (mobSigUndoBtn) mobSigUndoBtn.addEventListener('click', () => { mobSigStrokes.pop(); redrawMobSig(); });
+    if (mobSigClearBtn) mobSigClearBtn.addEventListener('click', () => { mobSigStrokes = []; redrawMobSig(); });
+
     if (sigApplyBtn) {
       sigApplyBtn.addEventListener('click', () => {
-        if (!signatureExtracted || !signatureExtracted.dataUrl) return;
+        let finalSigDataUrl = null;
+        let finalSigRatio = 2.5;
+        if (mobSigMode === 'draw') {
+          if (!mobSigDrawCanvas || mobSigStrokes.length === 0) return;
+          finalSigDataUrl = mobSigDrawCanvas.toDataURL('image/png');
+          finalSigRatio = mobSigDrawCanvas.width / (mobSigDrawCanvas.height || 1);
+        } else {
+          if (!signatureExtracted || !signatureExtracted.dataUrl) return;
+          finalSigDataUrl = signatureExtracted.dataUrl;
+          finalSigRatio = signatureExtracted.aspectRatio;
+        }
         const curItem = (imageItems.length > 0 && activePreviewPage >= 0 && activePreviewPage < imageItems.length)
           ? imageItems[activePreviewPage]
           : null;
@@ -3469,8 +3571,8 @@ const MobileApp = (() => {
 
         curItem.signature = {
           active: true,
-          dataUrl: signatureExtracted.dataUrl,
-          aspectRatio: signatureExtracted.aspectRatio,
+          dataUrl: finalSigDataUrl,
+          aspectRatio: finalSigRatio,
           relX: (curItem.signature && typeof curItem.signature.relX === 'number') ? curItem.signature.relX : 0.60,
           relY: (curItem.signature && typeof curItem.signature.relY === 'number') ? curItem.signature.relY : 0.72,
           relW: (curItem.signature && typeof curItem.signature.relW === 'number') ? curItem.signature.relW : 0.30

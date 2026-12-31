@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="i2p-minimal.css?v=1.0.0">
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/pdf.min.js"></script>
@@ -391,13 +392,13 @@
           <div class="mobile-info-card">
             <div class="mobile-info-card-header">
               <h3 style="margin: 0;">Open-source credits &amp; build</h3>
-              <span class="mobile-info-tag" id="mobile-about-version-tag">v1.14.6</span>
+              <span class="mobile-info-tag" id="mobile-about-version-tag">v1.15.0</span>
             </div>
             <p>
               Veltora Mobile bundles trusted open-source client-side libraries (<strong>PDF.js</strong>, <strong>pdf-lib</strong>, <strong>JSZip</strong>, <strong>qr-code-styling</strong>) inside the APK so tools work offline.
             </p>
             <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px;">
-              <div><strong>Version:</strong> <span id="mobile-about-version-text">1.14.6</span> &bull; <strong>Developed by:</strong> Abdur</div>
+              <div><strong>Version:</strong> <span id="mobile-about-version-text">1.15.0</span> &bull; <strong>Developed by:</strong> Abdur</div>
               <div><strong>Copyright:</strong> &copy; 2026 Veltora</div>
             </div>
           </div>
@@ -784,123 +785,156 @@
             <h2 class="mobile-tool-header-title">Image to PDF</h2>
           </div>
 
-          <div style="display: flex; gap: 8px;">
-            <button type="button" id="btn-trigger-image-to-pdf" class="btn btn-secondary btn-block">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-              <span>Add Images</span>
-            </button>
-            <input type="file" id="input-image-to-pdf" class="mobile-file-input hidden" accept="image/*" multiple>
+          <input type="file" id="mi2p-file-input" class="mobile-file-input hidden" accept="image/*" multiple>
+
+          <div id="mi2p-empty-box" class="mobile-upload-box" style="padding: 28px 16px; text-align: center;">
+            <div style="font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; color: var(--text-primary);">Upload Images to Create PDF</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">Combine JPG, PNG &amp; WebP photos locally on your device</div>
+            <button type="button" id="mi2p-add-trigger" class="btn btn-primary" style="min-width: 170px;">+ Add Images</button>
           </div>
 
-          <div id="selected-image-to-pdf" class="mobile-multi-selected" style="margin-top: 12px;">
-            <div id="list-image-to-pdf" class="mobile-dynamic-list">
-              <div class="mobile-empty-hint" style="color: var(--text-muted); font-size: 0.84rem; text-align: center; padding: 20px 0;">
-                No images added yet. Tap <strong>+ Add Images</strong> to start.
+          <div id="mi2p-workspace" class="hidden">
+            <div class="mi2p-settings">
+              <div class="mi2p-setting">
+                <label for="mi2p-size">Page Size</label>
+                <select id="mi2p-size" class="mobile-select">
+                  <option value="a4" selected>A4</option>
+                  <option value="a5">A5</option>
+                  <option value="letter">Letter</option>
+                  <option value="legal">Legal</option>
+                  <option value="fit">Fit Image</option>
+                </select>
+              </div>
+              <div class="mi2p-setting">
+                <label for="mi2p-orient">Orientation</label>
+                <select id="mi2p-orient" class="mobile-select">
+                  <option value="auto" selected>Auto</option>
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+              </div>
+              <div class="mi2p-setting">
+                <label for="mi2p-placement">Placement</label>
+                <select id="mi2p-placement" class="mobile-select">
+                  <option value="fit" selected>Fit Inside</option>
+                  <option value="fill">Fill Page</option>
+                </select>
+              </div>
+              <div class="mi2p-setting">
+                <label for="mi2p-margin">Margins</label>
+                <select id="mi2p-margin" class="mobile-select">
+                  <option value="none" selected>None</option>
+                  <option value="small">Small</option>
+                  <option value="medium">Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+              <div class="mi2p-setting">
+                <label for="mi2p-quality">Quality</label>
+                <select id="mi2p-quality" class="mobile-select">
+                  <option value="standard" selected>Standard</option>
+                  <option value="high">High</option>
+                  <option value="original">Original</option>
+                </select>
               </div>
             </div>
 
-            <div style="display: flex; gap: 8px; margin-top: 10px;">
-              <button type="button" id="btn-open-signature-modal" class="btn btn-secondary btn-block" style="flex: 1;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; flex-shrink: 0;"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
-                <span id="label-signature-btn">Signature Studio</span>
-              </button>
+            <div class="mi2p-pages-card">
+              <div class="mi2p-pages-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <strong style="font-size:0.9rem;">Images</strong>
+                  <span id="mi2p-count" class="badge badge-info">0 Pages</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" id="mi2p-add-more-btn" class="btn btn-xs btn-primary">+ Add</button>
+                  <button type="button" id="mi2p-clear-btn" class="btn btn-xs btn-ghost">Clear</button>
+                </div>
+              </div>
+              <div class="mi2p-pages-hint">Tap any image or <strong>Edit</strong> to add Filter or Signature</div>
+              <div id="mi2p-grid" class="mi2p-grid"></div>
             </div>
 
-            <div id="i2p-live-preview-box" class="mobile-pdf-preview-stage hidden">
-              <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <span style="color: var(--text-primary); font-weight: 700;">PDF Page Preview</span>
-                <span id="i2p-preview-info" class="badge badge-info" style="font-size: 0.8rem; font-weight: 700;">Page 1 of 1</span>
-              </div>
-              <div class="mobile-pdf-preview-sheet">
-                <canvas id="mobile-i2p-preview-canvas" class="mobile-pdf-preview-canvas"></canvas>
+            <button type="button" id="mi2p-create-btn" class="btn btn-primary btn-block" style="margin-top: 12px;">Create PDF</button>
 
-                <div id="mobile-i2p-sig-overlay" class="mobile-sig-overlay hidden">
-                  <img id="mobile-i2p-sig-img" alt="Signature" />
-                  <button type="button" id="mobile-i2p-sig-del" class="mobile-sig-delete-btn" title="Remove Signature">✕</button>
-                  <div id="mobile-i2p-sig-handle" class="mobile-sig-resize-handle" title="Drag to Resize"></div>
-                </div>
-              </div>
-              <div class="mobile-preview-nav-row">
-                <button type="button" id="btn-i2p-prev-page" class="btn btn-xs btn-secondary" disabled>◀ Prev Page</button>
-                <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);" id="i2p-sig-status-hint">Drag signature to move</div>
-                <button type="button" id="btn-i2p-next-page" class="btn btn-xs btn-secondary" disabled>Next Page ▶</button>
-              </div>
-            </div>
-
-            <div class="mobile-accordion open" style="margin-top: 10px;">
-              <div class="mobile-accordion-header">
-                <span>Page Layout &amp; Sizing</span>
-                <span class="mobile-accordion-icon">▾</span>
-              </div>
-              <div class="mobile-accordion-body">
-                <div class="mobile-control-group" style="margin-bottom: 8px;">
-                  <label class="mobile-control-label">Page Size</label>
-                  <select id="size-image-to-pdf" class="mobile-select">
-                    <option value="a4" selected>A4 Standard</option>
-                    <option value="letter">US Letter</option>
-                    <option value="legal">US Legal</option>
-                    <option value="fit">Fit Page to Image Dimensions</option>
-                  </select>
-                </div>
-                <div class="mobile-control-group" style="margin-bottom: 8px;">
-                  <label class="mobile-control-label">Default Page Orientation</label>
-                  <select id="orient-image-to-pdf" class="mobile-select">
-                    <option value="auto" selected>Auto (Matches each image)</option>
-                    <option value="portrait">Portrait</option>
-                    <option value="landscape">Landscape</option>
-                  </select>
-                </div>
-                <div class="mobile-control-group" style="margin-bottom: 8px;">
-                  <label class="mobile-control-label">Page Margins</label>
-                  <select id="margin-image-to-pdf" class="mobile-select">
-                    <option value="none" selected>No Margins (Edge to Edge)</option>
-                    <option value="small">Small Margin (18 pt)</option>
-                    <option value="medium">Medium Margin (36 pt)</option>
-                    <option value="large">Large Margin (54 pt)</option>
-                  </select>
-                </div>
-                <div class="mobile-control-group">
-                  <label class="mobile-control-label">Print Layout / ID Card Sizing</label>
-                  <select id="layout-image-to-pdf" class="mobile-select">
-                    <option value="front-back" selected>ID Card: Front &amp; Back (Vertical on A4)</option>
-                    <option value="fit">Fit to Page (Full Sheet)</option>
-                    <option value="id-card">Single ID Card (85.6 × 54 mm)</option>
-                    <option value="multi-card">2 Cards per Page (Front &amp; Back Stacked on A4)</option>
-                    <option value="multi-card-4">4 Cards per Page (2×2 Grid on A4)</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" id="btn-image-to-pdf" class="btn btn-primary btn-block" style="margin-top: 12px;" disabled>Create PDF</button>
-
-            <div id="result-image-to-pdf" class="mobile-result-box hidden">
+            <div id="mi2p-result" class="mobile-result-box hidden" style="margin-top: 12px;">
               <div class="result-header">✓ PDF Ready!</div>
-              <div id="meta-image-to-pdf" class="file-info-size" style="margin-bottom: 8px;"></div>
+              <div id="mi2p-result-meta" class="file-info-size" style="margin-bottom: 8px;"></div>
               <div class="result-actions-row">
-                <button type="button" id="dl-image-to-pdf" class="btn btn-success">Download PDF</button>
-                <button type="button" id="share-image-to-pdf" class="btn btn-secondary">Share</button>
+                <button type="button" id="mi2p-dl-btn" class="btn btn-success">Download PDF</button>
+                <button type="button" id="mi2p-share-btn" class="btn btn-secondary">Share</button>
               </div>
             </div>
           </div>
 
-          <div class="mobile-accordion" style="margin-top: 20px;">
-            <div class="mobile-accordion-header">
-              <span>How to use Image to PDF</span>
-              <span class="mobile-accordion-icon">▾</span>
-            </div>
-            <div class="mobile-accordion-body">
-              <ol class="guide-step-list">
-                <li>Tap <strong>+ Add Images</strong> to select photos.</li>
-                <li>Use <strong>↑</strong> and <strong>↓</strong> to arrange page order.</li>
-                <li>Optionally set individual page orientations (Auto/Portrait/Landscape).</li>
-                <li>Tap <strong>Create PDF</strong> and then <strong>Download PDF</strong> or <strong>Share</strong>.</li>
-              </ol>
+          <div id="mi2p-modal" class="mobile-modal-overlay hidden" role="dialog" aria-modal="true">
+            <div class="mobile-modal-dialog">
+              <div class="mobile-modal-header">
+                <span id="mi2p-m-filename" class="mobile-modal-title" style="font-size:0.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">image.jpg</span>
+                <button type="button" id="mi2p-m-close" class="btn-icon" aria-label="Close" style="width:30px;height:30px;border-radius:50%;">✕</button>
+              </div>
+              <div class="mobile-modal-body" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="mi2p-stage">
+                  <div id="mi2p-m-img-wrap" class="mi2p-img-wrap">
+                    <canvas id="mi2p-m-canvas"></canvas>
+                    <div id="mi2p-m-sig-box" class="mi2p-sig-box hidden">
+                      <img id="mi2p-m-sig-img" alt="Signature" draggable="false">
+                      <button type="button" id="mi2p-m-sig-x" class="mi2p-sig-x">&times;</button>
+                      <div id="mi2p-m-sig-handle" class="mi2p-sig-handle"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mi2p-tabs">
+                  <button type="button" id="mi2p-tab-filters" class="mi2p-tab active">Filters</button>
+                  <button type="button" id="mi2p-tab-sig" class="mi2p-tab">Add Signature</button>
+                </div>
+                <div id="mi2p-panel-filters">
+                  <div id="mi2p-filter-row" class="mi2p-filter-row"></div>
+                </div>
+                <div id="mi2p-panel-sig" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <div class="mi2p-tabs" style="padding:3px;">
+                      <button type="button" id="mi2p-sig-tab-draw" class="mi2p-tab active" style="padding:4px 10px;font-size:0.76rem;">Draw</button>
+                      <button type="button" id="mi2p-sig-tab-upload" class="mi2p-tab" style="padding:4px 10px;font-size:0.76rem;">Upload</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <button type="button" class="mi2p-ink-dot active" data-ink="#111827" style="background:#111827;"></button>
+                      <button type="button" class="mi2p-ink-dot" data-ink="#1d4ed8" style="background:#1d4ed8;"></button>
+                      <button type="button" class="mi2p-ink-dot" data-ink="#b91c1c" style="background:#b91c1c;"></button>
+                    </div>
+                  </div>
+                  <div id="mi2p-sig-draw-pane">
+                    <div style="background:#fff;border:1px dashed var(--border-color);border-radius:10px;overflow:hidden;touch-action:none;">
+                      <canvas id="mi2p-sig-draw-canvas" width="420" height="120" style="display:block;width:100%;height:120px;touch-action:none;"></canvas>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px;">
+                      <button type="button" id="mi2p-sig-undo" class="btn btn-xs btn-secondary">Undo</button>
+                      <button type="button" id="mi2p-sig-clear" class="btn btn-xs btn-ghost">Clear</button>
+                    </div>
+                  </div>
+                  <div id="mi2p-sig-upload-pane" class="hidden" style="text-align:center;padding:12px;border:1px dashed var(--border-color);border-radius:10px;background:var(--bg-secondary);">
+                    <button type="button" id="mi2p-sig-browse" class="btn btn-sm btn-secondary">Choose Signature Image</button>
+                    <input type="file" id="mi2p-sig-file" class="hidden" accept="image/*">
+                    <div id="mi2p-sig-up-name" style="font-size:0.74rem;color:var(--text-muted);margin-top:6px;">PNG, JPG or WebP</div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--text-secondary);margin-top:6px;">
+                      <input type="checkbox" id="mi2p-sig-rm-bg" checked> Remove white background
+                    </label>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" id="mi2p-sig-place" class="btn btn-sm btn-primary" style="flex:1;">Place Signature</button>
+                    <button type="button" id="mi2p-sig-remove" class="btn btn-sm btn-ghost hidden">Remove</button>
+                  </div>
+                  <div id="mi2p-sig-hint" class="hidden" style="font-size:0.72rem;color:var(--text-muted);text-align:center;">Drag signature on preview to move or resize from the corner handle.</div>
+                </div>
+              </div>
+              <div class="mobile-modal-footer">
+                <button type="button" id="mi2p-m-cancel" class="btn btn-secondary" style="flex:1;">Cancel</button>
+                <button type="button" id="mi2p-m-done" class="btn btn-primary" style="flex:1;">Done</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div id="tool-view-pdf-to-jpg" class="mobile-tool-view hidden">
+<div id="tool-view-pdf-to-jpg" class="mobile-tool-view hidden">
           <div class="mobile-tool-nav">
             <button type="button" class="mobile-back-btn" aria-label="Back to Tools">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -2597,6 +2631,30 @@
 
         <div class="mobile-modal-body">
 
+          <div class="i2p-mob-sig-tabs" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;margin-bottom:10px;">
+            <button type="button" id="mob-sig-tab-draw" class="btn btn-xs btn-primary" data-mob-sig-mode="draw">Draw</button>
+            <button type="button" id="mob-sig-tab-upload" class="btn btn-xs btn-ghost" data-mob-sig-mode="upload">Upload Photo</button>
+          </div>
+
+          <div id="mob-sig-draw-pane" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:#ffffff;border:1.5px dashed var(--border-color);border-radius:10px;overflow:hidden;touch-action:none;">
+              <canvas id="mobile-i2p-sig-draw-canvas" width="460" height="150" style="display:block;width:100%;height:150px;touch-action:none;cursor:crosshair;"></canvas>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="mob-sig-color-dot active" data-ink="#111827" style="width:24px;height:24px;border-radius:50%;border:2px solid var(--color-primary);background:#111827;padding:0;cursor:pointer;" aria-label="Black ink"></button>
+                <button type="button" class="mob-sig-color-dot" data-ink="#1d4ed8" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#1d4ed8;padding:0;cursor:pointer;" aria-label="Blue ink"></button>
+                <button type="button" class="mob-sig-color-dot" data-ink="#b91c1c" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#b91c1c;padding:0;cursor:pointer;" aria-label="Red ink"></button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="mob-sig-draw-undo" class="btn btn-xs btn-secondary">Undo</button>
+                <button type="button" id="mob-sig-draw-clear" class="btn btn-xs btn-ghost">Clear</button>
+              </div>
+            </div>
+            <div style="font-size:0.72rem;color:var(--text-muted);text-align:center;">Sign with your finger or stylus inside the white box.</div>
+          </div>
+
+          <div id="mob-sig-upload-pane" class="hidden">
           <div id="box-i2p-sig-upload" class="mobile-upload-box" tabindex="0" role="button" style="padding: 16px 12px;">
             <div class="upload-icon" style="font-size: 24px;">✍️</div>
             <div class="upload-title" style="font-size: 0.95rem;">+ Upload Signature Photo</div>
@@ -2651,6 +2709,7 @@
               <strong style="color: var(--color-warning);">Disclaimer:</strong> Veltora's Signature feature only places a user-provided signature image onto a document. It does not create, verify, authenticate, or certify a legally valid digital signature or electronic signature. Users are solely responsible for using signatures only with proper authorization and for complying with applicable laws and requirements.
               <div style="margin-top: 4px; color: var(--text-muted);">Use only your own signature or a signature you are authorized to use.</div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -2979,7 +3038,8 @@
   <script src="js/utils.js"></script>
   <script src="js/image-engine.js"></script>
   <script src="js/pdf-engine.js"></script>
-  <script src="js/image-to-pdf.js"></script>
+  <script src="js/image-to-pdf.js?v=2.0.0"></script>
+  <script src="js/i2p-minimal.js?v=1.0.1"></script>
   <script src="js/zip-engine.js"></script>
   <script src="js/qr-presets-data.js"></script>
   <script src="js/qr-frame-renderer.js"></script>

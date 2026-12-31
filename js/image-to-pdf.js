@@ -930,6 +930,7 @@ const ImageToPDF = (() => {
             <img src="${item.previewDataUrl}" alt="Page ${index + 1}">
             <button type="button" class="i2p-simple-remove-x" title="Remove image">&times;</button>
             <span class="jk-page-num">${index + 1}</span>
+            <button type="button" class="jk-edit-pill" title="Filter or add signature">Edit</button>
           </div>
           <div class="i2p-item-info">
             <p class="i2p-item-name" title="${Utils.escapeHtml(item.name)}">${Utils.escapeHtml(item.name)}</p>
@@ -1265,28 +1266,73 @@ const ImageToPDF = (() => {
     ctx.restore();
   }
 
-  function removeWhiteBackgroundDataUrl(dataUrl, threshold = 225) {
+  function removeWhiteBackgroundDataUrl(dataUrl, sensitivity = 55) {
     return new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
         const c = document.createElement('canvas');
-        c.width = img.naturalWidth || img.width;
-        c.height = img.naturalHeight || img.height;
+        c.width = w;
+        c.height = h;
         const cx = c.getContext('2d');
         cx.drawImage(img, 0, 0);
         try {
-          const id = cx.getImageData(0, 0, c.width, c.height);
+          const id = cx.getImageData(0, 0, w, h);
           const d = id.data;
-          for (let i = 0; i < d.length; i += 4) {
-            const r = d[i], g = d[i + 1], b = d[i + 2];
-            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-            if (lum >= threshold) {
-              d[i + 3] = 0;
-            } else if (lum >= threshold - 45) {
-              d[i + 3] = Math.round(((threshold - lum) / 45) * d[i + 3]);
+          const totalPx = w * h;
+          const step = Math.max(1, Math.floor(totalPx / 25000));
+          const samples = [];
+          for (let i = 0; i < d.length; i += 4 * step) {
+            if (d[i + 3] < 40) continue;
+            samples.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          }
+          let cutoff = 210;
+          let feather = 38;
+          if (samples.length >= 20) {
+            samples.sort((a, b) => a - b);
+            const paperLum = Math.max(120, Math.min(255, samples[Math.floor(samples.length * 0.80)] || 245));
+            const sens = Math.min(95, Math.max(10, Number(sensitivity) || 55)) / 100;
+            cutoff = paperLum * (0.98 - sens * 0.42);
+            feather = Math.max(16, cutoff * 0.22);
+          }
+
+          let minX = w, minY = h, maxX = 0, maxY = 0, hasInk = false;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const a0 = d[i + 3];
+              if (a0 === 0) continue;
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (lum >= cutoff) {
+                d[i + 3] = 0;
+              } else if (lum >= cutoff - feather) {
+                const ratio = (cutoff - lum) / feather;
+                d[i + 3] = Math.round(ratio * ratio * a0);
+              }
+              if (d[i + 3] > 20) {
+                hasInk = true;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
             }
           }
           cx.putImageData(id, 0, 0);
+
+          if (hasInk && maxX > minX && maxY > minY) {
+            const pad = 8;
+            const sx = Math.max(0, minX - pad);
+            const sy = Math.max(0, minY - pad);
+            const sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
+            const sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
+            const out = document.createElement('canvas');
+            out.width = sw;
+            out.height = sh;
+            out.getContext('2d').drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+            return resolve(out.toDataURL('image/png'));
+          }
         } catch (e) {}
         resolve(c.toDataURL('image/png'));
       };
@@ -1559,6 +1605,20 @@ const ImageToPDF = (() => {
     const fileInput = document.getElementById('i2p-ed-sig-file-input');
     const upName = document.getElementById('i2p-ed-sig-upload-name');
     const rmBgCheck = document.getElementById('i2p-ed-sig-remove-bg');
+    let edSigRawUploadUrl = null;
+    async function processEdUploadedSig() {
+      if (!edSigRawUploadUrl) return;
+      let dataUrl = edSigRawUploadUrl;
+      if (rmBgCheck && rmBgCheck.checked) {
+        dataUrl = await removeWhiteBackgroundDataUrl(dataUrl, 55);
+      }
+      edSigUploadedDataUrl = dataUrl;
+      sessionSigDataUrl = dataUrl;
+      await ensureSigImage(dataUrl);
+    }
+    if (rmBgCheck) {
+      rmBgCheck.addEventListener('change', () => { processEdUploadedSig(); });
+    }
     if (browseBtn && fileInput) {
       browseBtn.addEventListener('click', () => fileInput.click());
       fileInput.addEventListener('change', (e) => {
@@ -1566,14 +1626,9 @@ const ImageToPDF = (() => {
         if (!file) return;
         const reader = new FileReader();
         reader.onload = async () => {
-          let dataUrl = String(reader.result || '');
-          if (rmBgCheck && rmBgCheck.checked) {
-            dataUrl = await removeWhiteBackgroundDataUrl(dataUrl);
-          }
-          edSigUploadedDataUrl = dataUrl;
-          sessionSigDataUrl = dataUrl;
+          edSigRawUploadUrl = String(reader.result || '');
           if (upName) upName.textContent = file.name;
-          await ensureSigImage(dataUrl);
+          await processEdUploadedSig();
         };
         reader.readAsDataURL(file);
         fileInput.value = '';

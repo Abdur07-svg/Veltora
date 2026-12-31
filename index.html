@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="css/pvc-card-maker.css?v=4.0.2">
   <link rel="stylesheet" href="css/pdf-to-word.css?v=2.0.0">
   <link rel="stylesheet" href="css/veltora-tools-v2.css?v=1.0.0">
-  <link rel="stylesheet" href="css/i2p-batch.css?v=1.0.0">
+  <link rel="stylesheet" href="css/i2p-batch.css?v=1.0.1">
   <link rel="stylesheet" href="css/nordic-forest.css?v=2.6.3">
   <link rel="stylesheet" href="css/veltora-security.css?v=1.0.3">
 
@@ -3758,9 +3758,10 @@
 
               <div class="jk-pages-card">
                 <div class="jk-pages-head">
-                  <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <span style="font-weight: 700; font-size: 0.92rem;">Images</span>
                     <span id="i2p-image-count-badge" class="badge badge-info">0 Pages</span>
+                    <span class="jk-pages-hint">Tap any image to add Filter or Signature</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 6px;">
                     <button id="i2p-add-more-btn" type="button" class="btn btn-xs btn-primary">+ Add</button>
@@ -7443,26 +7444,40 @@
               <button type="button" class="i2p-sig-subtab active" data-sig-mode="draw">Draw</button>
               <button type="button" class="i2p-sig-subtab" data-sig-mode="upload">Upload</button>
             </div>
+            <div id="i2p-ed-sig-draw-tools" class="i2p-sig-colors">
+              <button type="button" class="i2p-sig-dot active" data-sig-color="#111827" style="background:#111827;" title="Black ink" aria-label="Black ink"></button>
+              <button type="button" class="i2p-sig-dot" data-sig-color="#1d4ed8" style="background:#1d4ed8;" title="Blue ink" aria-label="Blue ink"></button>
+              <button type="button" class="i2p-sig-dot" data-sig-color="#b91c1c" style="background:#b91c1c;" title="Red ink" aria-label="Red ink"></button>
+              <button type="button" id="i2p-ed-sig-undo-btn" class="btn btn-xs btn-ghost">Undo</button>
+              <button type="button" id="i2p-ed-sig-clear-btn" class="btn btn-xs btn-ghost">Clear</button>
             </div>
           </div>
 
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-        </div>
-        <p id="apk-modal-message-1" style="font-size: 1.02rem; color: var(--text-primary); margin-bottom: 8px; font-weight: 700; line-height: 1.4;">
-          This APK is designed for Android mobile devices only.
-        </p>
-        <p id="apk-modal-message-2" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5;">
-          Please open this website on your Android phone to download and install the app.
-        </p>
-        <div id="apk-modal-device-tag" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;">
-          Android 5.0+ (APK) • 100% Client-Side Privacy
+          <div id="i2p-ed-sig-draw-box" class="i2p-sig-pad-wrap">
+            <canvas id="i2p-ed-sig-canvas" class="i2p-sig-canvas" width="460" height="120"></canvas>
+          </div>
+
+          <div id="i2p-ed-sig-upload-box" class="i2p-sig-upload-box hidden">
+            <button type="button" id="i2p-ed-sig-browse-btn" class="btn btn-secondary btn-sm">Choose Signature Image</button>
+            <input type="file" id="i2p-ed-sig-file-input" class="hidden" accept="image/png,image/jpeg,image/webp">
+            <span id="i2p-ed-sig-upload-name" style="font-size:0.78rem;color:var(--text-secondary);">PNG, JPG or WebP</span>
+            <label class="i2p-sig-check">
+              <input type="checkbox" id="i2p-ed-sig-remove-bg" checked>
+              <span>Remove white background automatically</span>
+            </label>
+          </div>
+
+          <div class="i2p-minimal-sig-actions">
+            <button type="button" id="i2p-ed-sig-apply-btn" class="btn btn-primary btn-sm">Place Signature</button>
+            <button type="button" id="i2p-ed-sig-remove-btn" class="btn btn-ghost btn-sm hidden">Remove</button>
+          </div>
+          <p id="i2p-ed-sig-hint" class="i2p-minimal-sig-hint hidden">Drag the signature on the preview to move it, or drag the corner handle to resize.</p>
         </div>
       </div>
-      <div class="modal-footer" style="justify-content: center; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
-        <button type="button" class="btn btn-primary modal-close-btn-text" style="min-width: 130px;">Close</button>
+
+      <div class="i2p-minimal-footer">
+        <button type="button" id="i2p-editor-cancel-btn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="i2p-editor-save-btn" class="btn btn-primary btn-sm">Done</button>
       </div>
     </div>
   </div>
@@ -7965,7 +7980,7 @@
   <script src="js/image-resizer.js"></script>
   <script src="js/pdf-compressor.js"></script>
   <script src="js/pdf-to-image.js"></script>
-  <script src="js/image-to-pdf.js?v=1.0.4"></script>
+  <script src="js/image-to-pdf.js?v=1.0.6"></script>
   <script src="js/pdf-merger.js"></script>
   <script src="js/pdf-splitter.js"></script>
   <script src="js/pdf-rotator.js"></script>

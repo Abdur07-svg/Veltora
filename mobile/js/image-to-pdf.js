@@ -13,6 +13,7 @@ const MobileImageToPdf = (() => {
 
   const PAGE_SIZES = {
     a4: { width: 595.28, height: 841.89 },
+    a5: { width: 419.53, height: 595.28 },
     letter: { width: 612.0, height: 792.0 },
     legal: { width: 612.0, height: 1008.0 }
   };
@@ -526,7 +527,8 @@ const MobileImageToPdf = (() => {
         const availW = Math.max(1, pageW - marginPts * 2);
         const availH = Math.max(1, pageH - marginPts * 2);
 
-        const scale = Math.min(availW / imgWidth, availH / imgHeight);
+        const placement = options.placement || 'fit';
+        const scale = placement === 'fill' ? Math.max(availW / imgWidth, availH / imgHeight) : Math.min(availW / imgWidth, availH / imgHeight);
         const drawW = imgWidth * scale;
         const drawH = imgHeight * scale;
 
