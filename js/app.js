@@ -540,8 +540,241 @@ const App = (() => {
       icon: 'img-to-pdf',
       badge: 'New',
       accepts: ['image/*']
+    },
+    {
+      id: 'password-generator',
+      name: 'Password Generator',
+      category: ['security'],
+      desc: 'Generate strong, unbiased random passwords (4–128 chars) locally using Web Crypto CSPRNG.',
+      icon: 'password-generator',
+      badge: 'CSPRNG',
+      accepts: []
+    },
+    {
+      id: 'password-strength-checker',
+      name: 'Password Strength Checker',
+      category: ['security'],
+      desc: 'Estimate entropy, detect weak patterns, sequences, repeats, and common passwords privately.',
+      icon: 'password-strength-checker',
+      badge: 'Local',
+      accepts: []
+    },
+    {
+      id: 'passphrase-generator',
+      name: 'Passphrase Generator',
+      category: ['security'],
+      desc: 'Create memorable multi-word passphrases from a bundled 512-word offline list with entropy meter.',
+      icon: 'passphrase-generator',
+      badge: 'Offline',
+      accepts: []
+    },
+    {
+      id: 'pin-generator',
+      name: 'PIN Generator',
+      category: ['security'],
+      desc: 'Generate single or bulk numeric PINs with rules to block repeated digits and sequences.',
+      icon: 'pin-generator',
+      badge: 'CSPRNG',
+      accepts: []
+    },
+    {
+      id: 'random-token-generator',
+      name: 'Random Token Generator',
+      category: ['security'],
+      desc: 'Generate cryptographically strong Hex, Base64URL, or alphanumeric API keys and tokens.',
+      icon: 'random-token-generator',
+      badge: 'Dev',
+      accepts: []
+    },
+    {
+      id: 'text-encryptor',
+      name: 'Text Encryptor',
+      category: ['security'],
+      desc: 'Encrypt sensitive notes or messages locally using AES-256-GCM and PBKDF2-SHA256.',
+      icon: 'text-encryptor',
+      badge: 'AES-256',
+      accepts: []
+    },
+    {
+      id: 'text-decryptor',
+      name: 'Text Decryptor',
+      category: ['security'],
+      desc: 'Decrypt VELTORA1 AES-256-GCM encrypted text payloads locally with password verification.',
+      icon: 'text-decryptor',
+      badge: 'AES-256',
+      accepts: ['.txt', 'text/plain']
+    },
+    {
+      id: 'file-encryptor',
+      name: 'File Encryptor',
+      category: ['security'],
+      desc: 'Encrypt files locally into authenticated .veltora containers with AES-256-GCM.',
+      icon: 'file-encryptor',
+      badge: 'AES-256',
+      accepts: ['*/*']
+    },
+    {
+      id: 'file-decryptor',
+      name: 'File Decryptor',
+      category: ['security'],
+      desc: 'Decrypt .veltora AES-256-GCM containers locally and restore original files byte-for-byte.',
+      icon: 'file-decryptor',
+      badge: 'AES-256',
+      accepts: ['.veltora', 'application/octet-stream']
+    },
+    {
+      id: 'hash-generator',
+      name: 'Hash Generator',
+      category: ['security'],
+      desc: 'Compute SHA-256, SHA-384, and SHA-512 digests for Unicode text or files with comparison.',
+      icon: 'hash-generator',
+      badge: 'SHA',
+      accepts: ['*/*']
+    },
+    {
+      id: 'file-checksum-verifier',
+      name: 'File Checksum Verifier',
+      category: ['security'],
+      desc: 'Verify file integrity against a trusted SHA-256, SHA-384, or SHA-512 checksum locally.',
+      icon: 'file-checksum-verifier',
+      badge: 'Verify',
+      accepts: ['*/*']
+    },
+    {
+      id: 'hmac-generator',
+      name: 'HMAC Generator & Verifier',
+      category: ['security'],
+      desc: 'Sign and verify HMAC-SHA-256, SHA-384, and SHA-512 signatures locally using Web Crypto.',
+      icon: 'hmac-generator',
+      badge: 'HMAC',
+      accepts: []
+    },
+    {
+      id: 'uuid-generator',
+      name: 'UUID Generator',
+      category: ['security'],
+      desc: 'Generate single or bulk RFC 4122 UUID v4 identifiers (1–1000) with CSPRNG randomness.',
+      icon: 'uuid-generator',
+      badge: 'v4',
+      accepts: []
+    },
+    {
+      id: 'jwt-decoder',
+      name: 'JWT Decoder',
+      category: ['security'],
+      desc: 'Inspect JWT header, payload, claims, and expiration locally without uploading tokens.',
+      icon: 'jwt-decoder',
+      badge: 'Decode',
+      accepts: []
+    },
+    {
+      id: 'totp-authenticator',
+      name: 'TOTP Authenticator',
+      category: ['security'],
+      desc: 'Generate live RFC 6238 time-based OTP codes from Base32 secrets in session memory only.',
+      icon: 'totp-authenticator',
+      badge: '2FA',
+      accepts: []
+    },
+    {
+      id: 'certificate-decoder',
+      name: 'Certificate Decoder',
+      category: ['security'],
+      desc: 'Parse PEM and DER X.509 certificates locally to inspect SANs, validity, keys & fingerprints.',
+      icon: 'certificate-decoder',
+      badge: 'X.509',
+      accepts: ['.pem', '.crt', '.cer', '.der']
     }
   ];
+
+  const PRIMARY_CATEGORY_MAP = {
+    // 01 — PDF Tools (9)
+    'pdf-compressor': 'pdf',
+    'pdf-merger': 'pdf',
+    'pdf-splitter': 'pdf',
+    'pdf-extractor': 'pdf',
+    'pdf-page-number': 'pdf',
+    'pdf-protect': 'pdf',
+    'pdf-metadata-editor': 'pdf',
+    'pdf-grayscale': 'pdf',
+    'pdf-to-text': 'pdf',
+    // 02 — Image Tools (10)
+    'image-compressor': 'image',
+    'image-resizer': 'image',
+    'image-cropper': 'image',
+    'image-rotate': 'image',
+    'image-flip': 'image',
+    'image-grayscale': 'image',
+    'image-color-picker': 'image',
+    'image-preview-tool': 'image',
+    'image-metadata-remover': 'image',
+    'photo-signature-resizer': 'image',
+    // 03 — Convert (21)
+    'image-converter': 'convert',
+    'jpg-to-png': 'convert',
+    'png-to-jpg': 'convert',
+    'jpg-to-webp': 'convert',
+    'png-to-webp': 'convert',
+    'webp-to-jpg': 'convert',
+    'webp-to-png': 'convert',
+    'gif-to-jpg': 'convert',
+    'gif-to-png': 'convert',
+    'bmp-to-jpg': 'convert',
+    'bmp-to-png': 'convert',
+    'svg-to-png': 'convert',
+    'svg-to-jpg': 'convert',
+    'pdf-to-jpg': 'convert',
+    'pdf-to-png': 'convert',
+    'pdf-to-word': 'convert',
+    'image-to-pdf': 'convert',
+    'jpg-to-pdf': 'convert',
+    'png-to-pdf': 'convert',
+    'image-to-base64': 'convert',
+    'base64-to-image': 'convert',
+    // 04 — Edit & Organize (8)
+    'pvc-card-maker': 'edit',
+    'passport-photo-maker': 'edit',
+    'pdf-reorder-pages': 'edit',
+    'pdf-delete-pages': 'edit',
+    'pdf-rotate': 'edit',
+    'pdf-crop': 'edit',
+    'pdf-watermark': 'edit',
+    'image-watermark': 'edit',
+    // 05 — Security & Privacy (15)
+    'password-generator': 'security',
+    'password-strength-checker': 'security',
+    'passphrase-generator': 'security',
+    'pin-generator': 'security',
+    'random-token-generator': 'security',
+    'text-encryptor': 'security',
+    'text-decryptor': 'security',
+    'file-encryptor': 'security',
+    'file-decryptor': 'security',
+    'hash-generator': 'security',
+    'file-checksum-verifier': 'security',
+    'hmac-generator': 'security',
+    'jwt-decoder': 'security',
+    'totp-authenticator': 'security',
+    'certificate-decoder': 'security',
+    // 06 — File & Utilities (13)
+    'zip-creator': 'file',
+    'zip-extractor': 'file',
+    'file-analyzer': 'file',
+    'file-previewer': 'file',
+    'file-renamer': 'file',
+    'batch-processor': 'file',
+    'download-all-zip': 'file',
+    'qr-generator': 'file',
+    'ocr-scanner': 'file',
+    'json-formatter': 'file',
+    'color-palette-generator': 'file',
+    'invoice-generator': 'file',
+    'uuid-generator': 'file'
+  };
+
+  TOOLS_DATA.forEach((t) => {
+    t.primaryCategory = PRIMARY_CATEGORY_MAP[t.id] || 'file';
+  });
 
   const SEARCH_ALIASES = {
     'pvc-card-maker': 'pan epan aadhaar voter epic ayushman pmjay abha mmsby cr80 id card pvc print studio crop',
@@ -593,7 +826,23 @@ const App = (() => {
     'batch-processor': 'multiple bulk convert compress zip',
     'download-all-zip': 'bundle package zip',
     'qr-generator': 'qrcode barcode url svg png visual image art photo logo upi wifi',
-    'image-to-pdf': 'photos signature crop editor a4 id card'
+    'image-to-pdf': 'photos signature crop editor a4 id card',
+    'password-generator': 'password strong random generator csprng security credentials symbols bulk',
+    'password-strength-checker': 'password strength entropy checker crack meter common pattern audit',
+    'passphrase-generator': 'passphrase diceware words memorable security offline wordlist separator',
+    'pin-generator': 'pin code numeric atm otp bulk digits sequence repeat',
+    'random-token-generator': 'token secret api key hex base64url alphanumeric csprng uuid entropy',
+    'text-encryptor': 'encrypt text message note aes gcm pbkdf2 password cipher veltora1',
+    'text-decryptor': 'decrypt text message note aes gcm pbkdf2 password unlock veltora1',
+    'file-encryptor': 'encrypt file vault container aes gcm pbkdf2 veltora lock',
+    'file-decryptor': 'decrypt unlock file vault veltora aes gcm pbkdf2 restore',
+    'hash-generator': 'hash digest sha256 sha384 sha512 text file compare integrity',
+    'file-checksum-verifier': 'checksum verify sha256 sha384 sha512 match mismatch integrity',
+    'hmac-generator': 'hmac sign verify secret key mac sha256 sha384 sha512 signature',
+    'uuid-generator': 'uuid guid v4 random bulk rfc4122 csprng identifier',
+    'jwt-decoder': 'jwt json web token decode header payload claims exp iat base64url',
+    'totp-authenticator': 'totp 2fa otp authenticator base32 rfc6238 hotp sha1 sha256 sha512',
+    'certificate-decoder': 'certificate x509 pem der ssl tls san fingerprint issuer subject decode'
   };
 
   const CATEGORY_LABELS = {
@@ -2520,6 +2769,50 @@ const App = (() => {
     } else if (toolId === 'passport-photo-maker') {
       targetContainerId = 'tool-passport-photo-maker';
       handlerModule = window.PassportPhotoMaker;
+    } else if (toolId === 'password-generator') {
+      targetContainerId = 'tool-password-generator';
+    } else if (toolId === 'password-strength-checker') {
+      targetContainerId = 'tool-password-strength-checker';
+    } else if (toolId === 'passphrase-generator') {
+      targetContainerId = 'tool-passphrase-generator';
+    } else if (toolId === 'pin-generator') {
+      targetContainerId = 'tool-pin-generator';
+    } else if (toolId === 'random-token-generator') {
+      targetContainerId = 'tool-random-token-generator';
+    } else if (toolId === 'text-encryptor') {
+      targetContainerId = 'tool-text-encryptor';
+    } else if (toolId === 'text-decryptor') {
+      targetContainerId = 'tool-text-decryptor';
+    } else if (toolId === 'file-encryptor') {
+      targetContainerId = 'tool-file-encryptor';
+      if (window.SecurityTools && window.SecurityTools.handleFileEncryptorFiles) {
+        handlerModule = { handleFiles: window.SecurityTools.handleFileEncryptorFiles };
+      }
+    } else if (toolId === 'file-decryptor') {
+      targetContainerId = 'tool-file-decryptor';
+      if (window.SecurityToolsP2 && window.SecurityToolsP2.handleFileDecryptorFiles) {
+        handlerModule = { handleFiles: window.SecurityToolsP2.handleFileDecryptorFiles };
+      }
+    } else if (toolId === 'hash-generator') {
+      targetContainerId = 'tool-hash-generator';
+    } else if (toolId === 'file-checksum-verifier') {
+      targetContainerId = 'tool-file-checksum-verifier';
+      if (window.SecurityToolsP2 && window.SecurityToolsP2.handleChecksumFiles) {
+        handlerModule = { handleFiles: window.SecurityToolsP2.handleChecksumFiles };
+      }
+    } else if (toolId === 'hmac-generator') {
+      targetContainerId = 'tool-hmac-generator';
+    } else if (toolId === 'uuid-generator') {
+      targetContainerId = 'tool-uuid-generator';
+    } else if (toolId === 'jwt-decoder') {
+      targetContainerId = 'tool-jwt-decoder';
+    } else if (toolId === 'totp-authenticator') {
+      targetContainerId = 'tool-totp-authenticator';
+    } else if (toolId === 'certificate-decoder') {
+      targetContainerId = 'tool-certificate-decoder';
+      if (window.SecurityToolsP2 && window.SecurityToolsP2.handleCertFiles) {
+        handlerModule = { handleFiles: window.SecurityToolsP2.handleCertFiles };
+      }
     }
 
     const targetEl = document.getElementById(targetContainerId);

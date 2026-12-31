@@ -34,7 +34,8 @@
   <link rel="stylesheet" href="css/pdf-to-word.css?v=2.0.0">
   <link rel="stylesheet" href="css/veltora-tools-v2.css?v=1.0.0">
   <link rel="stylesheet" href="css/i2p-batch.css?v=1.0.0">
-  <link rel="stylesheet" href="css/nordic-forest.css?v=2.6.0">
+  <link rel="stylesheet" href="css/nordic-forest.css?v=2.6.3">
+  <link rel="stylesheet" href="css/veltora-security.css?v=1.0.3">
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="vendor/pdf.min.js"></script>
@@ -87,7 +88,7 @@
         <button type="button" id="nf-nav-all" class="nf-sb-item" title="All Tools">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span class="nf-sb-label">All Tools</span>
-          <span class="nf-sb-count">60</span>
+          <span class="nf-sb-count">76</span>
         </button>
         <button type="button" id="nf-nav-recent" class="nf-sb-item" title="Recent">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -118,7 +119,7 @@
   <div id="nf-global-header" class="nf-global-header">
     <div class="nf-gh-left">
       <span>Veltora Workspace</span>
-      <span class="nf-gh-tag">60 Local Tools</span>
+      <span class="nf-gh-tag">76 Local Tools</span>
     </div>
     <div class="nf-gh-right">
       <a href="privacy.html" class="nf-gh-local-pill" title="100% local browser processing — zero uploads">
@@ -411,7 +412,7 @@
         </a>
         <a href="#" class="mobile-nav-item nav-home-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          <span>Home (60 Tools)</span>
+          <span>Home (76 Tools)</span>
         </a>
         <a href="mobile-app.html" id="mobile-apk-download-btn" class="mobile-nav-item" style="color: var(--color-primary-light); font-weight: 700;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -470,14 +471,14 @@
             <div class="hero-title-group">
               <div class="nf-hero-eyebrow-row">
                 <span class="nf-hero-trust-pill"><span class="nf-live-dot" aria-hidden="true"></span>Runs in your browser</span>
-                <span class="nf-hero-trust-pill nf-pill-neutral">60 free tools &middot; Zero uploads</span>
+                <span class="nf-hero-trust-pill nf-pill-neutral">76 free tools &middot; Zero uploads</span>
               </div>
               <h1 class="hero-title">Craft, convert &amp; organize.<br>Zero cloud <span class="nf-hero-highlight">uploads.</span></h1>
               <p class="hero-subtitle">
                 Powerful tools for your everyday files. Compress, convert, edit and organize — <span class="nf-strong-lead">privately, directly on your device.</span>
               </p>
               <div class="hero-stat-pills" aria-label="Tool suite summary">
-                <span class="hero-stat-pill hero-stat-pill-strong">60 Tools</span>
+                <span class="hero-stat-pill hero-stat-pill-strong">76 Tools</span>
                 <span class="hero-stat-pill">21 PDF</span>
                 <span class="hero-stat-pill">30 Images</span>
                 <span class="hero-stat-pill">8 File Utilities</span>
@@ -714,7 +715,7 @@
       <div class="container">
         <div class="directory-header-row">
           <h2 class="directory-heading">All Tools</h2>
-          <span id="directory-count-meta" class="directory-count-meta">60 tools</span>
+          <span id="directory-count-meta" class="directory-count-meta">76 tools</span>
         </div>
 
         <div id="tools-grid" class="tools-grid">
@@ -1585,11 +1586,171 @@
             <div class="tool-card-footer"><span>Create Invoice</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
           </div>
 
+          <div class="tool-card" data-tool="password-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></div>
+              <span class="tool-badge">CSPRNG</span>
+            </div>
+            <h3 class="tool-card-title">Password Generator</h3>
+            <p class="tool-card-desc">Generate strong, unbiased random passwords (4–128 chars) locally using Web Crypto.</p>
+            <div class="tool-card-footer"><span>Generate Password</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="password-strength-checker" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <span class="tool-badge">Local</span>
+            </div>
+            <h3 class="tool-card-title">Password Strength Checker</h3>
+            <p class="tool-card-desc">Estimate entropy, spot weak patterns and common passwords privately in your browser.</p>
+            <div class="tool-card-footer"><span>Check Password</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="passphrase-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></div>
+              <span class="tool-badge">Offline</span>
+            </div>
+            <h3 class="tool-card-title">Passphrase Generator</h3>
+            <p class="tool-card-desc">Create memorable multi-word passphrases from a bundled 512-word offline list with entropy meter.</p>
+            <div class="tool-card-footer"><span>Generate Passphrase</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="pin-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="8" cy="8" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="12" cy="16" r="1"/></svg></div>
+              <span class="tool-badge">CSPRNG</span>
+            </div>
+            <h3 class="tool-card-title">PIN Generator</h3>
+            <p class="tool-card-desc">Generate single or bulk numeric PINs with rules to block repeated digits and sequences.</p>
+            <div class="tool-card-footer"><span>Generate PIN</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="random-token-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></div>
+              <span class="tool-badge">Dev</span>
+            </div>
+            <h3 class="tool-card-title">Random Token Generator</h3>
+            <p class="tool-card-desc">Generate cryptographically strong Hex, Base64URL, or alphanumeric API keys and tokens.</p>
+            <div class="tool-card-footer"><span>Generate Token</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="text-encryptor" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
+              <span class="tool-badge">AES-256</span>
+            </div>
+            <h3 class="tool-card-title">Text Encryptor</h3>
+            <p class="tool-card-desc">Encrypt sensitive notes or messages locally using AES-256-GCM and PBKDF2-SHA256.</p>
+            <div class="tool-card-footer"><span>Encrypt Text</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="text-decryptor" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><circle cx="12" cy="16" r="1"/></svg></div>
+              <span class="tool-badge">AES-256</span>
+            </div>
+            <h3 class="tool-card-title">Text Decryptor</h3>
+            <p class="tool-card-desc">Decrypt VELTORA1 AES-256-GCM encrypted text payloads locally with password verification.</p>
+            <div class="tool-card-footer"><span>Decrypt Text</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="file-encryptor" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><rect width="8" height="5" x="8" y="13" rx="1"/><path d="M10 13v-1a2 2 0 1 1 4 0v1"/></svg></div>
+              <span class="tool-badge">AES-256</span>
+            </div>
+            <h3 class="tool-card-title">File Encryptor</h3>
+            <p class="tool-card-desc">Encrypt files locally into authenticated .veltora containers with AES-256-GCM.</p>
+            <div class="tool-card-footer"><span>Encrypt File</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="file-decryptor" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><rect width="8" height="5" x="8" y="13" rx="1"/><path d="M10 13v-1a2 2 0 0 1 3.9-.5"/></svg></div>
+              <span class="tool-badge">AES-256</span>
+            </div>
+            <h3 class="tool-card-title">File Decryptor</h3>
+            <p class="tool-card-desc">Decrypt .veltora AES-256-GCM containers locally and restore original files byte-for-byte.</p>
+            <div class="tool-card-footer"><span>Decrypt File</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="hash-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg></div>
+              <span class="tool-badge">SHA</span>
+            </div>
+            <h3 class="tool-card-title">Hash Generator</h3>
+            <p class="tool-card-desc">Compute SHA-256, SHA-384, and SHA-512 digests for Unicode text or files with comparison.</p>
+            <div class="tool-card-footer"><span>Generate Hash</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="file-checksum-verifier" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <span class="tool-badge">Verify</span>
+            </div>
+            <h3 class="tool-card-title">File Checksum Verifier</h3>
+            <p class="tool-card-desc">Verify file integrity against a trusted SHA-256, SHA-384, or SHA-512 checksum locally.</p>
+            <div class="tool-card-footer"><span>Verify File</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="hmac-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></div>
+              <span class="tool-badge">HMAC</span>
+            </div>
+            <h3 class="tool-card-title">HMAC Generator &amp; Verifier</h3>
+            <p class="tool-card-desc">Sign and verify HMAC-SHA-256, SHA-384, and SHA-512 signatures locally using Web Crypto.</p>
+            <div class="tool-card-footer"><span>Open HMAC</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="uuid-generator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></div>
+              <span class="tool-badge">v4</span>
+            </div>
+            <h3 class="tool-card-title">UUID Generator</h3>
+            <p class="tool-card-desc">Generate single or bulk RFC 4122 UUID v4 identifiers (1–1000) with CSPRNG randomness.</p>
+            <div class="tool-card-footer"><span>Generate UUID</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="jwt-decoder" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
+              <span class="tool-badge">Decode</span>
+            </div>
+            <h3 class="tool-card-title">JWT Decoder</h3>
+            <p class="tool-card-desc">Inspect JWT header, payload, claims, and expiration locally without uploading tokens.</p>
+            <div class="tool-card-footer"><span>Decode JWT</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="totp-authenticator" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <span class="tool-badge">2FA</span>
+            </div>
+            <h3 class="tool-card-title">TOTP Authenticator</h3>
+            <p class="tool-card-desc">Generate live RFC 6238 time-based OTP codes from Base32 secrets in session memory only.</p>
+            <div class="tool-card-footer"><span>Open TOTP</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
+          <div class="tool-card" data-tool="certificate-decoder" tabindex="0" role="button">
+            <div class="tool-card-header">
+              <div class="tool-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+              <span class="tool-badge">X.509</span>
+            </div>
+            <h3 class="tool-card-title">Certificate Decoder</h3>
+            <p class="tool-card-desc">Parse PEM and DER X.509 certificates locally to inspect SANs, validity, keys &amp; fingerprints.</p>
+            <div class="tool-card-footer"><span>Decode Cert</span><svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+          </div>
+
         </div>
 
         <div id="tools-pagination" class="tools-pagination">
           <div class="pagination-summary-row">
-            <div class="pagination-info" id="pagination-info">Showing 1–12 of 60 tools</div>
+            <div class="pagination-info" id="pagination-info">Showing 1–12 of 76 tools</div>
             <button type="button" id="toggle-show-all-btn" class="pagination-btn pagination-show-all-btn" aria-pressed="false">Show All</button>
           </div>
           <div id="pagination-controls" class="pagination-controls">
@@ -1619,10 +1780,7 @@
           <div id="nf-recent-section" class="nf-ws-col">
             <div class="nf-shelf-head">
               <h2 class="nf-shelf-title">Recent tools</h2>
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <button type="button" id="nf-recent-view-all" class="nf-cat-view-all hidden">View all</button>
-                <button type="button" id="nf-recent-clear" class="nf-shelf-clear hidden">Clear</button>
-              </div>
+              <button type="button" id="nf-recent-view-all" class="nf-cat-view-all hidden">View all</button>
             </div>
             <div id="nf-recent-empty" class="nf-ws-empty nf-ws-hatched">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1685,7 +1843,13 @@
         </div>
 
         <div class="nf-cv-block">
-          <div id="nf-cv-grid-label" class="nf-also-label">All tools</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+            <div id="nf-cv-grid-label" class="nf-also-label" style="margin-bottom: 0;">All tools</div>
+            <button type="button" id="nf-cv-clear-recent" class="nf-shelf-clear hidden" aria-label="Clear recent tools">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              <span>Clear Recent</span>
+            </button>
+          </div>
           <div id="nf-cv-grid" class="nf-cat-grid"></div>
           <p id="nf-cv-empty" class="nf-cv-empty hidden">No matching tools in this category.</p>
         </div>
@@ -1732,7 +1896,7 @@
         <div class="nf-faq-list nf-faq-flat">
           <details class="nf-faq-item">
             <summary>What is Veltora?</summary>
-            <p>Veltora is a free collection of 60 browser-based file tools for PDFs, images, archives, QR codes, ID cards, and passport photos — built to run directly inside your browser.</p>
+            <p>Veltora is a free collection of 76 browser-based file tools for PDFs, images, security, archives, QR codes, ID cards, and passport photos — built to run directly inside your browser.</p>
           </details>
           <details class="nf-faq-item">
             <summary>Is Veltora completely free to use?</summary>
@@ -4831,6 +4995,23 @@
           </div>
         </div>
 
+        <div id="tool-password-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-password-strength-checker" class="tool-workspace-container hidden"></div>
+        <div id="tool-passphrase-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-pin-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-random-token-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-text-encryptor" class="tool-workspace-container hidden"></div>
+        <div id="tool-text-decryptor" class="tool-workspace-container hidden"></div>
+        <div id="tool-file-encryptor" class="tool-workspace-container hidden"></div>
+        <div id="tool-file-decryptor" class="tool-workspace-container hidden"></div>
+        <div id="tool-hash-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-file-checksum-verifier" class="tool-workspace-container hidden"></div>
+        <div id="tool-hmac-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-uuid-generator" class="tool-workspace-container hidden"></div>
+        <div id="tool-jwt-decoder" class="tool-workspace-container hidden"></div>
+        <div id="tool-totp-authenticator" class="tool-workspace-container hidden"></div>
+        <div id="tool-certificate-decoder" class="tool-workspace-container hidden"></div>
+
         <div id="tool-pdf-to-word" class="tool-workspace-container hidden">
           <div class="p2w-privacy-banner">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -7262,277 +7443,9 @@
               <button type="button" class="i2p-sig-subtab active" data-sig-mode="draw">Draw</button>
               <button type="button" class="i2p-sig-subtab" data-sig-mode="upload">Upload</button>
             </div>
-            <div id="i2p-ed-sig-draw-tools" style="display: inline-flex; align-items: center; gap: 6px;">
-              <button type="button" id="i2p-ed-sig-clear-btn" class="btn btn-xs btn-ghost">Clear</button>
             </div>
           </div>
 
-          <div id="i2p-ed-sig-draw-box">
-            <div class="i2p-sig-pad-wrap">
-              <canvas id="i2p-ed-sig-canvas" class="i2p-sig-canvas" width="420" height="110"></canvas>
-            </div>
-          </div>
-
-          <div id="i2p-ed-sig-upload-box" class="i2p-sig-upload-box hidden">
-            <button type="button" id="i2p-ed-sig-browse-btn" class="btn btn-sm btn-secondary">Upload Signature (PNG / JPG)</button>
-            <input type="file" id="i2p-ed-sig-file-input" class="hidden" accept="image/png,image/jpeg,image/webp">
-            <label class="i2p-sig-check">
-              <input type="checkbox" id="i2p-ed-sig-remove-bg" checked>
-              <span>Remove white background</span>
-            </label>
-            <span id="i2p-ed-sig-upload-name" style="font-size: 0.74rem; color: var(--text-muted);">No file selected</span>
-          </div>
-
-          <div class="i2p-minimal-sig-actions">
-            <button type="button" id="i2p-ed-sig-apply-btn" class="btn btn-sm btn-primary">Place on Image</button>
-            <button type="button" id="i2p-ed-sig-remove-btn" class="btn btn-sm btn-ghost">Remove</button>
-          </div>
-          <p id="i2p-ed-sig-hint" class="i2p-minimal-sig-hint hidden">Drag the signature on the image to move, or pull the corner to resize.</p>
-        </div>
-
-        <div class="hidden" aria-hidden="true">
-          <span id="i2p-editor-dims"></span>
-          <button type="button" id="i2p-editor-prev-btn"></button>
-          <span id="i2p-editor-page-info"></span>
-          <button type="button" id="i2p-editor-next-btn"></button>
-          <div id="i2p-editor-magnifier"><canvas id="i2p-editor-magnifier-canvas" width="140" height="140"></canvas></div>
-          <span id="i2p-ed-sig-status"></span>
-          <button type="button" id="i2p-crop-toggle-btn"></button>
-          <button type="button" id="i2p-rotate-cw"></button>
-          <button type="button" id="i2p-rotate-ccw"></button>
-          <button type="button" id="i2p-flip-h"></button>
-          <button type="button" id="i2p-flip-v"></button>
-          <div id="i2p-crop-controls-panel"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer i2p-minimal-footer">
-        <button type="button" id="i2p-editor-cancel-btn" class="btn btn-sm btn-secondary">Cancel</button>
-        <button type="button" id="i2p-editor-save-btn" class="btn btn-sm btn-primary">Done</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="i2p-discard-confirm-modal" class="modal-container hidden" role="dialog" aria-modal="true" style="z-index: 99999;">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card" style="max-width: 380px; text-align: center; padding: 24px 20px;">
-      <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(239, 68, 68, 0.12); color: #ef4444; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-      </div>
-      <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">Discard Changes?</h3>
-      <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 18px; line-height: 1.45;">Your crop changes haven't been saved.</p>
-      <div style="display: flex; gap: 10px; justify-content: center;">
-        <button type="button" id="i2p-discard-keep-btn" class="btn btn-secondary" style="flex: 1;">Keep Editing</button>
-        <button type="button" id="i2p-discard-confirm-btn" class="btn btn-danger" style="flex: 1;">Discard</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="i2p-signature-modal" class="modal-container i2p-modal-wide hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card i2p-signature-card">
-      <div class="modal-header">
-        <div class="i2p-modal-title-wrap" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <svg style="width: 20px; height: 20px; color: var(--color-primary-light); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-              <path d="M2 2l7.586 7.586"></path>
-              <circle cx="11" cy="11" r="2"></circle>
-            </svg>
-            <h3 class="modal-title" style="margin: 0; font-size: 1.15rem;">Signature Studio</h3>
-          </div>
-          <span class="badge badge-success" style="font-size: 0.72rem; padding: 2px 8px;">Auto Background Remover</span>
-        </div>
-        <button type="button" id="i2p-sig-close-btn" class="modal-close-btn" aria-label="Close modal" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body i2p-signature-body">
-
-        <div class="i2p-signature-stage">
-          <div id="i2p-sig-dropzone" class="tool-dropzone i2p-sig-dropzone">
-            <div class="dropzone-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
-            </div>
-            <h4 class="dropzone-title" style="font-size: 1.05rem;">Upload Photo of Signature</h4>
-            <p class="dropzone-desc" style="font-size: 0.85rem;">Take a photo of your signature on white/light paper</p>
-            <button type="button" id="i2p-sig-browse-btn" class="btn btn-sm btn-primary">Select Photo</button>
-            <input type="file" id="i2p-sig-file-input" class="hidden" accept="image/*">
-          </div>
-
-          <div id="i2p-sig-preview-wrap" class="i2p-sig-preview-wrap hidden">
-            <div class="checkerboard-bg i2p-sig-canvas-container">
-              <canvas id="i2p-sig-preview-canvas" class="i2p-sig-preview-canvas"></canvas>
-            </div>
-            <button type="button" id="i2p-sig-change-btn" class="btn btn-xs btn-ghost" style="margin-top: 10px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px; margin-right: 4px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
-              Upload Different Photo
-            </button>
-          </div>
-        </div>
-
-        <div class="i2p-signature-sidebar">
-
-          <div class="form-group" style="margin-bottom: 16px;">
-            <div class="form-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <span style="font-weight: 700; font-size: 0.86rem;">Paper Removal Sensitivity</span>
-              <span id="i2p-sig-sensitivity-val" class="range-val-badge">45%</span>
-            </div>
-            <input type="range" id="i2p-sig-sensitivity" class="range-slider" min="10" max="95" value="45">
-            <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">
-              Slide right to remove faint shadows; slide left if ink fades.
-            </span>
-          </div>
-
-          <div class="form-group" style="margin-bottom: 16px;">
-            <label class="form-label" style="font-weight: 700; font-size: 0.86rem; margin-bottom: 6px;">Ink Color Option</label>
-            <div class="i2p-ink-options">
-              <button type="button" class="i2p-sig-color-chip active" data-color="original">
-                <span class="i2p-ink-dot" style="background: linear-gradient(135deg, #1e293b, #3b82f6);"></span>
-                <span>Original Ink</span>
-              </button>
-              <button type="button" class="i2p-sig-color-chip" data-color="black">
-                <span class="i2p-ink-dot" style="background: #111827;"></span>
-                <span>Pure Black</span>
-              </button>
-              <button type="button" class="i2p-sig-color-chip" data-color="blue">
-                <span class="i2p-ink-dot" style="background: #1d4ed8;"></span>
-                <span>Royal Blue</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-group" style="margin-bottom: 12px;">
-            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; cursor: pointer; color: var(--text-secondary);">
-              <input type="checkbox" id="i2p-sig-autocrop" checked style="accent-color: var(--color-primary); width: 16px; height: 16px;">
-              <span>Auto-trim empty paper borders</span>
-            </label>
-          </div>
-
-          <div class="signature-disclaimer-box" style="margin-top: 12px; padding: 10px 12px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-sm); font-size: 0.74rem; line-height: 1.45; color: var(--text-secondary);">
-            <strong style="color: var(--color-warning);">Disclaimer:</strong> Veltora's Signature feature only places a user-provided signature image onto a document. It does not create, verify, authenticate, or certify a legally valid digital signature or electronic signature. Users are solely responsible for using signatures only with proper authorization and for complying with applicable laws and requirements.
-            <div style="margin-top: 4px; color: var(--text-muted);">Use only your own signature or a signature you are authorized to use.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-        <button type="button" id="i2p-sig-cancel-btn" class="btn btn-secondary">Cancel</button>
-        <button type="button" id="i2p-sig-use-btn" class="btn btn-primary btn-action-primary" disabled>Place Signature on PDF</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="universal-modal" class="modal-container hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title">Select a Tool</h3>
-        <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p id="universal-modal-title" style="margin-bottom: 16px; font-weight: 600;">Choose what you would like to do with this file:</p>
-        <div id="universal-modal-options"></div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary modal-close-btn-text">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="contact-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="web-fb-modal-title">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card" style="max-width: 490px;">
-      <div class="modal-header">
-        <h3 class="modal-title" id="web-fb-modal-title">
-          <svg style="width: 22px; height: 22px; color: var(--color-primary-light);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <span>Feedback &amp; Report an Issue</span>
-        </h3>
-        <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body" style="font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary);">
-        <div id="web-fb-form-step">
-          <div class="form-group" style="margin-bottom: 14px;">
-            <label class="form-label" style="margin-bottom: 6px;">Type</label>
-            <div class="web-fb-chips" id="web-fb-category-group">
-              <button type="button" class="web-fb-chip active" data-category="Bug Report">Bug Report</button>
-              <button type="button" class="web-fb-chip" data-category="Feedback">Feedback</button>
-              <button type="button" class="web-fb-chip" data-category="Feature Request">New Feature</button>
-            </div>
-          </div>
-
-          <div class="form-group" style="margin-bottom: 14px;">
-            <label for="web-fb-tool" class="form-label">Related Tool</label>
-            <select id="web-fb-tool" class="form-control">
-              <option value="General Website" selected>General Website / Navigation</option>
-              <option value="PVC Card Maker">PVC Card Maker</option>
-              <option value="Passport Photo Maker">Passport Photo Maker</option>
-              <option value="PDF Protect">PDF Protect</option>
-              <option value="PDF Compressor / Merger / Splitter">PDF Compressor / Merger / Splitter</option>
-              <option value="PDF to JPG / PNG">PDF to JPG / PNG</option>
-              <option value="Image to PDF">Image to PDF</option>
-              <option value="Image Tools">Image Tools (Resize / Crop / Convert)</option>
-              <option value="QR Code Generator">QR Code Generator</option>
-              <option value="ZIP & File Utilities">ZIP &amp; File Utilities</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group" style="margin-bottom: 12px;">
-            <div class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
-              <label for="web-fb-message" style="margin: 0;">Message *</label>
-              <span id="web-fb-char-count" class="web-fb-counter">0 / 1500</span>
-            </div>
-            <textarea id="web-fb-message" class="form-control web-fb-textarea" rows="4" maxlength="1500" placeholder="Describe the issue or suggestion clearly..."></textarea>
-          </div>
-
-          <div id="web-fb-error" class="password-feedback-msg error hidden" style="margin-bottom: 12px;"></div>
-
-          <div class="web-fb-privacy-note">
-            <div id="web-fb-info-preview" style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">Includes: Veltora Web Browser</div>
-            <div>Only your message, category, and browser platform are sent directly (no email required, zero files uploaded).</div>
-          </div>
-
-          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
-            <button type="button" class="btn btn-secondary modal-close-btn-text">Cancel</button>
-            <button type="button" id="web-fb-submit-btn" class="btn btn-primary">Submit Feedback</button>
-          </div>
-        </div>
-
-        <div id="web-fb-success-step" class="hidden" style="text-align: center; padding: 18px 8px;">
-          <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(34, 197, 94, 0.14); color: var(--color-success, #22c55e); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
-          <svg style="width: 22px; height: 22px; color: var(--color-primary-light); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-          <span>Veltora Android App</span>
-        </h3>
-        <button type="button" class="modal-close-btn" aria-label="Close modal" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body" style="text-align: center; padding: 20px 16px;">
-        <div style="width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 50%; background: rgba(99, 102, 241, 0.12); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
             <line x1="12" y1="18" x2="12.01" y2="18"></line>
@@ -7986,7 +7899,7 @@
     <div class="command-palette-card">
       <div class="cp-search-bar">
         <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 60 tools (e.g. ocr, invoice, json, palette, resizer, pdf to word)..." autocomplete="off" aria-label="Global tool search">
+        <input type="text" id="cp-search-input" class="cp-input" placeholder="Search 76 tools (e.g. decrypt, hash, hmac, uuid, jwt, totp, cert, pdf to word)..." autocomplete="off" aria-label="Global tool search">
         <button type="button" id="cp-clear-btn" class="cp-clear-btn hidden">Clear</button>
         <kbd>Esc</kbd>
       </div>
@@ -8000,7 +7913,7 @@
           <span><kbd>&crarr;</kbd> Open tool</span>
           <span><kbd>Esc</kbd> Close</span>
         </div>
-        <span id="cp-result-count">60 tools</span>
+        <span id="cp-result-count">76 tools</span>
       </div>
     </div>
   </div>
@@ -8100,7 +8013,9 @@
   <script src="js/pvc-card-maker.js"></script>
   <script src="js/passport-photo-maker.js"></script>
   <script src="js/tool-guides.js"></script>
-  <script src="js/app.js?v=3.2.0"></script>
-  <script src="js/nordic-shell.js?v=2.2.0"></script>
+  <script src="js/security-tools.js?v=1.0.1"></script>
+  <script src="js/security-tools-p2.js?v=1.0.0"></script>
+  <script src="js/app.js?v=3.4.0"></script>
+  <script src="js/nordic-shell.js?v=2.3.0"></script>
 </body>
 </html>

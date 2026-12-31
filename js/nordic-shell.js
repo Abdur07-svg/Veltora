@@ -11,54 +11,54 @@
       id: 'pdf',
       title: 'PDF Tools',
       shortTitle: 'PDF',
-      desc: 'Compress, merge, split, protect, convert, and organize PDF documents directly in your browser.',
-      featured: ['pvc-card-maker', 'pdf-compressor', 'pdf-merger'],
-      match: (t) => (t.category || []).includes('pdf')
+      desc: 'Compress, merge, split, protect, inspect, and extract text from PDF documents in your browser.',
+      featured: ['pdf-compressor', 'pdf-merger', 'pdf-protect'],
+      match: (t) => t.primaryCategory === 'pdf'
     },
     {
       num: '02',
       id: 'image',
       title: 'Image Tools',
       shortTitle: 'Image',
-      desc: 'Optimize, resize, crop, rotate, inspect, and convert JPG, PNG, WebP, and SVG images.',
-      featured: ['passport-photo-maker', 'image-compressor', 'image-resizer'],
-      match: (t) => (t.category || []).includes('image') && !(t.category || []).includes('pdf')
+      desc: 'Compress, resize, crop, rotate, inspect, and strip metadata from JPG, PNG, and WebP images.',
+      featured: ['image-compressor', 'image-resizer', 'image-metadata-remover'],
+      match: (t) => t.primaryCategory === 'image'
     },
     {
       num: '03',
       id: 'convert',
       title: 'Convert',
       shortTitle: 'Convert',
-      desc: 'Transform documents, images, and encoded formats with instant client-side processing.',
+      desc: 'Transform PDFs, images, SVG, WebP, GIF, BMP, and Base64 formats directly on your device.',
       featured: ['pdf-to-word', 'image-to-pdf', 'image-converter'],
-      match: (t) => (t.category || []).includes('convert')
+      match: (t) => t.primaryCategory === 'convert'
     },
     {
       num: '04',
       id: 'edit',
       title: 'Edit & Organize',
       shortTitle: 'Edit',
-      desc: 'Modify layouts, reorder pages, add watermarks, prepare ID cards, and craft passport photos.',
-      featured: ['pdf-reorder-pages', 'image-cropper', 'pdf-watermark'],
-      match: (t) => (t.category || []).includes('edit')
+      desc: 'Prepare ID cards & passport photos, reorder or delete PDF pages, crop, rotate, and watermark.',
+      featured: ['pvc-card-maker', 'passport-photo-maker', 'pdf-reorder-pages'],
+      match: (t) => t.primaryCategory === 'edit'
     },
     {
       num: '05',
       id: 'security',
       title: 'Security & Privacy',
       shortTitle: 'Security',
-      desc: 'Encrypt PDFs with passwords and strip sensitive EXIF/GPS metadata before sharing.',
-      featured: ['pdf-protect', 'image-metadata-remover'],
-      match: (t) => (t.category || []).includes('security')
+      desc: 'Generate passwords, passphrases, PINs & tokens, encrypt/decrypt text & files, verify hashes, and decode JWT/TOTP/X.509.',
+      featured: ['password-generator', 'file-encryptor', 'totp-authenticator'],
+      match: (t) => t.primaryCategory === 'security'
     },
     {
       num: '06',
       id: 'file',
       title: 'File & Utilities',
       shortTitle: 'Utilities',
-      desc: 'Archive ZIP bundles, inspect file hashes, batch rename, generate QR codes, and format JSON.',
-      featured: ['qr-generator', 'zip-creator', 'ocr-scanner'],
-      match: (t) => (t.category || []).includes('file') || (t.category || []).includes('utility')
+      desc: 'Manage ZIP archives, analyze & preview files, batch rename, generate QR codes/UUIDs/invoices, OCR, and format JSON.',
+      featured: ['qr-generator', 'zip-creator', 'file-analyzer'],
+      match: (t) => t.primaryCategory === 'file'
     }
   ];
 
@@ -104,6 +104,7 @@
   };
 
   function getToolCatColor(tool) {
+    if (tool && tool.primaryCategory) return tool.primaryCategory;
     const c = (tool && tool.category) || [];
     if (c.includes('security')) return 'security';
     if (c.includes('pdf')) return 'pdf';
@@ -183,7 +184,6 @@
   function renderRecentShelf() {
     const grid = document.getElementById('nf-recent-grid');
     const emptyEl = document.getElementById('nf-recent-empty');
-    const clearBtn = document.getElementById('nf-recent-clear');
     const viewBtn = document.getElementById('nf-recent-view-all');
     if (!grid) return;
     const ids = readList(RECENT_KEY).filter((id) => toolsById.has(id));
@@ -191,7 +191,6 @@
       grid.classList.add('hidden');
       grid.innerHTML = '';
       emptyEl?.classList.remove('hidden');
-      clearBtn?.classList.add('hidden');
       viewBtn?.classList.add('hidden');
       recentExpanded = false;
       return;
@@ -202,14 +201,9 @@
     visibleIds.forEach((id) => grid.appendChild(buildCompactRow(toolsById.get(id), favSet)));
     grid.classList.remove('hidden');
     emptyEl?.classList.add('hidden');
-    clearBtn?.classList.remove('hidden');
     if (viewBtn) {
-      if (ids.length > SHELF_LIMIT) {
-        viewBtn.classList.remove('hidden');
-        viewBtn.textContent = recentExpanded ? 'Show less' : `View all (${ids.length})`;
-      } else {
-        viewBtn.classList.add('hidden');
-      }
+      viewBtn.classList.remove('hidden');
+      viewBtn.textContent = `View all (${ids.length})`;
     }
   }
 
@@ -503,7 +497,9 @@
       if (crumb) crumb.textContent = 'Home / Recent Tools';
       updateGlobalHeader('Recent Tools', `${items.length} tools`);
       setSidebarActive(document.getElementById('nf-nav-recent'));
+      document.getElementById('nf-cv-clear-recent')?.classList.toggle('hidden', items.length === 0);
     } else if (isFav) {
+      document.getElementById('nf-cv-clear-recent')?.classList.add('hidden');
       if (eyebrow) eyebrow.textContent = 'YOUR WORKSPACE';
       if (title) title.textContent = 'Favorites';
       if (desc) desc.textContent = 'Your starred tools for instant one-click access, stored locally in your browser.';
@@ -511,6 +507,7 @@
       updateGlobalHeader('Favorites', `${items.length} tools`);
       setSidebarActive(document.getElementById('nf-nav-favorites'));
     } else if (isAll) {
+      document.getElementById('nf-cv-clear-recent')?.classList.add('hidden');
       if (eyebrow) eyebrow.textContent = 'ALL CATEGORIES';
       if (title) title.textContent = 'All Tools';
       if (desc) desc.textContent = 'Browse every local, privacy-first utility inside Veltora. Zero uploads, zero accounts.';
@@ -518,6 +515,7 @@
       updateGlobalHeader('All Tools', `${items.length} Local Tools`);
       setSidebarActive(document.getElementById('nf-nav-all'));
     } else {
+      document.getElementById('nf-cv-clear-recent')?.classList.add('hidden');
       if (eyebrow) eyebrow.innerHTML = `${cat.num} &mdash; ${escapeHtml(cat.title.toUpperCase())}`;
       if (title) title.textContent = cat.title;
       if (desc) desc.textContent = cat.desc;
@@ -679,10 +677,19 @@
       setTimeout(handleHashRoute, 30);
     }
 
-    document.getElementById('nf-recent-clear')?.addEventListener('click', () => {
+    document.getElementById('nf-cv-clear-recent')?.addEventListener('click', () => {
       writeList(RECENT_KEY, []);
       recentExpanded = false;
       renderRecentShelf();
+      if (activeCatViewId === 'recent') {
+        const count = document.getElementById('nf-cv-count');
+        const searchEl = document.getElementById('nf-cv-search');
+        if (count) count.textContent = '0 tools';
+        if (searchEl) searchEl.value = '';
+        updateGlobalHeader('Recent Tools', '0 tools');
+        document.getElementById('nf-cv-clear-recent')?.classList.add('hidden');
+        renderCategoryViewContent('');
+      }
     });
     document.getElementById('nf-recent-view-all')?.addEventListener('click', () => openCategoryView('recent', true));
     document.getElementById('nf-favorites-view-all')?.addEventListener('click', () => openCategoryView('favorites', true));

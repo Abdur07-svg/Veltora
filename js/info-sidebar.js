@@ -3,12 +3,12 @@
 (() => {
   const COLLAPSE_KEY = 'veltora_sidebar_collapsed_v1';
   const CATS = [
-    ['PDF Tools', 'pdf', 23],
-    ['Image Tools', 'image', 28],
-    ['Convert', 'convert', 26],
-    ['Edit & Organize', 'edit', 28],
-    ['Security & Privacy', 'security', 4],
-    ['File & Utilities', 'file', 11]
+    ['PDF Tools', 'pdf', 9],
+    ['Image Tools', 'image', 10],
+    ['Convert', 'convert', 21],
+    ['Edit & Organize', 'edit', 8],
+    ['Security & Privacy', 'security', 15],
+    ['File & Utilities', 'file', 13]
   ];
   const CAT_ICONS = {
     pdf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>`,
@@ -78,7 +78,7 @@
           <a href="index.html#cat/all" class="nf-sb-item" title="All Tools">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span class="nf-sb-label">All Tools</span>
-            <span class="nf-sb-count">60</span>
+            <span class="nf-sb-count">76</span>
           </a>
           <a href="about.html" class="nf-sb-item ${page === 'about' ? 'active' : ''}" title="About">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r=".8" fill="currentColor"/></svg>
