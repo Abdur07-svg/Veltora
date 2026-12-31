@@ -3,21 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Center — Veltora | Client-Side Privacy Architecture</title>
-  <meta name="description" content="Veltora Privacy Center: all 54 tools process files directly inside your browser or Android device with zero server uploads, no accounts, and live browser capability checks.">
+  <title>Privacy Center — Veltora | Local Processing &amp; Transparency</title>
+  <meta name="description" content="Read Veltora's transparent Privacy Center: how client-side file processing works, exact network requests, local storage keys, Android APK permissions, OCR capabilities, and live browser checks.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://abdur07-svg.github.io/Veltora/privacy.html">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#A6331B">
+  <meta name="theme-color" content="#426B50">
+  <meta property="og:site_name" content="Veltora">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdur07-svg.github.io/Veltora/privacy.html">
+  <meta property="og:title" content="Privacy Center — Your Files. Your Privacy. Your Control.">
+  <meta property="og:description" content="Transparent breakdown of Veltora's local browser processing, network usage, local storage, Android permissions, and live browser diagnostics.">
+  <meta property="og:image" content="https://abdur07-svg.github.io/Veltora/assets/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css?v=4.0.2">
-  <link rel="stylesheet" href="css/info-pages.css?v=1.0.0">
-  <link rel="stylesheet" href="css/nordic-forest.css?v=2.2.0">
+  <link rel="stylesheet" href="css/info-pages.css?v=2.1.0">
+  <link rel="stylesheet" href="css/nordic-forest.css?v=2.7.0">
 </head>
 <body>
 
@@ -92,7 +100,7 @@
       <div class="mobile-nav-links">
         <a href="index.html" class="mobile-nav-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-          <span>Tools Hub (54 Tools)</span>
+          <span>Tools Hub (60 Tools)</span>
         </a>
         <a href="mobile-app.html" class="mobile-nav-item" style="color: var(--color-primary-light); font-weight: 700;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -115,170 +123,359 @@
   </header>
 
   <main class="info-main">
-    <div class="container info-shell">
+    <div class="container ab-page">
 
-      <section class="info-hero-card info-hero-privacy">
+      <section class="info-hero-card info-hero-privacy" aria-labelledby="pv-hero-title">
         <div class="info-hero-top">
-          <span class="info-eyebrow">Privacy Center · 0 KB Uploaded</span>
+          <span class="info-eyebrow">Privacy Center &middot; Last Updated Dec 2026</span>
           <span id="network-status-pill" class="info-status-pill">
             <span class="info-status-dot" aria-hidden="true"></span>
             <span id="network-status-text">Online (assets loaded)</span>
           </span>
         </div>
-        <h1 class="info-hero-title">Your files stay on your device.</h1>
+        <h1 id="pv-hero-title" class="info-hero-title">Your Files. Your Privacy. Your Control.</h1>
         <p class="info-hero-lead">
-          All 54 Veltora tools run directly inside this browser (or inside the Veltora Mobile Android app). Nothing is uploaded for processing, no account is required, and no user files or passwords are stored persistently.
+          Veltora is designed with privacy in mind. Most file processing happens directly inside your browser, allowing you to work with your files without routinely uploading them to a Veltora server.
         </p>
-        <div class="info-hero-actions">
-          <a href="index.html" class="btn btn-primary" style="text-decoration: none;">Open 54 Tools</a>
-          <a href="mobile-app.html" class="btn btn-secondary" style="text-decoration: none;">Offline Android App</a>
-        </div>
+        <ul class="pv-summary-pills" aria-label="Privacy summary">
+          <li>Local processing wherever supported</li>
+          <li>No unnecessary account registration</li>
+          <li>No routine server-side file storage</li>
+          <li>User-controlled file handling</li>
+        </ul>
       </section>
 
       <nav aria-label="Privacy sections" class="info-jump-bar">
-        <a href="#files-processing" class="info-jump-pill">How Files Are Processed</a>
+        <a href="#files-processing" class="info-jump-pill">File Processing</a>
         <a href="#network-usage" class="info-jump-pill">Network Usage</a>
-        <a href="#local-storage" class="info-jump-pill">Stored On Device</a>
-        <a href="#browser-capabilities" class="info-jump-pill">Browser Capabilities</a>
+        <a href="#local-storage" class="info-jump-pill">Local Storage</a>
+        <a href="#clear-data" class="info-jump-pill">Clear Data</a>
+        <a href="#browser-capabilities" class="info-jump-pill">Capabilities</a>
         <a href="#limitations" class="info-jump-pill">Limitations</a>
+        <a href="#android-privacy" class="info-jump-pill">Android App</a>
+        <a href="#third-party" class="info-jump-pill">Third-Party</a>
         <a href="#contact" class="info-jump-pill">Libraries &amp; Contact</a>
       </nav>
 
-      <div class="info-grid info-grid-2">
-        <section id="files-processing" class="info-card">
-          <div class="info-card-header">
-            <h2 class="info-card-title">What happens to your files</h2>
-            <span class="info-card-tag">100% Local RAM</span>
+      <div class="ab-editorial">
+
+        <section id="files-processing" class="ab-section" aria-labelledby="pv-s2">
+          <h2 id="pv-s2" class="ab-h2">What Happens to Your Files</h2>
+          <div class="ab-prose">
+            <p>
+              When you choose or drop a file, your browser grants temporary read-only access to that file alone. Tools read it into <strong>temporary device memory (RAM)</strong> as an <code>ArrayBuffer</code> or <code>Blob</code> and process it locally using JavaScript, HTML5 <code>Canvas</code>, Web Workers, and bundled libraries—including WebAssembly modules for OCR and computer vision where needed.
+            </p>
+            <div class="ab-flow" aria-label="Local processing workflow">
+              <div class="ab-flow-step">
+                <span class="ab-flow-num">01</span>
+                <strong>Select File</strong>
+                <span>Browser grants temporary access</span>
+              </div>
+              <span class="ab-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="ab-flow-step">
+                <span class="ab-flow-num">02</span>
+                <strong>Process Locally</strong>
+                <span>Runs in browser RAM where supported</span>
+              </div>
+              <span class="ab-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="ab-flow-step">
+                <span class="ab-flow-num">03</span>
+                <strong>Download Result</strong>
+                <span>Generated as a local Blob download</span>
+              </div>
+            </div>
+            <p class="ab-note">
+              <strong>Temporary RAM vs. permanent storage:</strong> File buffers stay in volatile tab memory only while you work and are released when you clear the tool or close the tab. They are not written to Veltora servers. (Optional invoice form drafts saved inside <code>localStorage</code> are documented in Section 4 below.)
+            </p>
           </div>
-          <p>
-            When you select or drop a file, your browser grants this page temporary read-only access to that file alone. Tools read it into device memory as an <code>ArrayBuffer</code> or <code>Blob</code> and process it locally using JavaScript, HTML5 Canvas, <code>PDF.js</code>, <code>pdf-lib</code>, <code>JSZip</code>, and background Web Workers.
-          </p>
-          <p>
-            Exported files (PDFs, PNG/JPG/WebP images, PVC print sheets, QR SVGs, or ZIP bundles) are generated locally as Blobs and saved through your browser's standard download dialog. There are no file-upload API routes and no third-party tracking cookies.
-          </p>
         </section>
 
-        <section id="network-usage" class="info-card">
-          <div class="info-card-header">
-            <h2 class="info-card-title">What the network is used for</h2>
-            <span class="info-card-tag">Static Assets Only</span>
-          </div>
-          <p>
-            Network requests on the web app are used only to load Veltora's own HTML, CSS, JavaScript modules, bundled local <code>vendor/</code> libraries, and interface fonts (<code>Alata</code>, <code>Playfair</code>, <code>Source Code Pro</code>) — never to upload or inspect your files.
-          </p>
-          <p>
-            External links (such as GitHub) only open when you click them. For completely air-gapped or airplane-mode offline processing without a browser connection, you can install <a href="mobile-app.html" style="color: var(--color-primary);">Veltora Mobile (APK)</a>.
-          </p>
-        </section>
-      </div>
-
-      <section id="local-storage" class="info-card">
-        <div class="info-card-header">
-          <h2 class="info-card-title">What is stored on this device</h2>
-          <span class="info-card-tag">No File Persistence</span>
-        </div>
-        <p>
-          Veltora never writes your uploaded PDFs, photos, PVC ID crops, extracted text, or PDF passwords to <code>localStorage</code>, <code>sessionStorage</code>, or <code>IndexedDB</code>. Only lightweight interface preferences remain locally in this browser:
-        </p>
-        <ul class="info-list">
-          <li><strong>Theme choice (<code>fileforge_theme</code>):</strong> Remembers whether you selected Light or Dark Papercraft mode.</li>
-          <li><strong>Tool UI settings:</strong> Optional styling settings (such as QR Code Studio custom preferences) saved strictly in local browser storage and never synced to any server.</li>
-          <li><strong>Temporary processing memory:</strong> File buffers live in RAM only while a tool is open and are released when you clear the tool or close the tab.</li>
-        </ul>
-
-        <div class="storage-widget">
-          <div class="storage-meta">
-            <span class="storage-meta-title">Browser Storage Used by Veltora</span>
-            <span id="local-storage-summary" class="storage-meta-detail">Checking local storage...</span>
-          </div>
-          <button type="button" id="clear-local-data-btn" class="btn btn-secondary">Clear Local Preferences</button>
-        </div>
-      </section>
-
-      <section id="browser-capabilities" class="info-card">
-        <div class="info-card-header">
-          <h2 class="info-card-title">Browser capabilities check</h2>
-          <span class="info-card-tag">Live Diagnostics</span>
-        </div>
-        <p>
-          Local processing features rely on built-in capabilities in your current browser. Below is a live check of what this device supports right now:
-        </p>
-        <div class="capabilities-grid">
-          <div class="capability-item">
-            <div class="capability-text">
-              <span class="capability-name">Web Workers</span>
-              <span class="capability-desc">Background PDF rendering &amp; multi-file batch tasks</span>
+        <section id="network-usage" class="ab-section" aria-labelledby="pv-s3">
+          <h2 id="pv-s3" class="ab-h2">What the Network Is Used For</h2>
+          <div class="ab-prose">
+            <p>
+              Veltora does <strong>not</strong> claim zero network requests overall. The table below transparently separates loading resources, optional user-initiated requests, and actual file handling:
+            </p>
+            <div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead>
+                  <tr>
+                    <th>Request / Service</th>
+                    <th>Purpose</th>
+                    <th>When It Happens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Website static assets</strong></td>
+                    <td>Loads Veltora HTML, CSS, JS, and locally hosted <code>vendor/</code> libraries (including PDF.js, pdf-lib, jsPDF, JSZip, docx, Tesseract.js &amp; OpenCV.js).</td>
+                    <td>On page load (cached by browser).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google Fonts</strong><br><code>fonts.googleapis.com</code></td>
+                    <td>Loads interface fonts (<code>Alata</code>, <code>Playfair</code>, <code>Source Code Pro</code>).</td>
+                    <td>On page load (online).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>jsDelivr CDN</strong><br><code>cdn.jsdelivr.net</code></td>
+                    <td>Downloads optional AI background-removal models (<code>@imgly/background-removal</code>, MediaPipe, Transformers.js) used by <em>Passport Photo Maker</em>.</td>
+                    <td>Only when you run automatic background removal.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google Forms</strong><br><code>docs.google.com/forms</code></td>
+                    <td>Delivers your voluntary message, category, tool name, and browser platform tag. No files are attached.</td>
+                    <td>Only when you submit the Feedback form.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>GitHub Releases API</strong><br><code>api.github.com</code></td>
+                    <td>Checks whether a newer stable Android APK release exists.</td>
+                    <td>Inside the Android app only.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <span id="cap-workers" class="capability-badge">Checking...</span>
+            <p class="ab-note">
+              External links (such as GitHub repositories) open only when you click them.
+            </p>
           </div>
-
-          <div class="capability-item">
-            <div class="capability-text">
-              <span class="capability-name">OffscreenCanvas</span>
-              <span class="capability-desc">Off-thread canvas rendering where supported</span>
-            </div>
-            <span id="cap-offscreen" class="capability-badge">Checking...</span>
-          </div>
-
-          <div class="capability-item">
-            <div class="capability-text">
-              <span class="capability-name">Web Crypto</span>
-              <span class="capability-desc">Client-side SHA-256 checksums in File Analyzer</span>
-            </div>
-            <span id="cap-crypto" class="capability-badge">Checking...</span>
-          </div>
-
-          <div class="capability-item">
-            <div class="capability-text">
-              <span class="capability-name">Canvas &amp; Blob URLs</span>
-              <span class="capability-desc">Client-side image editing, PVC layout &amp; downloads</span>
-            </div>
-            <span id="cap-blob" class="capability-badge">Checking...</span>
-          </div>
-
-          <div class="capability-item">
-            <div class="capability-text">
-              <span class="capability-name">WebP Encoding</span>
-              <span class="capability-desc">Export optimized WebP images natively</span>
-            </div>
-            <span id="cap-webp" class="capability-badge">Checking...</span>
-          </div>
-
-          <div class="capability-item">
-            <div class="capability-text">
-              <span class="capability-name">Local FileReader</span>
-              <span class="capability-desc">Read user-selected files directly in device RAM</span>
-            </div>
-            <span id="cap-filereader" class="capability-badge">Checking...</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="info-grid info-grid-2">
-        <section id="limitations" class="info-card">
-          <div class="info-card-header">
-            <h2 class="info-card-title">Processing limitations</h2>
-            <span class="info-card-tag">Transparency</span>
-          </div>
-          <ul class="info-list">
-            <li><strong>Browser RAM limits:</strong> Very large PDFs or ultra-high-resolution images can hit a browser tab's memory cap; desktop browsers generally handle larger batches than budget phones.</li>
-            <li><strong>Encrypted PDFs:</strong> Password-locked PDFs require entering your password locally to unlock before splitting, converting, or cropping.</li>
-            <li><strong>Compression &amp; OCR:</strong> Client-side PDF compression optimizes pages locally inside the browser rather than using server-side Ghostscript, and scanned image PDFs do not perform offline OCR text recognition.</li>
-          </ul>
         </section>
 
-        <section id="contact" class="info-card">
-          <div class="info-card-header">
-            <h2 class="info-card-title">Open-source libraries &amp; questions</h2>
-            <span class="info-card-tag">Last Updated: Dec 2026</span>
+        <section id="local-storage" class="ab-section" aria-labelledby="pv-s4">
+          <h2 id="pv-s4" class="ab-h2">What Is Stored on Your Device</h2>
+          <div class="ab-prose">
+            <p>
+              Veltora does <strong>not</strong> set tracking cookies or store uploaded PDFs, photos, ID crops, or PDF passwords in <code>IndexedDB</code> or <code>localStorage</code>. Based on the current source code, only these lightweight keys are stored in <code>localStorage</code>:
+            </p>
+            <div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead>
+                  <tr>
+                    <th>Storage Key</th>
+                    <th>What &amp; Why</th>
+                    <th>Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>fileforge_theme</code> / <code>veltora_theme</code></td>
+                    <td>Remembers your Light or Dark theme preference.</td>
+                    <td>Persistent until cleared</td>
+                  </tr>
+                  <tr>
+                    <td><code>veltora_sidebar_collapsed_v1</code></td>
+                    <td>Remembers whether the desktop sidebar is expanded or collapsed.</td>
+                    <td>Persistent until cleared</td>
+                  </tr>
+                  <tr>
+                    <td><code>veltora_recent_tools_v1</code></td>
+                    <td>Stores IDs of up to 12 recently opened tools for quick access.</td>
+                    <td>Persistent until cleared</td>
+                  </tr>
+                  <tr>
+                    <td><code>veltora_favorite_tools_v1</code></td>
+                    <td>Stores IDs of tools you starred as favorites.</td>
+                    <td>Persistent until cleared</td>
+                  </tr>
+                  <tr>
+                    <td><code>veltora_invoice_draft_v1</code></td>
+                    <td>Saves your in-progress draft inside <em>Invoice Generator</em> locally on your device.</td>
+                    <td>Persistent until cleared</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ab-note">
+              Standard browser caching may also temporarily store static HTML/CSS/JS/font files so repeat visits load faster.
+            </p>
           </div>
-          <p>
-            Veltora bundles client-side open-source libraries including <strong>PDF.js</strong>, <strong>pdf-lib</strong>, <strong>JSZip</strong>, and <strong>qr-code-styling</strong> inside <code>vendor/</code> so file operations run directly on your device.
-          </p>
-          <p>
-            No analytics trackers, ad networks, or user accounts are used. Questions or feedback about how Veltora handles your files? Submit them anytime via our in-browser <a href="#feedback" class="open-info-feedback" style="color: var(--color-primary); font-weight: 600;">Feedback / Report Issue Form</a>.
-          </p>
         </section>
+
+        <section id="clear-data" class="ab-section" aria-labelledby="pv-s5">
+          <h2 id="pv-s5" class="ab-h2">Clear Your Local Data</h2>
+          <div class="ab-prose">
+            <p>
+              You can clear Veltora's saved preferences, recent tool list, favorites, and invoice draft right here in one click:
+            </p>
+            <div class="storage-widget">
+              <div class="storage-meta">
+                <span class="storage-meta-title">Local Storage Used by Veltora</span>
+                <span id="local-storage-summary" class="storage-meta-detail">Checking local storage...</span>
+              </div>
+              <button type="button" id="clear-local-data-btn" class="btn btn-secondary">Clear Local Data</button>
+            </div>
+            <p style="margin-top: 14px;">
+              <strong>To also clear cached website assets and models:</strong>
+            </p>
+            <ol class="info-list">
+              <li>Open your browser's <strong>Site Settings</strong> or <strong>Privacy &amp; Security &rarr; Clear browsing data</strong>.</li>
+              <li>Select <strong>Cached images and files</strong> (and <strong>Cookies and other site data</strong> if you want to remove all site storage).</li>
+              <li>Confirm removal and reload the page.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="browser-capabilities" class="ab-section" aria-labelledby="pv-s6">
+          <h2 id="pv-s6" class="ab-h2">Browser Capabilities</h2>
+          <div class="ab-prose">
+            <p>
+              Local processing relies on features built into your browser. Below is a live, read-only diagnostic check—nothing is sent externally, and no fingerprinting is performed:
+            </p>
+            <div class="capabilities-grid" style="margin-top: 14px;">
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">Web Workers</span>
+                  <span class="capability-desc">Background PDF rendering, OCR &amp; batch tasks</span>
+                </div>
+                <span id="cap-workers" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">WebAssembly</span>
+                  <span class="capability-desc">Local Tesseract OCR &amp; OpenCV processing</span>
+                </div>
+                <span id="cap-wasm" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">OffscreenCanvas</span>
+                  <span class="capability-desc">Off-thread canvas rendering where supported</span>
+                </div>
+                <span id="cap-offscreen" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">Web Crypto</span>
+                  <span class="capability-desc">Client-side SHA-256 hashing in File Analyzer</span>
+                </div>
+                <span id="cap-crypto" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">Canvas &amp; Blob URLs</span>
+                  <span class="capability-desc">Image editing, layouts &amp; local file downloads</span>
+                </div>
+                <span id="cap-blob" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">WebP Encoding</span>
+                  <span class="capability-desc">Native optimized WebP image export</span>
+                </div>
+                <span id="cap-webp" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">Local FileReader</span>
+                  <span class="capability-desc">Read selected files directly into device RAM</span>
+                </div>
+                <span id="cap-filereader" class="capability-badge">Checking...</span>
+              </div>
+              <div class="capability-item">
+                <div class="capability-text">
+                  <span class="capability-name">Device Memory (Approx.)</span>
+                  <span class="capability-desc">Browser-reported RAM hint (when exposed)</span>
+                </div>
+                <span id="cap-memory" class="capability-badge">Checking...</span>
+              </div>
+            </div>
+            <p class="ab-note" style="margin-top: 10px;">
+              Detected browser string: <code id="cap-ua">Checking...</code>
+            </p>
+          </div>
+        </section>
+
+        <section id="limitations" class="ab-section" aria-labelledby="pv-s7">
+          <h2 id="pv-s7" class="ab-h2">Processing Limitations</h2>
+          <div class="ab-prose">
+            <ul class="info-list">
+              <li><strong>Memory &amp; speed:</strong> Large PDFs or very high-resolution images require substantial RAM; processing speed depends on your device CPU and browser memory limits.</li>
+              <li><strong>Password-protected PDFs:</strong> Encrypted PDFs require entering your password locally to unlock before splitting, converting, or cropping.</li>
+              <li><strong>Text extraction vs. OCR:</strong> Text-based PDFs extract selectable text directly via <code>PDF.js</code>. Scanned or image-based PDFs use local <strong>Tesseract.js OCR</strong> (English, Bengali, and Hindi models bundled in <code>vendor/tesseract/</code>) inside <em>PDF to Word</em> and <em>OCR Scanner</em>.</li>
+              <li><strong>Conversion fidelity:</strong> Complex multi-column layouts, custom fonts, tables, or handwritten scans may show formatting differences or OCR inaccuracies—always verify generated files before sharing.</li>
+              <li><strong>PDF compression:</strong> Compression runs locally inside the browser without server-side Ghostscript.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="android-privacy" class="ab-section" aria-labelledby="pv-s8">
+          <h2 id="pv-s8" class="ab-h2">Android App Privacy</h2>
+          <div class="ab-prose">
+            <p>
+              The Veltora Android APK enforces HTTPS-only traffic (<code>usesCleartextTraffic="false"</code>) and processes everyday files locally inside the app. Based directly on <code>AndroidManifest.xml</code>, the app declares these permissions:
+            </p>
+            <div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead>
+                  <tr>
+                    <th>Permission</th>
+                    <th>Why It Is Needed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+                    <td>Checks GitHub Releases API for new stable APK updates when online.</td>
+                  </tr>
+                  <tr>
+                    <td><code>REQUEST_INSTALL_PACKAGES</code></td>
+                    <td>Opens Android's standard package installer only after you choose to install an update.</td>
+                  </tr>
+                  <tr>
+                    <td><code>POST_NOTIFICATIONS</code></td>
+                    <td>Shows APK download progress notifications where supported on Android 13+.</td>
+                  </tr>
+                  <tr>
+                    <td><code>READ_EXTERNAL_STORAGE</code> (Android &le;12) &amp; <code>WRITE_EXTERNAL_STORAGE</code> (Android &le;9)</td>
+                    <td>Allows selecting and saving files on older Android versions.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ab-note">
+              No login, Firebase, Supabase, or third-party analytics SDKs are bundled in the Android project. Update snooze timestamps are stored locally in Android <code>SharedPreferences</code>.
+            </p>
+          </div>
+        </section>
+
+        <section id="third-party" class="ab-section" aria-labelledby="pv-s9">
+          <h2 id="pv-s9" class="ab-h2">Analytics &amp; Third-Party Services</h2>
+          <div class="ab-prose">
+            <p>
+              Based on inspection of Veltora's source code, Veltora does <strong>not</strong> include Google Analytics, Plausible, Umami, advertising networks, or third-party tracking cookies.
+            </p>
+            <p>
+              When you load Google Fonts, trigger optional jsDelivr AI background-removal models in <em>Passport Photo Maker</em>, submit the Google Forms feedback modal, or click external GitHub links, those providers process network requests under their own respective privacy policies.
+            </p>
+          </div>
+        </section>
+
+        <section id="contact" class="ab-section ab-closing" aria-labelledby="pv-s10">
+          <h2 id="pv-s10" class="ab-h2">Open-source Libraries &amp; Contact</h2>
+          <div class="ab-prose">
+            <p>
+              Veltora bundles these open-source libraries locally under their respective licenses:
+            </p>
+            <ul class="ab-oss-grid">
+              <li><a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener noreferrer">PDF.js</a><span>Apache 2.0 &middot; PDF engine</span></li>
+              <li><a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener noreferrer">pdf-lib</a><span>MIT &middot; PDF manipulation</span></li>
+              <li><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener noreferrer">jsPDF</a><span>MIT &middot; PDF export</span></li>
+              <li><a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener noreferrer">JSZip</a><span>MIT/GPLv3 &middot; ZIP archives</span></li>
+              <li><a href="https://github.com/dolanmiu/docx" target="_blank" rel="noopener noreferrer">docx</a><span>MIT &middot; Word generation</span></li>
+              <li><a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener noreferrer">Tesseract.js</a><span>Apache 2.0 &middot; Local OCR</span></li>
+              <li><a href="https://github.com/opencv/opencv" target="_blank" rel="noopener noreferrer">OpenCV.js</a><span>Apache 2.0 &middot; Vision</span></li>
+              <li><a href="https://github.com/kozakdenys/qr-code-styling" target="_blank" rel="noopener noreferrer">qr-code-styling</a><span>MIT &middot; QR codes</span></li>
+              <li><a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener noreferrer">Lucide</a><span>ISC &middot; UI icons</span></li>
+            </ul>
+            <p class="pv-closing-note">
+              Privacy is not an afterthought at Veltora. We aim to make useful file tools while giving users greater control over their files.
+            </p>
+            <div class="info-hero-actions" style="margin-top: 14px;">
+              <a href="#feedback" class="btn btn-primary open-info-feedback" style="text-decoration: none;">Feedback / Report Issue</a>
+              <a href="https://github.com/Abdur07-svg/Veltora" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;">GitHub Repository</a>
+            </div>
+          </div>
+        </section>
+
       </div>
 
     </div>
@@ -359,7 +556,7 @@
 
   <div id="info-toast" class="info-toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="js/info-pages.js?v=1.0.0"></script>
+  <script src="js/info-pages.js?v=2.0.0"></script>
   <script src="js/info-sidebar.js?v=2.2.0"></script>
 </body>
 </html>

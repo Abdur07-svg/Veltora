@@ -154,7 +154,7 @@
         let bytes = 0;
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && (k.startsWith('fileforge') || k.startsWith('qr'))) {
+          if (k && (k.startsWith('fileforge') || k.startsWith('qr') || k.startsWith('veltora'))) {
             keys.push(k);
             bytes += k.length + (localStorage.getItem(k) || '').length;
           }
@@ -174,7 +174,7 @@
           const toRemove = [];
           for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
-            if (k && (k.startsWith('fileforge') || k.startsWith('qr'))) {
+            if (k && (k.startsWith('fileforge') || k.startsWith('qr') || k.startsWith('veltora'))) {
               toRemove.push(k);
             }
           }
@@ -190,6 +190,7 @@
 
     const capMap = {
       'cap-workers': () => typeof Worker !== 'undefined',
+      'cap-wasm': () => typeof WebAssembly === 'object' && typeof WebAssembly.instantiate === 'function',
       'cap-offscreen': () => typeof OffscreenCanvas !== 'undefined',
       'cap-crypto': () => Boolean(window.crypto && window.crypto.subtle),
       'cap-blob': () => Boolean(window.URL && typeof URL.createObjectURL === 'function'),
@@ -203,6 +204,20 @@
       },
       'cap-filereader': () => typeof FileReader !== 'undefined'
     };
+
+    const memEl = document.getElementById('cap-memory');
+    if (memEl) {
+      if (typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number') {
+        memEl.textContent = `~${navigator.deviceMemory} GB`;
+        memEl.classList.add('is-supported');
+      } else {
+        memEl.textContent = 'Not exposed';
+      }
+    }
+    const uaEl = document.getElementById('cap-ua');
+    if (uaEl && typeof navigator !== 'undefined') {
+      uaEl.textContent = navigator.userAgent || 'Unavailable';
+    }
 
     Object.keys(capMap).forEach((id) => {
       const el = document.getElementById(id);
