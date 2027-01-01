@@ -112,12 +112,35 @@
       renderGrid();
     });
 
-    clearBtn?.addEventListener('click', () => {
+    function resetTool() {
       items = [];
       generated = null;
+      editIdx = -1;
+      tempFilter = 'original';
+      tempSig = null;
+      strokes = [];
+      uploadedSigRawUrl = null;
+      uploadedSigDataUrl = null;
+      if (fileInput) fileInput.value = '';
+      modal?.classList.add('hidden');
       resultBox?.classList.add('hidden');
       renderGrid();
-    });
+    }
+
+    clearBtn?.addEventListener('click', resetTool);
+
+    view.querySelector('.mobile-back-btn')?.addEventListener('click', resetTool);
+
+    let wasHidden = view.classList.contains('hidden');
+    new MutationObserver(() => {
+      const nowHidden = view.classList.contains('hidden');
+      if (!wasHidden && nowHidden) {
+        resetTool();
+      } else if (wasHidden && !nowHidden) {
+        renderGrid();
+      }
+      wasHidden = nowHidden;
+    }).observe(view, { attributes: true, attributeFilter: ['class'] });
 
     function renderGrid() {
       const has = items.length > 0;
