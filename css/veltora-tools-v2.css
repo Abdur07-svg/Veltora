@@ -517,23 +517,149 @@
   }
 }
 
+#inv-print-root {
+  display: none;
+}
+
 @media print {
-  body.veltora-printing-invoice * {
-    visibility: hidden;
+  body.veltora-printing-invoice {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  body.veltora-printing-invoice #inv-live-paper,
-  body.veltora-printing-invoice #inv-live-paper * {
-    visibility: visible;
+  body.veltora-printing-invoice > *:not(#inv-print-root) {
+    display: none !important;
   }
-  body.veltora-printing-invoice #inv-live-paper {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    border: none;
-    box-shadow: none;
-    margin: 0;
-    padding: 16mm;
-    background: #fff;
+  body.veltora-printing-invoice #inv-print-root {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    background: #FFFFFF !important;
+    color: #1C1C17 !important;
+    box-sizing: border-box !important;
+  }
+  body.veltora-printing-invoice #inv-print-root .inv-paper {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    color: #1C1C17 !important;
+  }
+}
+
+
+.inv-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.inv-sticky-preview {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inv-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.inv-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 4px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.inv-tab:hover {
+  color: var(--text-primary);
+}
+
+.inv-tab.active {
+  background: var(--bg-surface);
+  color: var(--color-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.inv-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inv-pane.hidden {
+  display: none !important;
+}
+
+.inv-sig-pad {
+  background: #ffffff;
+  border: 1.5px dashed var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.inv-sig-pad canvas {
+  display: block;
+  width: 100%;
+  height: 128px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.inv-color-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.inv-color-dot.active {
+  border-color: var(--text-primary);
+  transform: scale(1.12);
+}
+
+.inv-paper-sig-img {
+  max-height: 48px;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+  margin-left: auto;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 980px) {
+  .inv-studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .inv-sticky-preview {
+    position: static;
+  }
+  .inv-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

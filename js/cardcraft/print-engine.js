@@ -445,6 +445,8 @@ window.CardCraftPrint = (function () {
       if (!printStage) {
         printStage = document.createElement('div');
         printStage.id = 'pvc-print-stage';
+      }
+      if (printStage.parentElement !== document.body) {
         document.body.appendChild(printStage);
       }
       printStage.innerHTML = '';

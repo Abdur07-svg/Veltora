@@ -30,9 +30,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css?v=4.1.0">
-  <link rel="stylesheet" href="css/pvc-card-maker.css?v=4.0.2">
+  <link rel="stylesheet" href="css/pvc-card-maker.css?v=4.0.3">
   <link rel="stylesheet" href="css/pdf-to-word.css?v=2.0.0">
-  <link rel="stylesheet" href="css/veltora-tools-v2.css?v=1.0.0">
+  <link rel="stylesheet" href="css/veltora-tools-v2.css?v=1.0.2">
   <link rel="stylesheet" href="css/i2p-batch.css?v=1.0.1">
   <link rel="stylesheet" href="css/nordic-forest.css?v=2.6.3">
   <link rel="stylesheet" href="css/veltora-security.css?v=1.0.3">
@@ -4933,63 +4933,186 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               <span>Invoices calculate &amp; export directly in your browser. Drafts save only on your device if you click Save Draft.</span>
             </div>
-            <div class="v2-grid-2">
+            <div class="inv-studio-grid">
               <div class="v2-bento-card" style="display:flex;flex-direction:column;gap:12px;">
                 <div class="v2-row-between">
-                  <h3 class="v2-bento-title" style="margin:0;">Invoice Details</h3>
+                  <h3 class="v2-bento-title" style="margin:0;">Invoice Editor</h3>
                   <div class="v2-row">
                     <button id="inv-save-draft-btn" type="button" class="btn btn-secondary btn-sm">Save Draft</button>
                     <button id="inv-clear-draft-btn" type="button" class="btn btn-ghost btn-sm">Clear Draft</button>
                     <button id="inv-reset-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
                   </div>
                 </div>
-                <div class="v2-grid-2" style="gap:8px;">
-                  <div class="v2-field"><label class="v2-label">Business Name</label><input id="inv-biz-name" class="form-control" placeholder="Veltora Studio"></div>
-                  <div class="v2-field"><label class="v2-label">Business GSTIN (optional)</label><input id="inv-biz-gstin" class="form-control" placeholder="22AAAAA0000A1Z5"></div>
-                  <div class="v2-field"><label class="v2-label">Business Email</label><input id="inv-biz-email" class="form-control" placeholder="hello@example.com"></div>
-                  <div class="v2-field"><label class="v2-label">Business Phone</label><input id="inv-biz-phone" class="form-control" placeholder="+91 98765 43210"></div>
+
+                <div class="inv-tabs" role="tablist" aria-label="Invoice sections">
+                  <button type="button" class="inv-tab active" data-inv-tab="parties" role="tab" aria-selected="true">Parties</button>
+                  <button type="button" class="inv-tab" data-inv-tab="details" role="tab" aria-selected="false">Details</button>
+                  <button type="button" class="inv-tab" data-inv-tab="items" role="tab" aria-selected="false">Items</button>
+                  <button type="button" class="inv-tab" data-inv-tab="payment" role="tab" aria-selected="false">Payment</button>
+                  <button type="button" class="inv-tab" data-inv-tab="signature" role="tab" aria-selected="false">Signature</button>
                 </div>
-                <div class="v2-field"><label class="v2-label">Business Address</label><textarea id="inv-biz-addr" class="form-control" rows="2" placeholder="Street, City, State, PIN"></textarea></div>
-                <div class="v2-row">
-                  <button id="inv-logo-btn" type="button" class="btn btn-secondary btn-sm">Upload Logo</button>
-                  <button id="inv-logo-clear" type="button" class="btn btn-ghost btn-sm">Remove Logo</button>
-                  <input id="inv-logo-input" type="file" class="hidden" accept="image/*">
+
+                <div id="inv-pane-parties" class="inv-pane">
+                  <strong style="font-size:0.82rem;color:var(--text-secondary);">From (Your Business)</strong>
+                  <div class="v2-grid-2" style="gap:8px;">
+                    <div class="v2-field"><label class="v2-label">Business Name</label><input id="inv-biz-name" class="form-control" placeholder="Veltora Studio"></div>
+                    <div class="v2-field"><label class="v2-label">Business GSTIN (optional)</label><input id="inv-biz-gstin" class="form-control" placeholder="22AAAAA0000A1Z5"></div>
+                    <div class="v2-field"><label class="v2-label">Business Email</label><input id="inv-biz-email" class="form-control" placeholder="hello@example.com"></div>
+                    <div class="v2-field"><label class="v2-label">Business Phone</label><input id="inv-biz-phone" class="form-control" placeholder="+91 98765 43210"></div>
+                  </div>
+                  <div class="v2-field"><label class="v2-label">Business Address</label><textarea id="inv-biz-addr" class="form-control" rows="2" placeholder="Street, City, State, PIN"></textarea></div>
+                  <div class="v2-row">
+                    <button id="inv-logo-btn" type="button" class="btn btn-secondary btn-sm">Upload Logo</button>
+                    <button id="inv-logo-clear" type="button" class="btn btn-ghost btn-sm">Remove Logo</button>
+                    <input id="inv-logo-input" type="file" class="hidden" accept="image/*">
+                  </div>
+                  <hr style="border:none;border-top:1px solid var(--border-color);margin:4px 0;">
+                  <strong style="font-size:0.82rem;color:var(--text-secondary);">Bill To (Customer)</strong>
+                  <div class="v2-grid-2" style="gap:8px;">
+                    <div class="v2-field"><label class="v2-label">Customer Name</label><input id="inv-cust-name" class="form-control" placeholder="Client Name"></div>
+                    <div class="v2-field"><label class="v2-label">Customer GSTIN (optional)</label><input id="inv-cust-gstin" class="form-control" placeholder="Optional"></div>
+                    <div class="v2-field"><label class="v2-label">Customer Email</label><input id="inv-cust-email" class="form-control"></div>
+                    <div class="v2-field"><label class="v2-label">Customer Phone</label><input id="inv-cust-phone" class="form-control"></div>
+                  </div>
+                  <div class="v2-field"><label class="v2-label">Customer Address</label><textarea id="inv-cust-addr" class="form-control" rows="2"></textarea></div>
                 </div>
-                <hr style="border:none;border-top:1px solid var(--border-color);margin:4px 0;">
-                <div class="v2-grid-2" style="gap:8px;">
-                  <div class="v2-field"><label class="v2-label">Customer Name</label><input id="inv-cust-name" class="form-control" placeholder="Client Name"></div>
-                  <div class="v2-field"><label class="v2-label">Customer GSTIN (optional)</label><input id="inv-cust-gstin" class="form-control" placeholder="Optional"></div>
-                  <div class="v2-field"><label class="v2-label">Customer Email</label><input id="inv-cust-email" class="form-control"></div>
-                  <div class="v2-field"><label class="v2-label">Customer Phone</label><input id="inv-cust-phone" class="form-control"></div>
+
+                <div id="inv-pane-details" class="inv-pane hidden">
+                  <div class="v2-grid-2" style="gap:8px;">
+                    <div class="v2-field">
+                      <label class="v2-label">Invoice Type</label>
+                      <select id="inv-doc-type" class="form-control">
+                        <option value="TAX INVOICE" selected>Tax Invoice</option>
+                        <option value="PROFORMA INVOICE">Proforma Invoice</option>
+                        <option value="BILL OF SUPPLY">Bill of Supply</option>
+                        <option value="QUOTATION">Quotation</option>
+                      </select>
+                    </div>
+                    <div class="v2-field"><label class="v2-label">Invoice #</label><input id="inv-number" class="form-control" value="INV-001"></div>
+                    <div class="v2-field"><label class="v2-label">Invoice Date</label><input id="inv-date" type="date" class="form-control"></div>
+                    <div class="v2-field"><label class="v2-label">Due Date</label><input id="inv-due-date" type="date" class="form-control"></div>
+                    <div class="v2-field"><label class="v2-label">PO / Reference No.</label><input id="inv-po-number" class="form-control" placeholder="Optional"></div>
+                    <div class="v2-field">
+                      <label class="v2-label">Currency</label>
+                      <select id="inv-currency" class="form-control">
+                        <option value="INR" selected>INR (₹)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                      </select>
+                    </div>
+                    <div class="v2-field">
+                      <label class="v2-label">GST / Tax Method</label>
+                      <select id="inv-gst-mode" class="form-control">
+                        <option value="cgst_sgst" selected>CGST + SGST (Intra-State 50/50)</option>
+                        <option value="igst">IGST (Inter-State)</option>
+                        <option value="cgst_ugst">CGST + UTGST (Union Territory 50/50)</option>
+                        <option value="inclusive_cgst_sgst">Inclusive GST (CGST + SGST)</option>
+                        <option value="inclusive_igst">Inclusive GST (IGST)</option>
+                        <option value="zero_rated">Zero-Rated / Export (0% GST)</option>
+                        <option value="none">No Tax (Non-GST Bill)</option>
+                      </select>
+                    </div>
+                    <div class="v2-field"><label class="v2-label">Overall Discount (Amount)</label><input id="inv-overall-discount" type="number" class="form-control" value="0" min="0" step="0.01"></div>
+                  </div>
                 </div>
-                <div class="v2-field"><label class="v2-label">Customer Address</label><textarea id="inv-cust-addr" class="form-control" rows="2"></textarea></div>
-                <div class="v2-grid-2" style="gap:8px;">
-                  <div class="v2-field"><label class="v2-label">Invoice #</label><input id="inv-number" class="form-control" value="INV-001"></div>
-                  <div class="v2-field"><label class="v2-label">Currency</label><select id="inv-currency" class="form-control"><option value="INR" selected>INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
-                  <div class="v2-field"><label class="v2-label">Invoice Date</label><input id="inv-date" type="date" class="form-control"></div>
-                  <div class="v2-field"><label class="v2-label">Due Date</label><input id="inv-due-date" type="date" class="form-control"></div>
-                  <div class="v2-field"><label class="v2-label">GST Mode</label><select id="inv-gst-mode" class="form-control"><option value="cgst_sgst" selected>CGST + SGST (Split 50/50)</option><option value="igst">IGST</option><option value="none">No GST</option></select></div>
-                  <div class="v2-field"><label class="v2-label">Overall Discount (Amount)</label><input id="inv-overall-discount" type="number" class="form-control" value="0" min="0" step="0.01"></div>
-                </div>
-                <div>
-                  <div class="v2-row-between" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Line Items</strong><button id="inv-add-item-btn" type="button" class="btn btn-secondary btn-sm">+ Add Item</button></div>
+
+                <div id="inv-pane-items" class="inv-pane hidden">
+                  <div class="v2-row-between">
+                    <strong style="font-size:0.84rem;">Line Items</strong>
+                    <button id="inv-add-item-btn" type="button" class="btn btn-primary btn-sm">+ Add Item</button>
+                  </div>
                   <div class="inv-table-scroll">
                     <table class="inv-items-table">
-                      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Disc%</th><th>Tax%</th><th></th></tr></thead>
+                      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Disc %</th><th>Tax %</th><th></th></tr></thead>
                       <tbody id="inv-items-body"></tbody>
                     </table>
                   </div>
                 </div>
-                <div class="v2-field"><label class="v2-label">Payment Terms</label><input id="inv-terms" class="form-control" placeholder="Due within 14 days"></div>
-                <div class="v2-field"><label class="v2-label">Notes</label><textarea id="inv-notes" class="form-control" rows="2" placeholder="Thank you for your business!"></textarea></div>
+
+                <div id="inv-pane-payment" class="inv-pane hidden">
+                  <div class="v2-grid-2" style="gap:8px;">
+                    <div class="v2-field">
+                      <label class="v2-label">Payment Status</label>
+                      <select id="inv-pay-status" class="form-control">
+                        <option value="Unpaid" selected>Unpaid</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Partially Paid">Partially Paid</option>
+                      </select>
+                    </div>
+                    <div class="v2-field">
+                      <label class="v2-label">Payment Mode</label>
+                      <select id="inv-pay-mode" class="form-control">
+                        <option value="Bank Transfer" selected>Bank Transfer</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="Cheque">Cheque</option>
+                      </select>
+                    </div>
+                    <div class="v2-field"><label class="v2-label">Amount Paid (Optional)</label><input id="inv-amount-paid" type="number" class="form-control" value="0" min="0" step="0.01"></div>
+                    <div class="v2-field"><label class="v2-label">UPI ID (Optional)</label><input id="inv-upi-id" class="form-control" placeholder="name@upi"></div>
+                    <div class="v2-field"><label class="v2-label">Bank Name</label><input id="inv-bank-name" class="form-control" placeholder="State Bank of India"></div>
+                    <div class="v2-field"><label class="v2-label">Account Holder Name</label><input id="inv-acc-holder" class="form-control" placeholder="Account holder"></div>
+                    <div class="v2-field"><label class="v2-label">Account Number</label><input id="inv-acc-number" class="form-control" placeholder="000000000000"></div>
+                    <div class="v2-field"><label class="v2-label">IFSC Code</label><input id="inv-ifsc" class="form-control" placeholder="SBIN0000000"></div>
+                    <div class="v2-field"><label class="v2-label">Branch (Optional)</label><input id="inv-branch" class="form-control" placeholder="Branch name"></div>
+                    <div class="v2-field"><label class="v2-label">Payment Terms</label><input id="inv-terms" class="form-control" placeholder="Due within 14 days"></div>
+                  </div>
+                  <div class="v2-field"><label class="v2-label">Notes / Terms &amp; Conditions</label><textarea id="inv-notes" class="form-control" rows="2" placeholder="Thank you for your business!"></textarea></div>
+                </div>
+
+                <div id="inv-pane-signature" class="inv-pane hidden">
+                  <div class="v2-field"><label class="v2-label">Authorized Signatory Name</label><input id="inv-signatory" class="form-control" placeholder="Your full name"></div>
+                  <div class="v2-row-between">
+                    <div class="inv-tabs" style="width:auto;grid-template-columns:1fr 1fr;padding:3px;">
+                      <button type="button" id="inv-sig-mode-draw" class="inv-tab active" style="padding:4px 12px;">Draw</button>
+                      <button type="button" id="inv-sig-mode-upload" class="inv-tab" style="padding:4px 12px;">Upload</button>
+                    </div>
+                    <div id="inv-sig-colors" class="v2-row" style="gap:6px;">
+                      <button type="button" class="inv-color-dot active" data-inv-ink="#111827" style="background:#111827;" aria-label="Black ink"></button>
+                      <button type="button" class="inv-color-dot" data-inv-ink="#1d4ed8" style="background:#1d4ed8;" aria-label="Blue ink"></button>
+                      <button type="button" class="inv-color-dot" data-inv-ink="#b91c1c" style="background:#b91c1c;" aria-label="Red ink"></button>
+                    </div>
+                  </div>
+                  <div id="inv-sig-draw-box">
+                    <div class="inv-sig-pad"><canvas id="inv-sig-canvas" width="460" height="128"></canvas></div>
+                    <div class="v2-row" style="justify-content:flex-end;margin-top:6px;">
+                      <button type="button" id="inv-sig-undo-btn" class="btn btn-secondary btn-sm">Undo</button>
+                      <button type="button" id="inv-sig-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+                    </div>
+                  </div>
+                  <div id="inv-sig-upload-box" class="hidden" style="text-align:center;padding:14px;border:1px dashed var(--border-color);border-radius:10px;background:var(--bg-secondary);">
+                    <button type="button" id="inv-sig-upload-btn" class="btn btn-secondary btn-sm">Choose Signature Image</button>
+                    <input type="file" id="inv-sig-file-input" class="hidden" accept="image/png,image/jpeg,image/webp">
+                    <div id="inv-sig-upload-name" style="font-size:0.76rem;color:var(--text-muted);margin-top:6px;">PNG, JPG or WebP</div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--text-secondary);margin-top:6px;cursor:pointer;">
+                      <input type="checkbox" id="inv-sig-rm-bg" checked> Remove white background automatically
+                    </label>
+                  </div>
+                  <button type="button" id="inv-sig-remove-btn" class="btn btn-ghost btn-sm hidden">Remove Signature From Invoice</button>
+                  <p style="font-size:0.74rem;color:var(--text-muted);margin:4px 0 0;line-height:1.45;">A picture of a signature, not a certificate-based digital signature.</p>
+                </div>
               </div>
-              <div class="v2-bento-card" style="display:flex;flex-direction:column;gap:12px;">
-                <h3 class="v2-bento-title" style="margin:0;">Live Invoice Preview</h3>
-                <div id="inv-live-paper" class="inv-paper"></div>
-                <div class="v2-row">
-                  <button id="inv-pdf-btn" type="button" class="btn btn-primary btn-lg" style="flex:1;">Download PDF</button>
-                  <button id="inv-print-btn" type="button" class="btn btn-secondary btn-lg">Print</button>
-                  <button id="inv-json-btn" type="button" class="btn btn-ghost">JSON</button>
+
+              <div class="inv-sticky-preview">
+                <div class="v2-bento-card" style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="v2-row-between">
+                    <h3 class="v2-bento-title" style="margin:0;">Live Invoice Preview</h3>
+                    <div class="v2-row" style="gap:6px;" title="Invoice accent color">
+                      <button type="button" class="inv-color-dot active" data-inv-accent="#A6331B" style="background:#A6331B;" aria-label="Terracotta"></button>
+                      <button type="button" class="inv-color-dot" data-inv-accent="#426B50" style="background:#426B50;" aria-label="Forest Green"></button>
+                      <button type="button" class="inv-color-dot" data-inv-accent="#1D4ED8" style="background:#1D4ED8;" aria-label="Royal Blue"></button>
+                      <button type="button" class="inv-color-dot" data-inv-accent="#1E293B" style="background:#1E293B;" aria-label="Slate"></button>
+                      <button type="button" class="inv-color-dot" data-inv-accent="#7C2D12" style="background:#7C2D12;" aria-label="Burgundy"></button>
+                    </div>
+                  </div>
+                  <div id="inv-live-paper" class="inv-paper"></div>
+                  <div class="v2-row">
+                    <button id="inv-pdf-btn" type="button" class="btn btn-primary btn-lg" style="flex:1;">Download PDF</button>
+                    <button id="inv-print-btn" type="button" class="btn btn-secondary btn-lg">Print</button>
+                    <button id="inv-json-btn" type="button" class="btn btn-ghost">JSON</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -7276,172 +7399,12 @@
                 </div>
 
                 <div class="qr-actions-row">
-                  <button type="button" id="qr-dl-png" class="btn btn-primary btn-action-primary" style="flex: 1;">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Download PNG</span>
-                  </button>
-                  <button type="button" id="qr-dl-svg" class="btn btn-secondary" style="flex: 1;">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Vector SVG</span>
-                  </button>
-                </div>
-                <div class="qr-actions-secondary-row">
-                  <button type="button" id="qr-dl-pdf" class="btn btn-ghost btn-sm" style="flex: 1;">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span>A4 PDF</span>
-                  </button>
-                  <button type="button" id="qr-copy-png" class="btn btn-ghost btn-sm" style="flex: 1;">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span>Copy Image</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tool-secondary-stack">
-          <div id="tool-guide-wrapper" class="tool-guide-wrapper" style="margin: 0;">
-            <details id="tool-guide-details" class="tool-guide-details">
-              <summary id="tool-guide-summary" class="tool-guide-summary">
-                <span id="tool-guide-title" class="guide-title">How to use this tool</span>
-                <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-              </summary>
-              <div id="tool-guide-content" class="tool-guide-content">
-                <ol id="tool-guide-steps" class="tool-guide-steps"></ol>
-              </div>
-            </details>
-          </div>
-
-          <div id="related-tools-section" class="related-tools-card">
-            <div class="related-tools-title">Related Utilities</div>
-            <div id="related-tools-grid" class="related-tools-grid"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-layout">
-        <div class="footer-brand-col">
-          <a href="#" class="brand-logo brand-home-link">
-            <img src="assets/icons/Fileforge Logo.png" alt="Veltora" class="brand-logo-img">
-            <span class="brand-name">Veltora</span>
-          </a>
-          <p class="footer-brand-desc">Fast, private browser utilities for PDFs, images, and everyday files.</p>
-          <p class="footer-privacy-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-            <span>Runs locally in browser RAM. Zero uploads.</span>
-          </p>
-        </div>
-
-        <nav class="footer-nav-col" aria-label="Footer navigation">
-          <details class="footer-group" open>
-            <summary class="footer-group-title">
-              <span>Tools</span>
-              <svg class="footer-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </summary>
-            <ul class="footer-group-links">
-              <li><a href="#" class="footer-view-all" data-nav-filter="pdf">PDF Tools</a></li>
-              <li><a href="#" class="footer-view-all" data-nav-filter="image">Image Tools</a></li>
-              <li><a href="#" class="footer-view-all" data-nav-filter="file">File Utilities</a></li>
-              <li><a href="#pvc-card-maker" data-tool="pvc-card-maker">PVC Card Maker</a></li>
-              <li><a href="#passport-photo-maker" data-tool="passport-photo-maker">Passport Photo Maker</a></li>
-            </ul>
-          </details>
-
-          <details class="footer-group" open>
-            <summary class="footer-group-title">
-              <span>Information</span>
               <svg class="footer-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"/>
               </svg>
             </summary>
             <ul class="footer-group-links">
               <li><a href="about.html" class="open-about-link">About</a></li>
-              <li><a href="privacy.html" class="open-privacy-link">Privacy Policy</a></li>
-              <li><a href="terms.html" class="open-terms-link">Terms of Use</a></li>
-              <li><a href="#feedback" class="open-contact-link">Feedback / Report Issue</a></li>
-            </ul>
-          </details>
-
-          <details class="footer-group" open>
-            <summary class="footer-group-title">
-              <span>Project</span>
-              <svg class="footer-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </summary>
-            <ul class="footer-group-links">
-              <li><a href="https://github.com/Abdur07-svg/Veltora" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="mobile-app.html" id="footer-apk-link">Android App</a></li>
-            </ul>
-          </details>
-        </nav>
-      </div>
-
-      <div class="footer-bottom-row">
-        <p class="footer-copyright">&copy; 2026 Veltora</p>
-        <div class="footer-bottom-links">
-          <span>Client-side browser utilities</span>
-          <span aria-hidden="true">&middot;</span>
-          <a href="privacy.html" class="open-privacy-link">Privacy</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="terms.html" class="open-terms-link">Terms</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="#feedback" class="open-contact-link">Feedback</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <div id="i2p-editor-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="i2p-editor-filename">
-    <div class="modal-backdrop"></div>
-    <div class="modal-card i2p-minimal-card">
-      <div class="modal-header i2p-minimal-head">
-        <span id="i2p-editor-filename" class="i2p-minimal-filename">image.jpg</span>
-        <button type="button" id="i2p-editor-close-btn" class="modal-close-btn" aria-label="Close" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body i2p-minimal-body">
-
-        <div class="i2p-minimal-stage">
-          <div id="i2p-ed-img-wrap" class="i2p-ed-img-wrap">
-            <canvas id="i2p-editor-canvas" class="i2p-editor-canvas"></canvas>
-            <div id="i2p-ed-sig-drag-box" class="i2p-ed-sig-drag-box hidden" title="Drag to move signature">
-              <img id="i2p-ed-sig-drag-img" alt="Signature" draggable="false">
-              <button type="button" id="i2p-ed-sig-x-btn" class="i2p-ed-sig-x-btn" title="Remove signature">&times;</button>
-              <div id="i2p-ed-sig-resize-handle" class="i2p-ed-sig-resize-handle" title="Drag to resize"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="i2p-ed-tabs i2p-minimal-tabs" role="tablist">
-          <button type="button" class="i2p-ed-tab active" data-ed-tab="filters" role="tab" aria-selected="true">Filters</button>
-          <button type="button" class="i2p-ed-tab" data-ed-tab="signature" role="tab" aria-selected="false">Add Signature</button>
-        </div>
-
-        <div id="i2p-ed-panel-filters" class="i2p-ed-panel" role="tabpanel">
-          <div id="i2p-filter-cards-row" class="i2p-minimal-filter-row"></div>
-        </div>
-
-        <div id="i2p-ed-panel-signature" class="i2p-ed-panel hidden" role="tabpanel">
-          <div class="i2p-minimal-sig-top">
-            <div class="i2p-sig-subtabs" style="margin-bottom: 0;">
-              <button type="button" class="i2p-sig-subtab active" data-sig-mode="draw">Draw</button>
               <button type="button" class="i2p-sig-subtab" data-sig-mode="upload">Upload</button>
             </div>
             <div id="i2p-ed-sig-draw-tools" class="i2p-sig-colors">
@@ -7994,7 +7957,7 @@
   <script src="js/photo-signature-resizer.js?v=1.0.0"></script>
   <script src="js/json-formatter.js?v=1.0.0"></script>
   <script src="js/color-palette-generator.js?v=1.0.0"></script>
-  <script src="js/invoice-generator.js?v=1.0.0"></script>
+  <script src="js/invoice-generator.js?v=2.0.0"></script>
   <script src="js/pdf-to-word.js?v=2.0.0"></script>
   <script src="js/pdf-to-text.js"></script>
   <script src="js/pdf-crop.js"></script>

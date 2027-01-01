@@ -2456,10 +2456,6 @@ html[data-theme="dark"] #tool-pvc-card-maker .pvc-hardware-notice {
 }
 
 @media print {
-  body.is-printing-pvc @page {
-    size: 85.60mm 53.98mm;
-    margin: 0;
-  }
   body.is-printing-pvc > *:not(#pvc-print-stage) {
     display: none !important;
   }
