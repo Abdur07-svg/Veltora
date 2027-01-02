@@ -684,6 +684,15 @@ const App = (() => {
       icon: 'certificate-decoder',
       badge: 'X.509',
       accepts: ['.pem', '.crt', '.cer', '.der']
+    },
+    {
+      id: 'barcode-generator',
+      name: 'Barcode Generator',
+      category: ['file', 'utility'],
+      desc: 'Generate scannable Code 128, EAN-13, EAN-8, UPC-A, and Code 39 barcodes as PNG or SVG.',
+      icon: 'barcode-generator',
+      badge: 'Offline',
+      accepts: []
     }
   ];
 
@@ -769,7 +778,8 @@ const App = (() => {
     'json-formatter': 'file',
     'color-palette-generator': 'file',
     'invoice-generator': 'file',
-    'uuid-generator': 'file'
+    'uuid-generator': 'file',
+    'barcode-generator': 'file'
   };
 
   TOOLS_DATA.forEach((t) => {
@@ -842,7 +852,8 @@ const App = (() => {
     'uuid-generator': 'uuid guid v4 random bulk rfc4122 csprng identifier',
     'jwt-decoder': 'jwt json web token decode header payload claims exp iat base64url',
     'totp-authenticator': 'totp 2fa otp authenticator base32 rfc6238 hotp sha1 sha256 sha512',
-    'certificate-decoder': 'certificate x509 pem der ssl tls san fingerprint issuer subject decode'
+    'certificate-decoder': 'certificate x509 pem der ssl tls san fingerprint issuer subject decode',
+    'barcode-generator': 'barcode code128 ean13 ean8 upca code39 label sku retail generator png svg'
   };
 
   const CATEGORY_LABELS = {
@@ -2813,6 +2824,8 @@ const App = (() => {
       if (window.SecurityToolsP2 && window.SecurityToolsP2.handleCertFiles) {
         handlerModule = { handleFiles: window.SecurityToolsP2.handleCertFiles };
       }
+    } else if (toolId === 'barcode-generator') {
+      targetContainerId = 'tool-barcode-generator';
     }
 
     const targetEl = document.getElementById(targetContainerId);

@@ -150,6 +150,13 @@ const MobileApp = (() => {
       category: 'utilities',
       desc: 'Create custom styled scannable QR codes',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>'
+    },
+    {
+      id: 'barcode-generator',
+      name: 'Barcode Generator',
+      category: 'utilities',
+      desc: 'Generate Code 128, EAN-13, EAN-8, UPC-A & Code 39 barcodes',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14"/><path d="M7 5v14"/><path d="M10 5v14"/><path d="M14 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>'
     }
   ];
 

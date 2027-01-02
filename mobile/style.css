@@ -4700,3 +4700,128 @@ body.in-subview #mobile-top-header,
   border-color: var(--color-primary);
   transform: scale(1.1);
 }
+
+
+.sec-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sec-privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-primary-bg, rgba(66, 107, 80, 0.1));
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.sec-privacy-note svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.sec-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sec-card-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sec-field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sec-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sec-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.sec-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sec-row .btn {
+  flex: 1;
+  min-width: 110px;
+}
+
+.sec-meta-box {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.sec-alert.err {
+  font-size: 0.78rem;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+
+.sec-hidden {
+  display: none !important;
+}
+
+.sec-wrap .form-control {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  box-sizing: border-box;
+}
+
+.btn.is-copied {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #166534 !important;
+}
+
+.btn.is-copy-err {
+  background: #fee2e2 !important;
+  border-color: #ef4444 !important;
+  color: #991b1b !important;
+}
