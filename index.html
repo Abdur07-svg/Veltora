@@ -7399,12 +7399,171 @@
                 </div>
 
                 <div class="qr-actions-row">
+                  <button type="button" id="qr-dl-png" class="btn btn-primary btn-action-primary" style="flex: 1;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download PNG</span>
+                  </button>
+                  <button type="button" id="qr-dl-svg" class="btn btn-secondary" style="flex: 1;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Vector SVG</span>
+                  </button>
+                </div>
+                <div class="qr-actions-secondary-row">
+                  <button type="button" id="qr-dl-pdf" class="btn btn-ghost btn-sm" style="flex: 1;">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>A4 PDF</span>
+                  </button>
+                  <button type="button" id="qr-copy-png" class="btn btn-ghost btn-sm" style="flex: 1;">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy Image</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-secondary-stack">
+          <div id="tool-guide-wrapper" class="tool-guide-wrapper" style="margin: 0;">
+            <details id="tool-guide-details" class="tool-guide-details">
+              <summary id="tool-guide-summary" class="tool-guide-summary">
+                <span id="tool-guide-title" class="guide-title">How to use this tool</span>
+                <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div id="tool-guide-content" class="tool-guide-content">
+                <ol id="tool-guide-steps" class="tool-guide-steps"></ol>
+              </div>
+            </details>
+          </div>
+
+          <div id="related-tools-section" class="related-tools-card">
+            <div class="related-tools-title">Related Utilities</div>
+            <div id="related-tools-grid" class="related-tools-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-layout">
+        <div class="footer-brand-col">
+          <a href="#" class="brand-logo brand-home-link">
+            <img src="assets/icons/Fileforge Logo.png" alt="Veltora" class="brand-logo-img">
+            <span class="brand-name">Veltora</span>
+          </a>
+          <p class="footer-brand-desc">Fast, private browser utilities for PDFs, images, and everyday files.</p>
+          <p class="footer-privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Runs locally in browser RAM. Zero uploads.</span>
+          </p>
+        </div>
+
+        <nav class="footer-nav-col" aria-label="Footer navigation">
+          <details class="footer-group" open>
+            <summary class="footer-group-title">
+              <span>Tools</span>
+              <svg class="footer-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <ul class="footer-group-links">
+              <li><a href="#" class="footer-view-all" data-nav-filter="pdf">PDF Tools</a></li>
+              <li><a href="#" class="footer-view-all" data-nav-filter="image">Image Tools</a></li>
+              <li><a href="#" class="footer-view-all" data-nav-filter="file">File Utilities</a></li>
+              <li><a href="#pvc-card-maker" data-tool="pvc-card-maker">PVC Card Maker</a></li>
+              <li><a href="#passport-photo-maker" data-tool="passport-photo-maker">Passport Photo Maker</a></li>
+            </ul>
+          </details>
+
+          <details class="footer-group" open>
+            <summary class="footer-group-title">
+              <span>Information</span>
               <svg class="footer-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6"/>
               </svg>
             </summary>
             <ul class="footer-group-links">
               <li><a href="about.html" class="open-about-link">About</a></li>
+              <li><a href="privacy.html" class="open-privacy-link">Privacy Policy</a></li>
+              <li><a href="terms.html" class="open-terms-link">Terms of Use</a></li>
+              <li><a href="#feedback" class="open-contact-link">Feedback / Report Issue</a></li>
+            </ul>
+          </details>
+
+          <details class="footer-group" open>
+            <summary class="footer-group-title">
+              <span>Project</span>
+              <svg class="footer-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <ul class="footer-group-links">
+              <li><a href="https://github.com/Abdur07-svg/Veltora" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="mobile-app.html" id="footer-apk-link">Android App</a></li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p class="footer-copyright">&copy; 2026 Veltora</p>
+        <div class="footer-bottom-links">
+          <span>Client-side browser utilities</span>
+          <span aria-hidden="true">&middot;</span>
+          <a href="privacy.html" class="open-privacy-link">Privacy</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="terms.html" class="open-terms-link">Terms</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="#feedback" class="open-contact-link">Feedback</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="i2p-editor-modal" class="modal-container hidden" role="dialog" aria-modal="true" aria-labelledby="i2p-editor-filename">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card i2p-minimal-card">
+      <div class="modal-header i2p-minimal-head">
+        <span id="i2p-editor-filename" class="i2p-minimal-filename">image.jpg</span>
+        <button type="button" id="i2p-editor-close-btn" class="modal-close-btn" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body i2p-minimal-body">
+        <div class="i2p-minimal-stage">
+          <div id="i2p-ed-img-wrap" class="i2p-ed-img-wrap">
+            <canvas id="i2p-editor-canvas" class="i2p-editor-canvas"></canvas>
+            <div id="i2p-ed-sig-drag-box" class="i2p-ed-sig-drag-box hidden" title="Drag to move signature">
+              <img id="i2p-ed-sig-drag-img" alt="Signature" draggable="false">
+              <button type="button" id="i2p-ed-sig-x-btn" class="i2p-ed-sig-x-btn" title="Remove signature">&times;</button>
+              <div id="i2p-ed-sig-resize-handle" class="i2p-ed-sig-resize-handle" title="Drag to resize"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="i2p-ed-tabs i2p-minimal-tabs" role="tablist">
+          <button type="button" class="i2p-ed-tab active" data-ed-tab="filters" role="tab" aria-selected="true">Filters</button>
+          <button type="button" class="i2p-ed-tab" data-ed-tab="signature" role="tab" aria-selected="false">Add Signature</button>
+        </div>
+
+        <div id="i2p-ed-panel-filters" class="i2p-ed-panel" role="tabpanel">
+          <div id="i2p-filter-cards-row" class="i2p-minimal-filter-row"></div>
+        </div>
+
+        <div id="i2p-ed-panel-signature" class="i2p-ed-panel hidden" role="tabpanel">
+          <div class="i2p-minimal-sig-top">
+            <div class="i2p-sig-subtabs" style="margin-bottom: 0;">
+              <button type="button" class="i2p-sig-subtab active" data-sig-mode="draw">Draw</button>
               <button type="button" class="i2p-sig-subtab" data-sig-mode="upload">Upload</button>
             </div>
             <div id="i2p-ed-sig-draw-tools" class="i2p-sig-colors">
@@ -7435,6 +7594,7 @@
             <button type="button" id="i2p-ed-sig-remove-btn" class="btn btn-ghost btn-sm hidden">Remove</button>
           </div>
           <p id="i2p-ed-sig-hint" class="i2p-minimal-sig-hint hidden">Drag the signature on the preview to move it, or drag the corner handle to resize.</p>
+          <p style="font-size:0.73rem;color:var(--text-muted);margin:6px 0 0;text-align:center;line-height:1.4;">A picture of a signature, not a certificate-based digital signature.</p>
         </div>
       </div>
 
